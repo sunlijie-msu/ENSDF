@@ -502,11 +502,9 @@ Validate each edited line and the complete file afterward.
 
 ## Data Extraction and Entry Quality Assurance
 
-**CRITICAL REQUIREMENT:** For ALL numerical data extraction/entry tasks, you MUST execute BOTH quality assurance checks before claiming task completion: Bidirectional Positional Check and Random Spot Check.
+Mandatory for every numerical extraction/entry task: run both the Bidirectional Positional Check and the Random Spot Check before claiming task completion.
 
-### Mandatory Random Spot-Check Protocol
-
-**NON-NEGOTIABLE REQUIREMENT:** After ANY large-scale data entry task, you MUST perform random spot-check validation before claiming completion. This is NOT optional.
+The authoritative procedure is `.github/copilot-instructions.md` § Data Extraction and Data Entry Quality Assurance.
 
 ---
 

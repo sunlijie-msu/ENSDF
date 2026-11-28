@@ -152,57 +152,49 @@ Avoid verbose repetition of ENSDF rules and conventions. Refer to `.github\agent
 
 ## Data Extraction and Data Entry Quality Assurance
 
-### Numerical exactness and character-for-character matching
+### Numerical Exactness and Character-for-Character Matching
 
-Extract and enter numbers exactly as provided in source data, without approximation, rounding, truncation, padding, omission, alteration of digits and decimal places, or inference of values, uncertainties, or signs. For example, -10.0 must be -10.0, not -10, -10.00, -10.01, 10.0, or +10.0.
+Transcribe numbers exactly as provided in source data: no approximation, rounding, truncation, zero-padding, omission, or alteration of digits, decimal places, or signs, and no inference of a value or uncertainty the source does not give. `-10.0` stays `-10.0`; never `-10`, `-10.00`, `-10.01`, `10.0`, `10.0%`, or `+10.0`.
 
 ### ENSDF Uncertainty Notation
 
 Physics publications typically report data in `uncertainty-in-last-digits` notation: digits in parentheses give the uncertainty in the last digits of the stated value.
 
-#### Examples
-
 | Data        | Meaning        |
 | ----------- | -------------- |
 | `123(12)`   | 123 ± 12       |
 | `123.4(23)` | 123.4 ± 2.3    |
-| `0.123(4)`  | 0.123 ± 0.0004 |
+| `0.123(4)`  | 0.123 ± 0.004 |
 
-**Basics:**
-- Refer to `.github\ENSDF-Agent.agent.md` for full uncertainty notation rules.
-- Do not report more or fewer decimal places than justified by the uncertainty.
-- Do not mix decimal places between the value and its uncertainty.
+- Full notation rules: `.github\ENSDF-Agent.agent.md`.
+- The value and its uncertainty must end at the same decimal place. Do not report more nor fewer decimal places for a value than its uncertainty justifies.
 
 ### Bidirectional Positional Check
 
-**Forward and Reverse Counting:**
-- For tabular data (e.g., 10×10 table), verify the same cell by counting both ways.
-- Empty cells must be counted as placeholders to maintain correct alignment.
-- **Example:** Row 2, Column 4 from top-left should match Row 9, Column 7 from bottom-right if referencing the same cell.
-- Use both header and footer labels to confirm positions.
+Count every sampled cell twice: forward from the table's top-left edge and in reverse from its bottom-right edge. Both counts must identify the same cell. Treat empty cells as positional placeholders so counting stays aligned, and confirm the row against both the header row and the last row.
 
-This often catches row/column indexing errors. Apply bidirectional checking on every batch. Positional and data accuracy must each pass with zero tolerance.
+**Example (10×10 table):** row 2, column 4 from the top-left and row 9, column 7 from the bottom-right are the same cell; both paths must return the same value.
+
+Apply this check to every transferred batch; it catches row/column indexing errors.
+
 
 ### Random Spot Check
 
-**Data Traceability to Source:**
-- For any data entry task, after entering data into target dataset files, randomly select data entries (15% of total).
-- Trace each entered data point back to its location in the original source data file.
-- Verify value, uncertainty, row position, column position, header, and footer all match exactly.
+After entry, randomly sample at least 15% of the transferred entries (round up; never fewer than one), then trace each sampled entry to its source cell.
 
-This catches errors common to nondeterministic AI LLM tools, especially arithmetic mistakes and column mapping errors.
 
 **Error Handling Procedure:**
-- If errors are found, investigate the root cause immediately.
-- Analyze the error pattern (systematic vs. isolated).
-- Correct all instances of the identified root cause.
+- Investigate the root cause of any mismatch immediately.
+- Classify the error pattern as systematic or isolated.
+- Correct every instance of the identified root cause.
 - Revalidate the full dataset.
-- Draw a new random sample and repeat spot checks.
-- Do not claim task completion until all spot checks pass without error.
+- Draw a new random sample and repeat the spot check.
 
-### Workflow Integration
+### Completion Gate
 
-Both Bidirectional Positional Check and Random Spot Check must pass with 100% accuracy before claiming `task completed successfully.`
+**Pass criteria:** every checked entry matches its source in value, uncertainty, decimal places, row position, column position, and sign. Any mismatch fails the batch.
+
+Do not claim `task completed successfully` until the Bidirectional Positional Check and the Random Spot Check both pass on the final file state with no mismatches.
 
 ## Document Structure
 
