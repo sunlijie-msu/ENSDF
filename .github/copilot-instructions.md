@@ -177,7 +177,6 @@ Count every sampled cell twice: forward from the table's top-left edge and in re
 
 Apply this check to every transferred batch; it catches row/column indexing errors.
 
-
 ### Random Spot Check
 
 After entry, randomly sample at least 15% of the transferred entries (round up; never fewer than one), then trace each sampled entry to its source cell.
