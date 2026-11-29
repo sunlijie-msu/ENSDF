@@ -160,10 +160,10 @@ Transcribe numbers exactly as provided in source data: no approximation, roundin
 
 Physics publications typically report data in `uncertainty-in-last-digits` notation: digits in parentheses give the uncertainty in the last digits of the stated value.
 
-| Data        | Meaning        |
-| ----------- | -------------- |
-| `123(12)`   | 123 ± 12       |
-| `123.4(23)` | 123.4 ± 2.3    |
+| Data        | Meaning       |
+| ----------- | ------------- |
+| `123(12)`   | 123 ± 12      |
+| `123.4(23)` | 123.4 ± 2.3   |
 | `0.123(4)`  | 0.123 ± 0.004 |
 
 - Full notation rules: `.github\ENSDF-Agent.agent.md`.

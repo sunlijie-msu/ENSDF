@@ -3,7 +3,7 @@ name: editorial-review-guidelines
 description: >
   Use this skill when performing editorial review of ENSDF comment lines.
   Checks grammatical precision, subject-verb agreement, hyphenation,
-  technical terminology, and ENSDF text-notation correctness. Suitable for
+  technical terminology, ENSDF text notation, and data traceability. Suitable for
   editorial checks, grammar reviews, manuscript audits, or ENSDF comment
   validation in Nuclear Data Sheets manuscripts.
 ---
@@ -12,7 +12,7 @@ description: >
 
 Column/field rules: `.github/agents/ENSDF-Agent.agent.md`. Spot-check policy: `.github/copilot-instructions.md`.
 
-**Scope:** `c`, `cL`, `cG`, `cB`, `cE`, `cN`, `cP`, `cQ` comment records and continuation comment lines. Skip data-record fields (`L`, `G`, `E`, `B`, `DP`).
+**Scope:** `c`, `cL`, `cG`, `cB`, `cE`, `cN`, `cP`, `cQ` comment records and continuation comment lines. Read data records for context; do not edit them.
 **Action Policy:** Two options: (1) Check only. Report findings table. No edits or revisions. (2) Check and revise. Report findings table, then apply edits to comment lines.
 - Flag letters, marks, and labels are human-controlled: parenthesized letters in an identifier (`cL J(A)$`, `cL E(B)$`, `cG E(B),RI(B)$`) name the col-77 flag of the records the comment applies to; such lines may be reworded, but the flag letter must never be changed.
 - General and per-reference comments are editable, but keep edits surgical and meaning-preserving.
@@ -107,6 +107,11 @@ Column/field rules: `.github/agents/ENSDF-Agent.agent.md`. Spot-check policy: `.
 - Flag contradictory claims (confirmed and tentative in same sentence).
 - Flag conclusions without citation or method reference.
 
+### 8. Data Traceability
+- Every data in a data field of any data record must be traceable to a publication or data source.
+- Check that applicable general, footnote, or record comments identify each populated data field's source, derivation, and normalization, where relevant.
+- Report missing, ambiguous, or conflicting provenance of data.
+
 ## Cautionary Notes
 
 Missing terminal periods, XREF notation. Valid ENSDF symbols: `|?`, `{+n}`, `{-n}`, `|a`, `|b`, `|g`, `|d`, `|w`, `|*`, `|+`, `|-`.
@@ -139,7 +144,7 @@ Missing terminal periods, XREF notation. Valid ENSDF symbols: `|?`, `{+n}`, `{-n
 ## Procedure
 
 1. Run `python .github/scripts/scan_editorial_review.py [folder_or_file]` — automated sweeps (isotope tokens, bare `I`, braced `{I}`, units, chemical formulas, dittography, `$`/`=` space, `10{-n}`, unicode, leaked tags, spelling). Review every flagged line; discard false positives manually. The glob is one level deep: pass the folder that directly holds the `.ens` files, not its parent.
-2. Apply error classes in order: notation → grammar → punctuation → hyphenation → terminology → integrity → clarity.
+2. Apply error classes in order: notation → grammar → punctuation → hyphenation → terminology → integrity → clarity → traceability.
 3. Manually scan the remaining lines for regex-missed issues (dense prose, capitalization, subject-verb, hyphenation) per the Error Classes above.
 4. Final symbol sweep on all flagged lines: verify no raw Unicode glyphs, plain isotope tokens, mixed symbol-text compounds, or un-subscripted chemical formulas were missed.
 5. Before reporting: confirm no valid ENSDF notation misclassified; each fix preserves scientific meaning. Do not edit unless user explicitly requests.
