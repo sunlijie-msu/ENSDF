@@ -26,7 +26,8 @@ Example:
 | IP    | 23–29   | Proton intensity in percent                                       |
 | DIP   | 30–31   | Uncertainty in IP                                                 |
 | SPACE | 32      | Readability space                                                 |
-| EI    | 33–39   | Energy of proton-emitting level in keV                            |
+| EI    | 33–39   | Energy of intermediate (proton-emitting) level                    |
 
 ## Related Delayed-Particle Records
 - Delayed-neutron (DN), delayed-alpha (DA), delayed-deuteron (DD), and delayed-triton (DT) records use the same field layout. Column 8 contains `D`; column 9 contains `N`, `A`, `D`, or `T`, respectively.
+- EI does not have a corresponding DEI field for its uncertainty.
