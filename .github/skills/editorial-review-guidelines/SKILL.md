@@ -13,7 +13,7 @@ description: >
 Column/field rules: `.github/agents/ENSDF-Agent.agent.md`. Spot-check policy: `.github/copilot-instructions.md`.
 
 **Scope:** `c`, `cL`, `cG`, `cB`, `cE`, `cN`, `cP`, `cQ` comment records and continuation comment lines. Read data records for context; do not edit them.
-**Action Policy:** Two options: (1) Check only. Report findings table. No edits or revisions. (2) Check and revise. Report findings table, then apply edits to comment lines.
+**Action Policy:** Review and revise verified comment defects by default; report changes. Check only when the user requests no edits.
 - Flag letters, marks, and labels are human-controlled: parenthesized letters in an identifier (`cL J(A)$`, `cL E(B)$`, `cG E(B),RI(B)$`) name the col-77 flag of the records the comment applies to; such lines may be reworded, but the flag letter must never be changed.
 - General and per-reference comments are editable, but keep edits surgical and meaning-preserving.
 
@@ -147,7 +147,7 @@ Missing terminal periods, XREF notation. Valid ENSDF symbols: `|?`, `{+n}`, `{-n
 2. Apply error classes in order: notation → grammar → punctuation → hyphenation → terminology → integrity → clarity → traceability.
 3. Manually scan the remaining lines for regex-missed issues (dense prose, capitalization, subject-verb, hyphenation) per the Error Classes above.
 4. Final symbol sweep on all flagged lines: verify no raw Unicode glyphs, plain isotope tokens, mixed symbol-text compounds, or un-subscripted chemical formulas were missed.
-5. Before reporting: confirm no valid ENSDF notation misclassified; each fix preserves scientific meaning. Do not edit unless user explicitly requests.
+5. Before reporting: confirm no valid ENSDF notation misclassified; each fix preserves scientific meaning. Follow the Action Policy.
 
 ## Output Format
 
