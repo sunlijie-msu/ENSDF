@@ -202,7 +202,7 @@ Realistically, we consider that minimum log ft values for first-forbidden non-un
 Steffen Turkat et al., Atomic Data and Nuclear Data Tables 152, 101584 (2023), <https://doi.org/10.1016/j.adt.2023.101584>.
 1. If $\log ft$ is definitely below 5.9, including its upper bound <5.9, the $\beta$ transition must be **allowed**. For a $5/2^+$ parent, the possible $J^\pi$ values are `3/2+,5/2+,7/2+`.
 2. If $\log ft$ is below 5.9 but its upper bound exceeds 5.9, such as $\log ft = 5.82^{+0.13}_{-0.11}$, the $\beta$ transition is `possible allowed`. Put the $J^\pi$ in parentheses: `(3/2+,5/2+,7/2+)`.
-3. If the lower bound of $\log ft$ exceeds 5.9 and the upper bound is below 7.4, such as $\log ft = 6.25^{+0.10}_{-0.09}$, the $\beta$ transition cannot be `first-forbidden unique`. Combining `allowed` and `first-forbidden non-unique` transitions gives $J^\pi$ values of `3/2,5/2,7/2`, with both `+/-` paritites.
+3. If the lower bound of $\log ft$ exceeds 5.9 and the upper bound is below 7.4, such as $\log ft = 6.25^{+0.10}_{-0.09}$, the $\beta$ transition cannot be `first-forbidden unique`. Combining the two possible options: `allowed` and `first-forbidden non-unique` transitions gives $J^\pi$ values of `3/2,5/2,7/2`, with both `+/-` paritites.
 4. If $\log ft$ is a lower limit, $J^\pi$ cannot be assigned solely from $\beta$ decay without other supporting evidence, such as isospin or angular momentum from reaction measurements. Otherwise, omit $J^\pi$.
 
 
