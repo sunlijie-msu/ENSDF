@@ -11,7 +11,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 COLUMNS = 80
-REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 TEMP_DIRECTORY = REPOSITORY_ROOT / ".github" / "temp"
 
 
@@ -186,7 +186,10 @@ def apply_atomically(target, original, output):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Append spaces to short ENSDF rows; dry-run unless --apply is given."
+        description=(
+            "Run without arguments to enter a path and apply padding. "
+            "With a path argument, dry-run unless --apply is given."
+        )
     )
     parser.add_argument("file", help="ENSDF .ens file inside this repository")
     parser.add_argument(
@@ -194,7 +197,18 @@ def main():
         action="store_true",
         help="write padding (default is preview only; avoid concurrent external edits)",
     )
-    args = parser.parse_args()
+    if len(sys.argv) == 1:
+        try:
+            path = input("Enter ENSDF .ens file path: ").strip()
+        except EOFError:
+            parser.error("no file path provided")
+        if len(path) >= 2 and path[0] == path[-1] and path[0] in ('"', "'"):
+            path = path[1:-1]
+        if not path:
+            parser.error("no file path provided")
+        args = parser.parse_args([path, "--apply"])
+    else:
+        args = parser.parse_args()
 
     try:
         target = prepare_target(args.file)
