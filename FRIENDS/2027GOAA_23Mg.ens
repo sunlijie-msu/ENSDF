@@ -2,19 +2,19 @@
  23MG c  Compiled (unevaluated) dataset from 2027GoAA: Phys Rev C xxx, xx43xx   
  23MG2c  (2027).                                                                
  23MG c  Compiled by L. J. Sun (FRIB, MSU), November 24, 2024.                  
- 23MG c  2027GoAA: {+23}Al |ep decay - measured E{-|g}, I{-|g}, E{-p}, I{-p},   
+ 23MG c  2027GoAA: {+23}Al |ep decay. Measured E{-|g}, I{-|g}, E{-p}, I{-p},    
  23MG2c  p|g-coin, |g|g-coin, decay-time distribution using the Gaseous Detector
- 23MG3c  with Germanium Tagging system. Normalized I{-p} relative to I{-p} (839 
- 23MG4c  keV (lab)) of 2011Sa15.                                                
+ 23MG3c  with Germanium Tagging (GADGET) system.                                
  23MG cE TI$Deduced from 2027GoAA measured %I(p) and/or %I|g balance on each    
- 23MG2cE level. 2027GoAA Table II normalized I(p) to I(p869)+I(p898)=1,         
- 23MG3cE corresponding to %I(p)=0.41 {I1} for the 869+898 proton doublet from   
- 23MG4cE 2011Sa15.                                                              
+ 23MG2cE level. 2027GoAA Table II adoptes I(p869)+I(p898)=1 as the normalization
+ 23MG3cE standard, corresponding to %I(p866)=0.41 {I1} for the 869+898 proton   
+ 23MG4cE doublet measured by 2011Sa15.                                          
  23MG cG E(B)$Newly observed |g transition by 2027GoAA.                         
  23AL  P 0            5/2+             452.2 MS  31             12221.7   30    
  23AL cP J$From the Adopted Levels of {+23}Al.                                  
- 23AL cP T$From weighted average of 2027GoAA and four literature values.        
- 23AL cP QP$from 2021Wa16.                                                      
+ 23AL cP T$From 2027GoAA by a weighted average of their result and four         
+ 23AL2cP literature values.                                                     
+ 23AL cP QP$from 2026Hu25.                                                      
  23MG  N 0.443     22          1.0       1.0                                    
  23MG cN NR$From |S%(I|g to g.s.)=62.8 {I16}, deduced from                      
  23MG2cN 100-%(|e+|b{++})p-%I(|e+|b{++})(g.s.), where %(|e+|b{++})p=0.945 {I41} 
@@ -42,7 +42,8 @@
  23MG cE LOGFT$9.814 {I+106-85} (2027GoAA).                                     
  23MG cE TI$Tentative assignment (2027GoAA).                                    
  23MG  G 2768.86   59 0.114  25                                                 
- 23MG  L 2903.56   25 3/2+                                                      
+ 23MG  L 2903.56   25 (3/2)+                                                    
+ 23MG cL J$3/2+ (2027GoAA).                                                     
  23MG  E                                  5.960  +48-43         1.93      20    
  23MG  G 2452.72   19 2.62   18                                                 
  23MG  G 2903.34   22 3.90   26                                                 
@@ -50,7 +51,8 @@
  23MG  E                                  6.97   +23-15         0.105     43    
  23MG cE LOGFT$6.968 {I+231-150} (2027GoAA).                                    
  23MG  G 3858.54   42 0.609  53                                             B   
- 23MG  L 4680.00   46 7/2+                                                      
+ 23MG  L 4680.00   46 (7/2)+                                                    
+ 23MG cL J$7/2+ (2027GoAA).                                                     
  23MG  E                                  6.081  +56-49         0.471     57    
  23MG  G 1966.21   51 0.180  35                                                 
  23MG  G 2630.00   33 0.292  33                                                 
@@ -74,17 +76,20 @@
  23MG cE LOGFT$6.120 {I+143-108} (2027GoAA).                                    
  23MG  G 5259.6    12 0.185  61                                             B   
  23MG  G 5707.6    11 0.248  61                                             B   
- 23MG  L 6127.62   79 7/2-                                                      
+ 23MG  L 6127.62   79 (7/2-)                                                    
+ 23MG cL J$7/2- (2027GoAA).                                                     
  23MG  E                                  6.48   +11-9          0.058     13    
  23MG cE LOGFT$6.481 {I+105-85} (2027GoAA).                                     
  23MG cE TI$Tentative assignment (2027GoAA).                                    
  23MG  G 3414.46   74 0.131  28                                                 
- 23MG  L 6237.2    10 9/2+                                                      
+ 23MG  L 6237.2    10 (9/2)+                                                    
+ 23MG cL J$9/2+ (2027GoAA).                                                     
  23MG  E                                  6.45   +14-11         0.056     15    
  23MG cE LOGFT$6.450 {I+137-104} (2027GoAA).                                    
  23MG cE TI$Tentative assignment (2027GoAA).                                    
  23MG  G 4186.7    10 0.127  34                                                 
- 23MG  L 6512.9    11 7/2+                                                      
+ 23MG  L 6512.9    11 (7/2)+                                                    
+ 23MG cL J$7/2+ (2027GoAA).                                                     
  23MG  E                                  4.711  +41-38         2.36      21    
  23MG  G 4464.4    14 0.187  37                                             B   
  23MG  G 6060.90   80 4.84   38                                                 
@@ -124,7 +129,8 @@
  23MG  G 5750.35   73 1.24   11                                                 
  23MG  G 7349.54   96 10.75  71                                                 
  23MG  G 7800.70   97 21.30  14                                                 
- 23MG  L 7853.74   67 7/2+                                                      
+ 23MG  L 7853.74   67 (7/2+)                                                    
+ 23MG cL J$7/2+ (2027GoAA).                                                     
  23MG cL $E(p0){-c.m.}=273.0 {I21} to {+22}Na g.s.                              
  23MG  E                                  4.761  +54-48         0.454     53    
  23MG cE $I(p0)=0.291 {I17}, %I(p0)=0.119 {I8}.                                 
@@ -138,7 +144,8 @@
  23MG cL $E(p0){-c.m.}=869.1 {I56} to {+22}Na g.s.                              
  23MG  E                                  4.581  +34-31         0.285     21    
  23MG cE $I(p0)=0.687 {I47}, %I(p0)=0.282 {I21}.                                
- 23MG  L 8578      2  3/2+,5/2+,7/2+                                            
+ 23MG  L 8578      2  3/2,5/2,7/2                                               
+ 23MG cL J$3/2+,5/2+,7/2+ (2027GoAA).                                           
  23MG cL $E(p0){-c.m.}=997.7 {I21} to {+22}Na g.s.                              
  23MG  E                                  6.137  +32-30         0.00642   46    
  23MG cE $I(p0)=0.0155 {I10}, %I(p0)=0.0064 {I5}.                               
@@ -147,31 +154,38 @@
  23MG cL $E(p1){-c.m.}=603.4 {I39} to {+22}Na 1st excited state.                
  23MG  E                                  4.491  +30-28         0.206     13    
  23MG cE $I(p1)=0.498 {I29}, %I(p1)=0.204 {I13}.                                
- 23MG  L 8793      8  7/2+                                                      
+ 23MG  L 8793      8  (7/2+)                                                    
+ 23MG cL J$7/2+ (2027GoAA).                                                     
  23MG cL $E(p0){-c.m.}=1200.6 {I31} to {+22}Na g.s.                             
  23MG  E                                  5.661  +26-25         0.01313   74    
  23MG cE $I(p0)=0.0317 {I15}, %I(p0)=0.0130 {I7}.                               
- 23MG  L 8840      3  3/2+,5/2+,7/2+                                            
+ 23MG  L 8840      3  3/2,5/2,7/2                                               
+ 23MG cL J$3/2+,5/2+,7/2+ (2027GoAA).                                           
  23MG cL $E(p0){-c.m.}=1259.2 {I31} to {+22}Na g.s.                             
  23MG  E                                  5.972  +35-32         0.00588   45    
  23MG cE $I(p0)=0.0142 {I10}, %I(p0)=0.0058 {I5}.                               
- 23MG  L 8908      3  5/2+                                                      
+ 23MG  L 8908      3  (5/2+)                                                    
+ 23MG cL J$5/2+ (2027GoAA).                                                     
  23MG cL $E(p0){-c.m.}=1324.0 {I31} to {+22}Na g.s.                             
  23MG  E                                  5.455  +22-21         0.01703   84    
  23MG cE $I(p0)=0.0411 {I16}, %I(p0)=0.0169 {I8}.                               
- 23MG  L 9022      4  3/2+,5/2+,7/2+                                            
+ 23MG  L 9022      4  3/2,5/2,7/2                                               
+ 23MG cL J$3/2+,5/2+,7/2+ (2027GoAA).                                           
  23MG cL $E(p0){-c.m.}=1442.2 {I42} to {+22}Na g.s.                             
  23MG  E                                  6.093  +44-40         0.00319   31    
  23MG cE $I(p0)=0.0077 {I7}, %I(p0)=0.00316 {I30}.                              
- 23MG  L 9102      6  3/2+,5/2+,7/2+                                            
+ 23MG  L 9102      6  3/2,5/2,7/2                                               
+ 23MG cL J$3/2+,5/2+,7/2+ (2027GoAA).                                           
  23MG cL $E(p0){-c.m.}=1520.6 {I52} to {+22}Na g.s.                             
  23MG  E                                  6.010  +88-73         0.00323   59    
  23MG cE $I(p0)=0.0078 {I14}, %I(p0)=0.0032 {I6}.                               
- 23MG  L 9135      6  3/2+,5/2+,7/2+                                            
+ 23MG  L 9135      6  3/2,5/2,7/2                                               
+ 23MG cL J$3/2+,5/2+,7/2+ (2027GoAA).                                           
  23MG cL $E(p0){-c.m.}=1563.5 {I42} to {+22}Na g.s.                             
  23MG  E                                  5.247  +26-25         0.01740   98    
  23MG cE $I(p0)=0.0420 {I20}, %I(p0)=0.0172 {I9}.                               
- 23MG  L 9325      5  3/2+,5/2+,7/2+                                            
+ 23MG  L 9325      5  3/2,5/2,7/2                                               
+ 23MG cL J$3/2+,5/2+,7/2+ (2027GoAA).                                           
  23MG cL $E(p0){-c.m.}=1740.2 {I42} to {+22}Na g.s.                             
  23MG  E                                  5.532  +35-32         0.00597   45    
  23MG cE $I(p0)=0.0144 {I10}, %I(p0)=0.0059 {I5}.                               
@@ -188,7 +202,8 @@
  23MG cL $E(p0){-c.m.}=1887.7 {I52} to {+22}Na g.s.                             
  23MG  E                                  5.232  +32-30         0.00845   59    
  23MG cE $I(p0)=0.0204 {I13}, %I(p0)=0.0084 {I6}.                               
- 23MG  L 9604      5  3/2+,5/2+,7/2+                                            
+ 23MG  L 9604      5  3/2,5/2,7/2                                               
+ 23MG cL J$3/2+,5/2+,7/2+ (2027GoAA).                                           
  23MG cL $E(p0){-c.m.}=2023.6 {I52} to {+22}Na g.s.                             
  23MG  E                                  5.601  +54-49         0.00257   30    
  23MG cE $I(p0)=0.0062 {I7}, %I(p0)=0.00254 {I30}.                              
