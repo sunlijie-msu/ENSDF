@@ -203,6 +203,12 @@ $$
 3. If $8.5 \leq \log ft < 11.0$, assign $\Delta J = 0, 1$ with $\Delta\pi = \text{yes or no}$ or $\Delta J = 2$ with $\Delta\pi = \text{yes}$: allowed or 1st-forbidden transition.
 4. If $11.0 \leq \log ft < 13.8$, assign $\Delta J = 0, 1, 2$ with $\Delta\pi = \text{yes or no}$: allowed, 1st-forbidden, or 2nd-forbidden non-unique transition.
 
+For parent $J^\pi = 5/2^+$,
+1. If $\log ft < 5.9$, the possible final $J^\pi$ values are $3/2^+,5/2^+,7/2^+$: allowed transition.
+2. If $5.9 \leq \log ft < 8.5$, the possible final $J^\pi$ values are $3/2^\pm,5/2^\pm,7/2^\pm$: allowed or 1st-forbidden non-unique transition. Here, $\log f_{1u}t < 8.5$ or $\log f't < 7.4$ depends on how the $\log ft$ is calculated.
+3. If $8.5 \leq \log ft < 11.0$, the possible final $J^\pi$ values are $1/2^-,3/2^\pm,5/2^\pm,7/2^\pm,9/2^-$: allowed or 1st-forbidden transition.
+4. If $11.0 \leq \log ft < 13.8$, the possible final $J^\pi$ values are $1/2^\pm,3/2^\pm,5/2^\pm,7/2^\pm,9/2^\pm$: allowed, 1st-forbidden, or 2nd-forbidden non-unique transition.
+
 #### Applying the Policies to measured $\log ft$ with uncertainties
 
 1. $\log ft < 5.9$ means its upper bound needs to be $< 5.9$, then $\beta$ transition must be `allowed`. For a $5/2^+$ parent, the $J^\pi$ values must be `3/2+,5/2+,7/2+`.
