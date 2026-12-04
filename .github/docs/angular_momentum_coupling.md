@@ -130,7 +130,7 @@ An alpha particle is transferred.
   * **Particle Input**: $0^+$
 
 * **$(p,p)$**: For proton scattering on nonzero spin targets, the compound states generally have several formation
-and decay channels. The proton ($s_{p}=1/2$) can undergo spin-flip ($S=1$). It allows both Isoscalar ($T=0$) and Isovector ($T=1$) transitions.
+  and decay channels. The proton ($s_{p}=1/2$) can undergo spin-flip ($S=1$). It allows both Isoscalar ($T=0$) and Isovector ($T=1$) transitions.
   * **Particle Input**: $1/2^+$
   * **Particle Input**: $0^+$ for non spin-flip
   * **Particle Input**: $1^+$ for spin-flip
@@ -183,10 +183,10 @@ $$
 - Coupled lepton spins: $S = 0$ (Fermi, antiparallel) or $S = 1$ (Gamow-Teller, parallel).
 - Leptons (electrons / positrons / neutrinos) carry off orbital angular momentum: $\ell = 0$ (allowed), $\ell = 1$ (first-forbidden), $\ell = 2$ (second-forbidden), etc.
 
-| $\ell$ | $S$ | $\Delta J$ | $\Delta\pi$ | $\Delta T$ | Transition | 2023TU02
+| $\ell$ | $S$ | $\Delta J$ | $\Delta\pi$ | $\Delta T$ | Transition | 2023TU02 |
 | ---: | ---: | :--- | :---: | :---: | :--- | :--- |
 | 0 | 0 | 0 | no | 0 | Allowed Fermi | 3.2, 3.5 |
-| 0 | 1 | 0*, 1 | no | 0, 1 | Allowed Gamow-Teller | |
+| 0 | 1 | 0\*, 1 | no | 0, 1 | Allowed Gamow-Teller | |
 | 1 | 0 | 1 | yes | 0, 1, (2) | First-forbidden non-unique Fermi | ≥5.9 |
 | 1 | 1 | 0, 1 | yes | 0, 1, (2) | First-forbidden non-unique Gamow-Teller | ≥5.9 |
 | 1 | 1 | 2 | yes | 0, 1, (2) | First-forbidden unique Gamow-Teller | ≥8.5 |
@@ -194,10 +194,9 @@ $$
 | 2 | 1 | (1), 2 | no | 0, 1, (2) | Second-forbidden non-unique Gamow-Teller | ≥11.0 |
 | 2 | 1 | 3 | no | 0, 1, (2) | Second-forbidden unique Gamow-Teller | ≥13.8 |
 
-*Allowed Gamow-Teller if $\Delta J = 0$, it cannot be a $0^+ \to 0^+$ transition. $0^+ \to 0^+$ cannot be coupled via an $S = 1$ (Gamow-Teller) transition; only $S = 0$ (Fermi) is possible.
+\*Allowed Gamow-Teller if $\Delta J = 0$, it cannot be a $0^+ \to 0^+$ transition. $0^+ \to 0^+$ cannot be coupled via an $S = 1$ (Gamow-Teller) transition; only $S = 0$ (Fermi) is possible.
 
 #### Policies for Spin and Parity Assignments Based on $\log ft$ Values
-
 
 1. If $\log ft < 5.9$, assign $\Delta J = 0, 1$ with $\Delta\pi = no$: allowed transition.
 2. If $5.9 \leq \log ft < 8.5$, assign $\Delta J = 0, 1$ with $\Delta\pi = yes or no$: allowed or 1st-forbidden non-unique transition.
@@ -206,12 +205,11 @@ $$
 
 #### Applying the Policies to measured $\log ft$ with uncertainties
 
-1. $\log ft < 5.9$ means its upper bound needs to be $< 5.9$, then $\beta$ transition must be **allowed**. For a $5/2^+$ parent, the  $J^\pi$ values must be `3/2+,5/2+,7/2+`.
-2. If a $\log ft$ value is $< 5.9$ but its upper bound is $ \geq 5.9$, such as $\log ft = 5.82^{+0.13}_{-0.11}$, the transition is `possible allowed`. The entire $J^\pi$ list should be put in parentheses: `(3/2+,5/2+,7/2+)`.
-3. $5.9 \leq \log ft < 8.5$, means the lower bound needs to be $ \geq 5.9$ and the upper bound needs to be $ < 8.5$, such as $\log ft = 6.35^{+0.10}_{-0.09}$, the transition cannot be `1st-forbidden unique`. Combining the two possible options: `allowed` and `1st-forbidden non-unique` transitions, the $J^\pi$ assignment is `3/2,5/2,7/2`, with both `+/-` paritites possible.
+1. $\log ft < 5.9$ means its upper bound needs to be $< 5.9$, then $\beta$ transition must be **allowed**. For a $5/2^+$ parent, the $J^\pi$ values must be `3/2+,5/2+,7/2+`.
+2. If a $\log ft$ value is $< 5.9$ but its upper bound is $\geq 5.9$, such as $\log ft = 5.82^{+0.13}_{-0.11}$, the transition is `possible allowed`. The entire $J^\pi$ list should be put in parentheses: `(3/2+,5/2+,7/2+)`.
+3. $5.9 \leq \log ft < 8.5$, means the lower bound needs to be $\geq 5.9$ and the upper bound needs to be $< 8.5$, such as $\log ft = 6.35^{+0.10}_{-0.09}$, the transition cannot be `1st-forbidden unique`. Combining the two possible options: `allowed` and `1st-forbidden non-unique` transitions, the $J^\pi$ assignment is `3/2,5/2,7/2`, with both `+/-` paritites possible.
 4. If the $\log ft$ is a lower limit, $J^\pi$ cannot be assigned solely from $\beta$ decay without other supporting evidence, such as gamma multipolarity or transferred angular momentum other measurements. Otherwise, omit $J^\pi$.
 5. The threshold of $<13.8$ for 2nd-forbidden unique transitions was $<12.8$ in NDS Policies.
-
 
 #### Notes
 
