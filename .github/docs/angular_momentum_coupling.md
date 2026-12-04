@@ -183,27 +183,33 @@ $$
 - Coupled lepton spins: $S = 0$ (Fermi, antiparallel) or $S = 1$ (Gamow-Teller, parallel).
 - Leptons (electrons / positrons / neutrinos) carry off orbital angular momentum: $\ell = 0$ (allowed), $\ell = 1$ (first-forbidden), $\ell = 2$ (second-forbidden), etc.
 
-| $\ell$ | $S$ | $\Delta J$ | $\Delta\pi$ | $\Delta T$ | Transition |
-| ---: | ---: | :--- | :---: | :---: | :--- |
-| 0 | 0 | 0 | no | 0 | Allowed Fermi |
-| 0 | 1 | 0*, 1 | no | 0, 1 | Allowed Gamow-Teller |
-| 1 | 0 | 1 | yes | 0, 1, (2) | First-forbidden non-unique Fermi |
-| 1 | 1 | 0, 1 | yes | 0, 1, (2) | First-forbidden non-unique Gamow-Teller |
-| 1 | 1 | 2 | yes | 0, 1, (2) | First-forbidden unique Gamow-Teller |
-| 2 | 0 | 2 | no | 0, 1, (2) | Second-forbidden non-unique Fermi |
-| 2 | 1 | (1), 2 | no | 0, 1, (2) | Second-forbidden non-unique Gamow-Teller |
-| 2 | 1 | 3 | no | 0, 1, (2) | Second-forbidden unique Gamow-Teller |
+| $\ell$ | $S$ | $\Delta J$ | $\Delta\pi$ | $\Delta T$ | Transition | 2023TU02
+| ---: | ---: | :--- | :---: | :---: | :--- | :--- |
+| 0 | 0 | 0 | no | 0 | Allowed Fermi | 3.2, 3.5 |
+| 0 | 1 | 0*, 1 | no | 0, 1 | Allowed Gamow-Teller | |
+| 1 | 0 | 1 | yes | 0, 1, (2) | First-forbidden non-unique Fermi | ≥5.9 |
+| 1 | 1 | 0, 1 | yes | 0, 1, (2) | First-forbidden non-unique Gamow-Teller | ≥5.9 |
+| 1 | 1 | 2 | yes | 0, 1, (2) | First-forbidden unique Gamow-Teller | ≥8.5 |
+| 2 | 0 | 2 | no | 0, 1, (2) | Second-forbidden non-unique Fermi | ≥11.0 |
+| 2 | 1 | (1), 2 | no | 0, 1, (2) | Second-forbidden non-unique Gamow-Teller | ≥11.0 |
+| 2 | 1 | 3 | no | 0, 1, (2) | Second-forbidden unique Gamow-Teller | ≥13.8 |
 
 *Allowed Gamow-Teller if $\Delta J = 0$, it cannot be a $0^+ \to 0^+$ transition. $0^+ \to 0^+$ cannot be coupled via an $S = 1$ (Gamow-Teller) transition; only $S = 0$ (Fermi) is possible.
 
 #### Policies for Spin and Parity Assignments Based on $\log ft$ Values
 
-Realistically, we consider that minimum log ft values for first-forbidden non-unique transition for Z < 80 region are not <5.9, and those for the first-forbidden unique transitions not <8.5.
-Steffen Turkat et al., Atomic Data and Nuclear Data Tables 152, 101584 (2023), <https://doi.org/10.1016/j.adt.2023.101584>.
-1. If $\log ft$ is definitely below 5.9, including its upper bound <5.9, the $\beta$ transition must be **allowed**. For a $5/2^+$ parent, the possible $J^\pi$ values are `3/2+,5/2+,7/2+`.
-2. If $\log ft$ is below 5.9 but its upper bound exceeds 5.9, such as $\log ft = 5.82^{+0.13}_{-0.11}$, the $\beta$ transition is `possible allowed`. Put the $J^\pi$ in parentheses: `(3/2+,5/2+,7/2+)`.
-3. If the lower bound of $\log ft$ exceeds 5.9 and the upper bound is below 7.4, such as $\log ft = 6.25^{+0.10}_{-0.09}$, the $\beta$ transition cannot be `first-forbidden unique`. Combining the two possible options: `allowed` and `first-forbidden non-unique` transitions gives $J^\pi$ values of `3/2,5/2,7/2`, with both `+/-` paritites.
-4. If $\log ft$ is a lower limit, $J^\pi$ cannot be assigned solely from $\beta$ decay without other supporting evidence, such as isospin or angular momentum from reaction measurements. Otherwise, omit $J^\pi$.
+1. If log ft < 5.9, ΔJ=0,1, Δπ=no, including Allowed.
+2. If 5.9 ≤ log ft < 8.5, ΔJ=0,1, Δπ=yes or no, including Allowed and 1st forbidden non-unique.
+3. If 8.5 ≤ log ft < 11.0, ΔJ=0,1, Δπ=yes or no; or ΔJ=2, Δπ=yes, including Allowed and 1st forbidden.
+4. If 11.0 ≤ log ft < 13.8, ΔJ=0,1,2, Δπ=yes or no, including Allowed, 1st forbidden, and 2nd forbidden non-unique.
+
+
+
+Policies usage when considering log ft boundaries
+#1. log ft < 5.9, means its upper bound needs to be <5.9, then $\beta$ transition must be **allowed**. For a $5/2^+$ parent, the  $J^\pi$ values must be `3/2+,5/2+,7/2+`.
+2. If a log ft's value < 5.9 but its upper bound ≥5.9, such as $\log ft = 5.82^{+0.13}_{-0.11}$, the $\beta$ transition is `possible allowed`. The entire $J^\pi$ should be put in parentheses: `(3/2+,5/2+,7/2+)`.
+3. 5.9 ≤ log ft < 8.5, means the lower bound of $\log ft$ ≥ 5.9 and the upper bound is < 8.5, such as $\log ft = 6.25^{+0.10}_{-0.09}$, the $\beta$ transition cannot be `1st-forbidden unique`. Combining the two possible options: `allowed` and `1st-forbidden non-unique` transitions gives $J^\pi$ values of `3/2,5/2,7/2`, with both `+/-` paritites.
+4. If $\log ft$ is a lower limit, $J^\pi$ cannot be assigned solely from $\beta$ decay without other supporting evidence, such as gamma multipolarity or transferred angular momentum other measurements. Otherwise, omit $J^\pi$.
 
 
 
