@@ -198,18 +198,20 @@ $$
 
 #### Policies for Spin and Parity Assignments Based on $\log ft$ Values
 
-1. If $\log ft < 5.9$, assign $\Delta J = 0, 1$ with $\Delta\pi = no$: allowed transition.
-2. If $5.9 \leq \log ft < 8.5$, assign $\Delta J = 0, 1$ with $\Delta\pi = yes or no$: allowed or 1st-forbidden non-unique transition.
-3. If $8.5 \leq \log ft < 11.0$, assign $\Delta J = 0, 1$ with $\Delta\pi = yes or no$, or $\Delta J = 2$ with $\Delta\pi = yes$: allowed or 1st-forbidden transition.
-4. If $11.0 \leq \log ft < 13.8$, assign $\Delta J = 0, 1, 2$ with $\Delta\pi = yes or no$: allowed, 1st-forbidden, or 2nd-forbidden non-unique transition.
+1. If $\log ft < 5.9$, assign $\Delta J = 0, 1$ with $\Delta\pi = \text{no}$: allowed transition.
+2. If $5.9 \leq \log ft < 8.5$, assign $\Delta J = 0, 1$ with $\Delta\pi = \text{yes or no}$: allowed or 1st-forbidden non-unique transition. Here, $\log f_{1u}t < 8.5$ or $\log f't < 7.4$ depends on how the $\log ft$ is calculated.
+3. If $8.5 \leq \log ft < 11.0$, assign $\Delta J = 0, 1$ with $\Delta\pi = \text{yes or no}$ or $\Delta J = 2$ with $\Delta\pi = \text{yes}$: allowed or 1st-forbidden transition.
+4. If $11.0 \leq \log ft < 13.8$, assign $\Delta J = 0, 1, 2$ with $\Delta\pi = \text{yes or no}$: allowed, 1st-forbidden, or 2nd-forbidden non-unique transition.
 
 #### Applying the Policies to measured $\log ft$ with uncertainties
 
 1. $\log ft < 5.9$ means its upper bound needs to be $< 5.9$, then $\beta$ transition must be **allowed**. For a $5/2^+$ parent, the $J^\pi$ values must be `3/2+,5/2+,7/2+`.
-2. If a $\log ft$ value is $< 5.9$ but its upper bound is $\geq 5.9$, such as $\log ft = 5.82^{+0.13}_{-0.11}$, the transition is `possible allowed`. The entire $J^\pi$ list should be put in parentheses: `(3/2+,5/2+,7/2+)`.
-3. $5.9 \leq \log ft < 8.5$, means the lower bound needs to be $\geq 5.9$ and the upper bound needs to be $< 8.5$, such as $\log ft = 6.35^{+0.10}_{-0.09}$, the transition cannot be `1st-forbidden unique`. Combining the two possible options: `allowed` and `1st-forbidden non-unique` transitions, the $J^\pi$ assignment is `3/2,5/2,7/2`, with both `+/-` paritites possible.
-4. If the $\log ft$ is a lower limit, $J^\pi$ cannot be assigned solely from $\beta$ decay without other supporting evidence, such as gamma multipolarity or transferred angular momentum other measurements. Otherwise, omit $J^\pi$.
-5. The threshold of $<13.8$ for 2nd-forbidden unique transitions was $<12.8$ in NDS Policies.
+2. If a $\log ft$ value is $< 5.9$ but its upper bound is $\geq 5.9$, such as $\log ft = 5.82^{+0.13}_{-0.11}$, the transition is `possible allowed`. The $J^\pi$ argument is weak and should be put in parentheses: `(3/2+,5/2+,7/2+)`.
+3. $5.9 \leq \log ft < 8.5$, means the lower bound needs to be $\geq 5.9$ and the upper bound needs to be $< 8.5$, such as $\log ft = 7.45^{+0.25}_{-0.21}$, the transition cannot be `1st-forbidden unique`. Combining the two possible options: `allowed` and `1st-forbidden non-unique` transitions, the $J^\pi$ assignment is `3/2,5/2,7/2`, with both `+/-` paritites possible.
+4. When use $\log ft < 8.5$ to rule out 1st-forbidden unique, the $\log ft$ should be calculated as $\log f_{1u}t$. If the $\log ft$ is calculated as allowed ($\log f't$), then it requires $\log ft < 7.4$ to rule out 1st-forbidden unique.
+5. If the $\log ft$ is a lower limit, $J^\pi$ cannot be assigned solely from $\beta$ decay without other supporting evidence, such as gamma multipolarity or transferred angular momentum other measurements. Otherwise, omit $J^\pi$.
+6. The threshold of $<13.8$ for 2nd-forbidden unique transitions was $<12.8$ in NDS Policies.
+7. The above thresholds apply to $Z < 80$ nuclei.
 
 #### Notes
 
@@ -300,7 +302,7 @@ $$
 
 | Reaction Mechanism | Common Examples | Physical Process | $s_{particle}$ | $T_{particle}$ |
 | :--- | :--- | :--- | :--- | :--- |
-| Radiative Capture | $(p,\gamma), (n,\gamma), (p,p),(p,p'\gamma)$:resonances | Projectile capture | $1/2$ | $1/2$ |
+| Radiative Capture | $(p,\gamma), (n,\gamma), (p,p'\gamma)$:resonances | Projectile capture | $1/2$ | $1/2$ |
 | | $(\alpha,\gamma)$ | Projectile capture | $0$ | $0$ |
 | Inelastic Scattering | $(\alpha,\alpha')$ | Excitation (natural parity) | $0$ | $0$ |
 | | $(p,p')$ | Excitation (non-flip; spin-flip) | $0$; $1$ | $0$; $1$ |
