@@ -199,26 +199,21 @@ $$
 #### Policies for Spin and Parity Assignments Based on $\log ft$ Values
 
 
-1. If $\log ft < 5.9$, assign $\Delta J = 0, 1$ with $\Delta\pi = no$: an allowed transition.
+1. If $\log ft < 5.9$, assign $\Delta J = 0, 1$ with $\Delta\pi = no$: allowed transition.
 2. If $5.9 \leq \log ft < 8.5$, assign $\Delta J = 0, 1$ with $\Delta\pi = yes or no$: allowed or 1st-forbidden non-unique transition.
 3. If $8.5 \leq \log ft < 11.0$, assign $\Delta J = 0, 1$ with $\Delta\pi = yes or no$, or $\Delta J = 2$ with $\Delta\pi = yes$: allowed or 1st-forbidden transition.
 4. If $11.0 \leq \log ft < 13.8$, assign $\Delta J = 0, 1, 2$ with $\Delta\pi = yes or no$: allowed, 1st-forbidden, or 2nd-forbidden non-unique transition.
 
-#### Applying the Policies at $\log ft$ Boundaries
+#### Applying the Policies to measured $\log ft$ with uncertainties
 
-Policies usage when considering log ft boundaries
-#1. log ft < 5.9, means its upper bound needs to be <5.9, then $\beta$ transition must be **allowed**. For a $5/2^+$ parent, the  $J^\pi$ values must be `3/2+,5/2+,7/2+`.
-2. If a log ft's value < 5.9 but its upper bound ≥5.9, such as $\log ft = 5.82^{+0.13}_{-0.11}$, the $\beta$ transition is `possible allowed`. The entire $J^\pi$ should be put in parentheses: `(3/2+,5/2+,7/2+)`.
-3. 5.9 ≤ log ft < 8.5, means the lower bound of $\log ft$ ≥ 5.9 and the upper bound is < 8.5, such as $\log ft = 6.25^{+0.10}_{-0.09}$, the $\beta$ transition cannot be `1st-forbidden unique`. Combining the two possible options: `allowed` and `1st-forbidden non-unique` transitions gives $J^\pi$ values of `3/2,5/2,7/2`, with both `+/-` paritites.
-4. If $\log ft$ is a lower limit, $J^\pi$ cannot be assigned solely from $\beta$ decay without other supporting evidence, such as gamma multipolarity or transferred angular momentum other measurements. Otherwise, omit $J^\pi$.
+1. $\log ft < 5.9$ means its upper bound needs to be $< 5.9$, then $\beta$ transition must be **allowed**. For a $5/2^+$ parent, the  $J^\pi$ values must be `3/2+,5/2+,7/2+`.
+2. If a $\log ft$ value is $< 5.9$ but its upper bound is $ \geq 5.9$, such as $\log ft = 5.82^{+0.13}_{-0.11}$, the transition is `possible allowed`. The entire $J^\pi$ list should be put in parentheses: `(3/2+,5/2+,7/2+)`.
+3. $5.9 \leq \log ft < 8.5$, means the lower bound needs to be $ \geq 5.9$ and the upper bound needs to be $ < 8.5$, such as $\log ft = 6.35^{+0.10}_{-0.09}$, the transition cannot be `1st-forbidden unique`. Combining the two possible options: `allowed` and `1st-forbidden non-unique` transitions, the $J^\pi$ assignment is `3/2,5/2,7/2`, with both `+/-` paritites possible.
+4. If the $\log ft$ is a lower limit, $J^\pi$ cannot be assigned solely from $\beta$ decay without other supporting evidence, such as gamma multipolarity or transferred angular momentum other measurements. Otherwise, omit $J^\pi$.
+5. The threshold of $<13.8$ for 2nd-forbidden unique transitions was $<12.8$ in NDS Policies.
 
 
-1. If the upper bound of $\log ft$ is < 5.9, treat the $\beta$ transition as allowed under the guideline. The possible $J^\pi$ values are `3/2+,5/2+,7/2+`.
-2. If the central $\log ft$ value is below 5.9 but its upper bound is at or above 5.9, an allowed transition is possible. For example, $\log ft = 5.82^{+0.13}_{-0.11}$. Place the entire allowed-transition assignment in parentheses: `(3/2+,5/2+,7/2+)`. The uncertainty also permits the first-forbidden non-unique possibilities.
-3. If the lower bound of $\log ft$ is at least 5.9 and its upper bound is below 8.5, a first-forbidden unique transition is excluded under the guideline. For example, $\log ft = 6.25^{+0.10}_{-0.09}$. Combining allowed and first-forbidden non-unique possibilities gives $J^\pi$ values `3/2,5/2,7/2`, each with either parity.
-4. A lower limit on $\log ft$ alone does not establish $J^\pi$. Use supporting evidence, such as gamma multipolarity or transferred angular momentum from other measurements. Otherwise, omit $J^\pi$.
-
-#### Rules
+#### Notes
 
 - A unique first-forbidden transition has the maximum angular momentum change for first-forbidden decay, $\Delta J = 2$. This requires $S = 1$, so unique first-forbidden transitions are purely Gamow-Teller, not Fermi.
 - The table follows the requested $\Delta T$ classification. For standard one-body beta decay, the Fermi and Gamow-Teller isospin operator has rank 1, so the nuclear transition generally satisfies $\Delta T = 0$ or $1$, subject to the usual triangle-rule and endpoint restrictions. A transition with $\Delta T = 2$ requires a higher-rank or nonstandard charge-exchange operator and is shown in parentheses rather than as a standard beta-decay selection rule.
