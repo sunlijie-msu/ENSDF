@@ -198,12 +198,13 @@ $$
 
 #### Policies for Spin and Parity Assignments Based on $\log ft$ Values
 
-1. If log ft < 5.9, ΔJ=0,1, Δπ=no, including Allowed.
-2. If 5.9 ≤ log ft < 8.5, ΔJ=0,1, Δπ=yes or no, including Allowed and 1st forbidden non-unique.
-3. If 8.5 ≤ log ft < 11.0, ΔJ=0,1, Δπ=yes or no; or ΔJ=2, Δπ=yes, including Allowed and 1st forbidden.
-4. If 11.0 ≤ log ft < 13.8, ΔJ=0,1,2, Δπ=yes or no, including Allowed, 1st forbidden, and 2nd forbidden non-unique.
 
+1. If $\log ft < 5.9$, assign $\Delta J = 0, 1$ with $\Delta\pi = no$: an allowed transition.
+2. If $5.9 \leq \log ft < 8.5$, assign $\Delta J = 0, 1$ with $\Delta\pi = yes or no$: allowed or 1st-forbidden non-unique transition.
+3. If $8.5 \leq \log ft < 11.0$, assign $\Delta J = 0, 1$ with $\Delta\pi = yes or no$, or $\Delta J = 2$ with $\Delta\pi = yes$: allowed or 1st-forbidden transition.
+4. If $11.0 \leq \log ft < 13.8$, assign $\Delta J = 0, 1, 2$ with $\Delta\pi = yes or no$: allowed, 1st-forbidden, or 2nd-forbidden non-unique transition.
 
+#### Applying the Policies at $\log ft$ Boundaries
 
 Policies usage when considering log ft boundaries
 #1. log ft < 5.9, means its upper bound needs to be <5.9, then $\beta$ transition must be **allowed**. For a $5/2^+$ parent, the  $J^\pi$ values must be `3/2+,5/2+,7/2+`.
@@ -212,6 +213,10 @@ Policies usage when considering log ft boundaries
 4. If $\log ft$ is a lower limit, $J^\pi$ cannot be assigned solely from $\beta$ decay without other supporting evidence, such as gamma multipolarity or transferred angular momentum other measurements. Otherwise, omit $J^\pi$.
 
 
+1. If the upper bound of $\log ft$ is < 5.9, treat the $\beta$ transition as allowed under the guideline. The possible $J^\pi$ values are `3/2+,5/2+,7/2+`.
+2. If the central $\log ft$ value is below 5.9 but its upper bound is at or above 5.9, an allowed transition is possible. For example, $\log ft = 5.82^{+0.13}_{-0.11}$. Place the entire allowed-transition assignment in parentheses: `(3/2+,5/2+,7/2+)`. The uncertainty also permits the first-forbidden non-unique possibilities.
+3. If the lower bound of $\log ft$ is at least 5.9 and its upper bound is below 8.5, a first-forbidden unique transition is excluded under the guideline. For example, $\log ft = 6.25^{+0.10}_{-0.09}$. Combining allowed and first-forbidden non-unique possibilities gives $J^\pi$ values `3/2,5/2,7/2`, each with either parity.
+4. A lower limit on $\log ft$ alone does not establish $J^\pi$. Use supporting evidence, such as gamma multipolarity or transferred angular momentum from other measurements. Otherwise, omit $J^\pi$.
 
 #### Rules
 
