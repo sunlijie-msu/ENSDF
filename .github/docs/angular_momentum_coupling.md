@@ -191,7 +191,7 @@ $$
 | 1 | 1 | 0, 1 | yes | 0, 1, (2) | First-forbidden non-unique Gamow-Teller | ≥5.9 |
 | 1 | 1 | 2 | yes | 0, 1, (2) | First-forbidden unique Gamow-Teller | ≥8.5 |
 | 2 | 0 | 2 | no | 0, 1, (2) | Second-forbidden non-unique Fermi | ≥11.0 |
-| 2 | 1 | (1), 2 | no | 0, 1, (2) | Second-forbidden non-unique Gamow-Teller | ≥11.0 |
+| 2 | 1 | 2,(1) | no | 0, 1, (2) | Second-forbidden non-unique Gamow-Teller | ≥11.0 |
 | 2 | 1 | 3 | no | 0, 1, (2) | Second-forbidden unique Gamow-Teller | ≥13.8 |
 
 \*Allowed Gamow-Teller if $\Delta J = 0$, it cannot be a $0^+ \to 0^+$ transition. $0^+ \to 0^+$ cannot be coupled via an $S = 1$ (Gamow-Teller) transition; only $S = 0$ (Fermi) is possible.
@@ -220,7 +220,7 @@ For parent $J^\pi = 5/2^+$,
 7. The above thresholds apply only to $Z < 80$ nuclei.
 
 #### Notes
-
+-  All allowed and forbidden unique $\beta$ transitions are calculated correctly regarding their shapes. 1st-forbidden non-unique transitions are calculated as allowed; 2nd-forbidden non-unique transitions as 1st-forbidden unique; 3rd-forbidden non-unique transitions as 2nd-forbidden unique; etc.
 - A unique first-forbidden transition has the maximum angular momentum change for first-forbidden decay, $\Delta J = 2$. This requires $S = 1$, so unique first-forbidden transitions are purely Gamow-Teller, not Fermi.
 - The table follows the requested $\Delta T$ classification. For standard one-body beta decay, the Fermi and Gamow-Teller isospin operator has rank 1, so the nuclear transition generally satisfies $\Delta T = 0$ or $1$, subject to the usual triangle-rule and endpoint restrictions. A transition with $\Delta T = 2$ requires a higher-rank or nonstandard charge-exchange operator and is shown in parentheses rather than as a standard beta-decay selection rule.
 
