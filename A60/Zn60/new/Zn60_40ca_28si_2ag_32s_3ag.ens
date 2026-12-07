@@ -2,29 +2,23 @@
  60ZN  H TYP=FUL$AUT=LIJIE SUN AND JUN CHEN$CIT=ENSDF$CUT=30-Sep-2027$          
  60ZN  H TYP=FUL$AUT=E. BROWNE, J. K. TULI$CIT=NDS 114, 1849 (2013)$            
  60ZN2 H CUT=31-Dec-2012$                                                       
- 60ZN D  DATASET ADDED BY B. SINGH (MCMASTER), MAY 19, 1999 TO INCLUDE SD BAND  
- 60ZN2D  AND HIGH-SPIN INFORMATION FROM 1999Sv01, 1998SvZZ, 1998SvZY AND        
- 60ZN3D  1998De14                                                               
- 60ZN c  Reactions:                                                             
- 60ZN c  1999Sv01, 1998SvZZ, 1998SvZY: {+40}Ca({+28}Si,2|a|g) E=125 MeV,        
- 60ZN2c  {+40}Ca({+32}S,3|a|g) E=134 MeV                                        
+ 60ZN c  1999Sv01, 1998SvZY: {+40}Ca({+28}Si,2|a|g) E=125 MeV,                  
+ 60ZN2c  {+40}Ca({+32}S,3|a|g) E=134 MeV. measured |g|g, particle-|g|g using    
+ 60ZN3c  gammasphere array of Ge detectors and microball particle- detector     
+ 60ZN4c  array. Deduced SD band. Also see 1998SvZZ.                             
  60ZN c  1998De14: {+40}Ca({+32}S,3|a|g)                                        
- 60ZN c  1999Sv01 (also 1998SvZZ,1998SvZY): measured |g|g, particle-|g|g        
- 60ZN2c  using gammasphere array of Ge detectors and microball particle-        
- 60ZN3c  detector array. Deduced SD band.                                       
- 60ZN DG CC$ FROM BrIcc v2.2 (31-Mar-2008) 2008KiAA, "Frozen Orbitals" appr.    
  60ZN cG E,RI$From 1999Sv01                                                     
  60ZN cG M$From |g|g(|q)(DCO) data (1998SvZZ) and T{-1/2} considerations.       
  60ZN cL J$From 1999Sv01. The parentheses are added by the evaluator            
- 60ZN CL BAND(A)$ GS BAND                                                       
- 60ZN CL BAND(C)$ BAND STRUCTURE                                                
- 60ZN CL BAND(D)$ BAND STRUCTURE                                                
- 60ZN CL BAND(B)$ SD BAND (1999Sv01).                                           
- 60ZN2cL Q(intrinsic)=2.75 {i25} from lifetime data; |b{-2}=0.47 {i7}.          
- 60ZN3cL Configuration=[22,22], implying two holes in |pf7/2 and |n7/2 extruder 
- 60ZN4cL orbitals and two particles in |pg9/2 and |ng9/2 intruder orbitals.     
- 60ZN5cL Band intensity, as a fraction of channel intensity,                    
- 60ZN6cL is 60% {i4} in ({+28}Si,2|a|g) and 34% {i3} in ({+32}S,3|a|g)          
+ 60ZN cL BAND(A)$ GS BAND                                                       
+ 60ZN cL BAND(C)$ BAND STRUCTURE                                                
+ 60ZN cL BAND(D)$ BAND STRUCTURE                                                
+ 60ZN cL BAND(B)$ SD BAND (1999Sv01). Q(intrinsic)=2.75 {i25} from lifetime     
+ 60ZN2cL data; |b{-2}=0.47 {i7}. Configuration=[22,22], implying two holes in   
+ 60ZN3cL |pf7/2 and |n7/2 extruder orbitals and two particles in |pg9/2 and     
+ 60ZN4cL |ng9/2 intruder orbitals. Band intensity, as a fraction of channel     
+ 60ZN5cL intensity, is 60% {i4} in ({+28}Si,2|a|g) and 34% {i3} in              
+ 60ZN6cL ({+32}S,3|a|g)                                                         
  60ZN PN                                                                     5  
  60ZN  L     0         0+                                                   A   
  60ZN  L     1004.4 4  2+                                                   A   
@@ -73,7 +67,7 @@
  60ZN  L      33899 5 (30+)                                                 B   
  60ZN  G  3641.3   35   2.5  7                                                  
  60ZN  L  0+X                                                               C   
- 60ZN DL E         LEVEL ENERGY HELD FIXED IN LEAST-SQUARES ADJUSTMENT          
+ 60ZN dL E LEVEL ENERGY HELD FIXED IN LEAST-SQUARES ADJUSTMENT                  
  60ZN  L    567.3+X 9                                                       C   
  60ZN  G  567.3    9   1.2   3                                                  
  60ZN  L   1575.6+X23                                                       C   
@@ -85,7 +79,7 @@
  60ZN  L     7300+X 3                                                       C   
  60ZN  G 2332.5    11  5.0   6                                                  
  60ZN  L  0+Y                                                               D   
- 60ZN DL E         LEVEL ENERGY HELD FIXED IN LEAST-SQUARES ADJUSTMENT          
+ 60ZN dL E LEVEL ENERGY HELD FIXED IN LEAST-SQUARES ADJUSTMENT                  
  60ZN  L    756.6+Y 9                                                       D   
  60ZN  G  756.6    9   1.5   3                                                  
  60ZN  L   2005.0+Y13                                                       D   
@@ -96,4 +90,4 @@
  60ZN  G 2135.6    10  5.0   5                                                  
  60ZN  L   8414.4+Y22                                                       D   
  60ZN  G 2581.7    12  2.7   4                                                  
-                                                                                
+
