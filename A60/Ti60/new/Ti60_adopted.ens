@@ -15,15 +15,15 @@
  60TI3c  of {+58-60}Sc, {+60-62}Ti, and {+62-64}V via time-of-flight            
  60TI4c  magnetic-rigidity (ToF-B|r). Mass excess of {+60}Ti: -22100 {I240}.    
  60TI c  {+60}Ti decay measurements:                                            
- 60SC c  2026On01: Radioactive isotopes were produced via C({+82}Se,X) at E=215 
- 60SC2c  MeV/nucleon and selected by the FRIB ARIS separator, identified using  
- 60SC3c  the |DE-ToF method, and implanted into a segmented YSO scintillator at 
- 60SC4c  the first focal plane of the FRIB Decay Station (FDSi), surrounded by  
- 60SC5c  11 HPGe clover detectors, 15 LaBr{-3} detectors, and the VANDLE neutron
- 60SC6c  array. Another YSO-based implantation detector was placed at the second
- 60SC7c  focal plane and surrounded by the Modular Total Absorption Spectrometer
- 60SC8c  (MTAS). Measured implant-|b and implant-|b|g correlations. Deduced     
- 60SC9c  parent T{-1/2}.                                                        
+ 60TI c  2026On01: Radioactive isotopes were produced via C({+82}Se,X) at E=215 
+ 60TI2c  MeV/nucleon and selected by the FRIB ARIS separator, identified using  
+ 60TI3c  the |DE-ToF method, and implanted into a segmented YSO scintillator at 
+ 60TI4c  the first focal plane of the FRIB Decay Station (FDSi), surrounded by  
+ 60TI5c  11 HPGe clover detectors, 15 LaBr{-3} detectors, and the VANDLE neutron
+ 60TI6c  array. Another YSO-based implantation detector was placed at the second
+ 60TI7c  focal plane and surrounded by the Modular Total Absorption Spectrometer
+ 60TI8c  (MTAS). Measured implant-|b and implant-|b|g correlations. Deduced     
+ 60TI9c  parent T{-1/2}.                                                        
  60TI c  2025Ze04: Radioactive isotopes were produced via {+9}Be({+70}Zn,XG) at 
  60TI2c  E=345 MeV/nucleon and transported through the RIKEN BigRIPS separator. 
  60TI3c  The secondary beam impinged on a carbon target and a target frame. The 
@@ -36,44 +36,44 @@
  60TIAc  (ToF) array. The ZD-ADS is composed of an implantation detector,       
  60TIBc  LaBr{-3} detectors, a neutron ToF array, and a veto detector. Measured 
  60TICc  implant-|b and implant-|b|g correlations. Deduced parent T{-1/2}.      
- 60TI c  2011Da08: {+nat}Ta(86Kr,X) E=57.8 MeV/nucleon with the LISE2000        
+ 60TI c  2011Da08: {+nat}Ta({+86}Kr,X) E=57.8 MeV/nucleon with the LISE2000     
  60TI2c  spectrometer at GANIL. Heavy ions were implanted into a 1-mm-thick DSSD
  60TI3c  surrounded by four clover-type EXOGAM Ge detectors. |b particles were  
  60TI4c  detected by the implantation detector. Measured implant-|b and         
  60TI5c  implant-|b|g correlations. Deduced parent T{-1/2}.                     
- 60TI c  2005Ga01, 2003So21, 2003So02: Sc, T, V, Cr, Mn, Fe, and Co radioactive 
- 60TI2c  isotopes were produced via 58Ni(76Ge,X) at E=61.8 MeV/nucleon,         
+ 60TI c  2005Ga01, 2003So21, 2003So02: Sc, Ti, V, Cr, Mn, Fe, and Co radioactive
+ 60TI2c  isotopes were produced via {+58}Ni({+76}Ge,X) at E=61.8 MeV/nucleon,   
  60TI3c  separated by the GANIL LISE3 spectrometer, and implanted into a        
  60TI4c  1500-|mm-thick DSSD. |b particles were detected by the implantation    
  60TI5c  detector. |g rays were detected by four Ge detectors. Measured E|g,    
  60TI6c  I|g, |b|g-coin, implant-|b correlations, and implant-|b|g correlations.
  60TI7c  Deduced parent T{-1/2}, decay scheme, and decay branching ratios. Also 
  60TI8c  see theses 2005GaZR and 2002MaZN.                                      
- 60TI cG E,RI$From 9BE(61V,60TIG).                                              
- 60TI cL E$From E|g data in 9BE(61V,60TIG).                                     
+ 60TI cG E,RI$From {+9}Be({+61}V,{+60}Ti|g).                                    
+ 60TI cL E$From E|g data in {+9}Be({+61}V,{+60}Ti|g).                           
  60TI cL J(A)$From systematics and shell-model calculations (2014Ga07).         
  60TI  XA9BE(61V,60TIG)                                                         
  60TI PN                                                                     6  
- 60TI  L 0.0         0+                22.3 MS   6                              
+ 60TI  L 0.0          0+               22.3 MS   6                              
  60TIX L XREF=A                                                                 
+ 60TI2 L %B-=100 $ %B-N=?                                                       
  60TI cL T$22.3 ms {I6} from the Bayesian posterior distribution of T{-1/2}     
  60TI2cL (2026On01). The measured implant-|b|g decay curve gated on a 111-keV |g
  60TI3cL was fitted using a Bateman equation including T{-1/2} values for the   
  60TI4cL parent, daughter, and granddaughter; P{-1n}, P{-2n}, and P{-3n}        
  60TI5cL branching ratios; activity at the decay-curve peak; and a constant     
  60TI6cL background. Fit-parameter posterior distributions were obtained via    
- 60TI7cL Markov chain Monte Carlo (MCMC) sampling. Others: $22.6 \pm 0.8\text{  
- 60TI8cL ms}$ (2025Ze04 supplemental material), 22.4 ms {I25} (2011Da08), and 22
- 60TI9cL ms {I2} (2005Ga01, 2003So21), all from fit of the implant-|b(t)        
+ 60TI7cL Markov chain Monte Carlo (MCMC) sampling. Others: 22.6 ms {I8}         
+ 60TI8cL (2025Ze04 supplemental material), 22.4 ms {I25} (2011Da08), and 22 ms  
+ 60TI9cL {I2} (2005Ga01, 2003So21), all from fit of the implant-|b(t)           
  60TIAcL correlations.                                                          
- 60TI2 L %B-=100 $ %B-N=?                                                       
- 35NA2cL Experimental %|b{+-}n values are unknown.                              
- 35NA cL $Theoretical %|b{+-}0n=97, %|b{+-}1n=3 (2021Mi17).                     
- 35NA cL $Theoretical %|b{+-}0n=97, %|b{+-}1n=3 (2019Mo01).                     
- 60TI  L  850      5   (2+)                                                 A   
+ 60TI cL $Experimental %|b{+-}n values are unknown.                             
+ 60TI cL $Theoretical %|b{+-}0n=97, %|b{+-}1n=3 (2021Mi17).                     
+ 60TI cL $Theoretical %|b{+-}0n=97, %|b{+-}1n=3 (2019Mo01).                     
+ 60TI  L 850       5  (2+)                                                  A   
  60TIX L XREF=A                                                                 
- 60TI  G  850      5   100                                                      
- 60TI  L  1716     7   (4+)                                                 A   
+ 60TI  G 850       5  100                                                       
+ 60TI  L 1716      7  (4+)                                                  A   
  60TIX L XREF=A                                                                 
- 60TI  G  866      5   100                                                      
+ 60TI  G 866       5  100                                                       
 

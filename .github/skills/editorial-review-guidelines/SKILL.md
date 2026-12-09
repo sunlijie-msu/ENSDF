@@ -12,10 +12,12 @@ description: >
 
 Column/field rules: `.github/agents/ENSDF-Agent.agent.md`. Spot-check policy: `.github/copilot-instructions.md`.
 
-**Scope:** `c`, `cL`, `cG`, `cB`, `cE`, `cN`, `cP`, `cQ` comment records and continuation comment lines. Read data records for context; do not edit them.
+**Scope:** `c`, `cL`, `cG`, `cB`, `cE`, `cN`, `cP` comment records and their continuation lines. Read data records for context; do not edit them.
+- Never edit Q data records or `cQ` comments and their continuations, including column shifts.
 **Action Policy:** Review and revise verified comment defects by default; report changes. Check only when the user requests no edits.
 - Flag letters, marks, and labels are human-controlled: parenthesized letters in an identifier (`cL J(A)$`, `cL E(B)$`, `cG E(B),RI(B)$`) name the col-77 flag of the records the comment applies to; such lines may be reworded, but the flag letter must never be changed.
 - General and per-reference comments are editable, but keep edits surgical and meaning-preserving.
+- Preserve grammatical parallelism and sentence structure unless a correction is necessary.
 
 ## Error Classes
 
