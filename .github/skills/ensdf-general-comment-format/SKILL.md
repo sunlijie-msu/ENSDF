@@ -6,14 +6,14 @@ description: "Defines ENSDF general comment 80-column fields, c identifiers, and
 # General Comment
 
 
-| Field | Columns | Description                                                       |
-| :---- | :------ | :---------------------------------------------------------------- |
-| NUCID | 1–5     | Nuclide identification (e.g., ` 35P `, ` 76AS`, `127I `, `152GD`) |
-| CONT  | 6       | Blank, or an alphanumeric continuation identifier other than `1`  |
-| C     | 7       | Comment identifier: `c`                                           |
-| RTYPE | 8       | Blank, or Record type being commented on                          |
-| PSYM  | 9       | Blank, or Particle symbol `N` or `P`                              |
-| CTEXT | 10–80   | Comment text                                                      |
+| Field | Columns | Description                                                         |
+| :---- | :------ | :------------------------------------------------------------------ |
+| NUCID | 1–5     | Nuclide identification (e.g., ` 35P `, ` 76AS`, `127I `, `152GD`)   |
+| CONT  | 6       | Blank, or an alphanumeric continuation identifier other than `1`    |
+| C     | 7       | Comment identifier: `c`                                             |
+| RTYPE | 8       | Blank, or Record type being commented on                            |
+| PSYM  | 9       | Blank, or Particle symbol `N` or `P`                                |
+| CTEXT | 10–80   | Comment text. Must start with a `$` character if RTYPE is specified |
 
 ## Notes
 
@@ -25,10 +25,10 @@ description: "Defines ENSDF general comment 80-column fields, c identifiers, and
  34AL c  Comment for the entire dataset.
 ```
 
-3. A general comment with a specified `RTYPE` applies all records of that `RTYPE` in the dataset.
+3. A general comment with a specified `RTYPE` applies all records of that `RTYPE` in the dataset. `$` delimiter cannot be omitted.
 - Example:
 ```
- 34S  cL Comment for all L records.
- 34CL cG Comment for all G records.
+ 34S  cL $Comment for all L records.
+ 34CL cG $Comment for all G records.
 ```
 
