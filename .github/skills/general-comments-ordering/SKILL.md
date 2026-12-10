@@ -11,7 +11,7 @@ ENSDF 80-column data record and field definitions, structural rules, column posi
 
 Arrange general comments (non-record-specific) at the top of the Adopted Dataset file after Q-value comments and before any record-specific general comments. Follow this order:
 
-1. **Isotope Discovery** — experimental details, discovery references
+1. **Isotope Discovery (Discovery Reference)** — experimental details 
 2. **Production** — methods and reaction studies
 3. **Decay Measurements** — half-life, decay modes, branching ratios
 4. **Radius Measurement** — nuclear radius determinations
