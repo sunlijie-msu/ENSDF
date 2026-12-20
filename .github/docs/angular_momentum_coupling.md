@@ -204,10 +204,10 @@ $$
 4. If $\log f^{1u}t \geq 11.0$ and $\log f^{2u}t < 13.8$, assign $\Delta J = 0, 1, 2$ with $\Delta\pi = \text{yes or no}$: allowed, 1st-forbidden, or 2nd-forbidden non-unique transition.
 
 For a parent $J^\pi = 5/2^+$, applying the policies above:
-1. If $\log f^{a}t < 5.9$, the possible final $J^\pi$ values are $3/2^+,5/2^+,7/2^+$: allowed transition.
-2. If $\log f^{a}t \geq 5.9$ and $\log f^{1u}t < 8.5$, the possible final $J^\pi$ values are $3/2^\pm,5/2^\pm,7/2^\pm$: allowed or 1st-forbidden non-unique transition.
-3. If $\log f^{1u}t \geq 8.5$ and $\log f^{1u}t < 11.0$, the possible final $J^\pi$ values are $1/2^-,3/2^\pm,5/2^\pm,7/2^\pm,9/2^-$: allowed or 1st-forbidden transition.
-4. If $\log f^{1u}t \geq 11.0$ and $\log f^{2u}t < 13.8$, the possible final $J^\pi$ values are $1/2^\pm,3/2^\pm,5/2^\pm,7/2^\pm,9/2^\pm$: allowed, 1st-forbidden, or 2nd-forbidden non-unique transition.
+1. If $\log f^{a}t < 5.9$, the possible daughter levels' $J^\pi$ values are $3/2^+,5/2^+,7/2^+$: allowed transition.
+2. If $\log f^{a}t \geq 5.9$ and $\log f^{1u}t < 8.5$, the possible daughter $J^\pi$ values are $3/2^\pm,5/2^\pm,7/2^\pm$: allowed or 1st-forbidden non-unique transition.
+3. If $\log f^{1u}t \geq 8.5$ and $\log f^{1u}t < 11.0$, the possible daughter $J^\pi$ values are $1/2^-,3/2^\pm,5/2^\pm,7/2^\pm,9/2^-$: allowed or 1st-forbidden transition.
+4. If $\log f^{1u}t \geq 11.0$ and $\log f^{2u}t < 13.8$, the possible daughter $J^\pi$ values are $1/2^\pm,3/2^\pm,5/2^\pm,7/2^\pm,9/2^\pm$: allowed, 1st-forbidden, or 2nd-forbidden non-unique transition.
 
 #### Applying the Policies to measured $\log ft$ with uncertainties
 
@@ -215,9 +215,9 @@ For a parent $J^\pi = 5/2^+$, applying the policies above:
 2. If a $\log f^{a}t$ value is $< 5.9$ but its upper bound is $\geq 5.9$, such as $\log f^{a}t = 5.82^{+0.13}_{-0.11}$, the transition is `possible allowed`. The $J^\pi$ argument is weak and should be put in parentheses: `(3/2+,5/2+,7/2+)`.
 3. $\log f^{a}t \geq 5.9$ and $\log f^{1u}t < 8.5$, means the lower bound needs to be $\geq 5.9$ and the upper bound needs to be $< 8.5$, such as $\log f^{a}t = 6.29 \pm 0.11$ and $\log f^{1u}t = 8.10 \pm 0.12$, the transition cannot be `1st-forbidden unique`. Combining the two possible options: `allowed` and `1st-forbidden non-unique` transitions, the $J^\pi$ assignment is `3/2,5/2,7/2`, with both `+/-` paritites possible.
 4. When use $\log f^{1u}t < 8.5$ to rule out `1st-forbidden unique`, it should be calculated as $\log f_{1u}t$. Avoid comparing $\log f^{a}t$ with 8.5.
-5. If the $\log f^{a}t$ is a lower limit, $J^\pi$ cannot be assigned solely from $\beta$ decay without other supporting evidence, such as gamma multipolarity or transferred angular momentum other measurements. Otherwise, omit $J^\pi$.
-6. The lower threshold of $13.8$ for `2nd-forbidden unique` transitions was $12.8$ in NDS Policies.
-7. The above thresholds apply to $Z < 80$ nuclei.
+5. If the $\log ft$ is a lower limit, $J^\pi$ cannot be assigned solely from $\beta$ decay without other supporting evidence, such as gamma multipolarity or transferred angular momentum other measurements. Otherwise, omit $J^\pi$.
+7. The above thresholds apply to $Z < 80$ nuclei and only if the decay scheme is considered complete.
+8. The lower threshold of $13.8$ for `2nd-forbidden unique` transitions was $12.8$ in NDS Policies.
 
 #### Notes
 -  All allowed and forbidden unique $\beta$ transitions are calculated correctly regarding their shapes. 1st-forbidden non-unique transitions are calculated as allowed; 2nd-forbidden non-unique transitions as 1st-forbidden unique; 3rd-forbidden non-unique transitions as 2nd-forbidden unique; etc.
