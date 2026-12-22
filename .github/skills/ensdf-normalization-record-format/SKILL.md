@@ -5,81 +5,95 @@ description: "Defines ENSDF normalization (N) and production-normalization (PN) 
 
 # Normalization Record (N-record)
 
-ENSDF 80-column rules and uncertainty notation: `.github/agents/ENSDF-Agent.agent.md`.
+```text
+Example:
+12345678901234567890123456789012345678901234567890123456789012345678901234567890
+ MMXX  N NR        DRNT      DTBR      DBNB      DNB   NP     DP                
+ 35P   N 0.5       1 1.0     1 0.5     1 1.0     1     1.0    1                 
+```
 
-Normalization record for decay and capture data. Fields use 1-based columns:
+| Field | Columns | Description                                                        |
+| :---- | :------ | :----------------------------------------------------------------- |
+| NUCID | 1–5     | Nuclide identification (e.g., ` 35P `, ` 76AS`, `127I `, `152GD`)  |
+| CONT  | 6       | Blank, or an alphanumeric continuation identifier other than `1`   |
+| SPACE | 7       | Must be blank                                                      |
+| RTYPE | 8       | Record type `N` for normalization                                  |
+| SEQ   | 9       | Blank, or integer linking this `N` record to its `P` record        |
+| NR    | 10–19   | Photon normalization                                               |
+| DNR   | 20–21   | Uncertainty in NR                                                  |
+| NT    | 22–29   | Transition normalization                                           |
+| DNT   | 30–31   | Uncertainty in NT                                                  |
+| BR    | 32–39   | Branching-ratio multiplier                                         |
+| DBR   | 40–41   | Uncertainty in BR                                                  |
+| NB    | 42–49   | Beta/EC normalization                                              |
+| DNB   | 50–55   | Uncertainty in NB                                                  |
+| NP    | 56–62   | Delayed-particle normalization                                     |
+| DNP   | 63–64   | Uncertainty in NP                                                  |
+| SPACE | 65–80   | Must be blank                                                      |
+
+## N-Record Rules
+
+- Must precede `L`, `G`, `B`, `E`, `A`, and `DP` records.
+- Required if an absolute normalization is possible.
+- Used mainly with decay and (n,γ) reaction data sets.
+
+# Production Normalization Record (PN-record)
 
 ```text
 Example:
 12345678901234567890123456789012345678901234567890123456789012345678901234567890
- 35P   N 0.5       1 1.0     1 0.5     1 1.0     1     1.0    1                 
+ MMXX PN NRxBR     U1NTxBR   U2          NBxBR   UNC3  NP     U4            CO  
  35P  PN 0.25      1 0.5     1           1.0     1     1.0    1              6  
 ```
 
-| Field | Columns | Description                                                       |
-| :---- | :------ | :---------------------------------------------------------------- |
-| NUCID | 1–5     | Nuclide identification (e.g., ` 35P `, ` 76AS`, `127I `, `152GD`) |
-| CONT  | 6       | Blank, or an alphanumeric continuation identifier other than `1`  |
-| SPACE | 7       | Must be blank                                                     |
-| RTYPE | 8       | Record type `N` for normalization                                 |
-| Sequence | 9 | Blank unless an integer links this `N` record to its associated `P` record |
-| NR / DNR | 10-19 / 20-21 | Photon normalization and uncertainty |
-| NT / DNT | 22-29 / 30-31 | Transition normalization and uncertainty |
-| BR / DBR | 32-39 / 40-41 | Branching-ratio multiplier and uncertainty |
-| NB / DNB | 42-49 / 50-55 | Beta/EC normalization and uncertainty |
-| NP / DNP | 56-62 / 63-64 | Delayed-particle normalization and uncertainty |
-| SPACE | 65-80 | Blank |
+| Field | Columns | Description                                                        |
+| :---- | :------ | :----------------------------------------------------------------- |
+| NUCID | 1–5     | Nuclide identification (e.g., ` 35P `, ` 76AS`, `127I `, `152GD`)  |
+| CONT  | 6       | Blank, or an alphanumeric continuation identifier other than `1`   |
+| RTYPE | 7–8     | Record type `PN` for production normalization                      |
+| SPACE | 9       | Must be blank                                                      |
+| NRxBR | 10–19   | Combined photon normalization                                      |
+| UNC1  | 20–21   | Uncertainty in NRxBR                                               |
+| NTxBR | 22–29   | Combined transition normalization                                  |
+| UNC2  | 30–31   | Uncertainty in NTxBR                                               |
+| SPACE | 32–41   | Must be blank                                                      |
+| NBxBR | 42–49   | Combined beta/EC normalization                                     |
+| UNC3  | 50–55   | Uncertainty in NBxBR                                               |
+| NP    | 56–62   | Delayed-particle normalization                                     |
+| UNC4  | 63–64   | Uncertainty in NP                                                  |
+| SPACE | 65–76   | Must be blank                                                      |
+| C     | 77      | Comment flag                                                       |
+| OPT   | 78      | Intensity option for Nuclear Data Sheets drawings                  |
+| SPACE | 79–80   | Must be blank                                                      |
 
-## Rules
-Must precede L, G, B, E, A, DP records.
-Required if an absolute normalization is possible.
-Used mainly with decay and (n,g) reaction data sets.
+## PN-Record Rules
 
-# Production Normalization Record (PN-record)
+- Must follow the `N` record, if present.
+- Should be given when `G` records with intensities are present.
 
-| Field | Columns | Description                                                       |
-| :---- | :------ | :---------------------------------------------------------------- |
-| NUCID | 1–5     | Nuclide identification (e.g., ` 35P `, ` 76AS`, `127I `, `152GD`) |
-| CONT  | 6       | Blank, or an alphanumeric continuation identifier other than `1`  |
-| RTYPE | 7-8 | `PN` |
-| SPACE | 9 | Blank |
-| NRxBR / UNC1 | 10-19 / 20-21 | Combined photon normalization and uncertainty |
-| NTxBR / UNC2 | 22-29 / 30-31 | Combined transition normalization and uncertainty |
-| SPACE | 32-41 | Blank |
-| NBxBR / UNC3 | 42-49 / 50-55 | Combined beta/EC normalization and uncertainty |
-| NP / UNC4 | 56-62 / 63-64 | Delayed-particle normalization and uncertainty |
-| SPACE | 65-76 | Blank |
-| C  | 77 | Comment flag |
-| OPT | 78 | Intensity option for Nuclear Data Sheets drawings |
-| SPACE | 79-80 | Blank |
+### OPT (Column 78)
 
-## OPT (Column 78)
+| OPT | Intensity Displayed                  | Comment in Drawing                        | Typical Use                        |
+| :-- | :----------------------------------- | :---------------------------------------- | :--------------------------------- |
+| 1   | TI or RI × (1+α)                     | Relative I(γ+ce)                          |                                    |
+| 2   | TI × NT or RI × NR × (1+α)           | I(γ+ce) per 100 (mode) decays             |                                    |
+| 3   | TI × NT × BR or RI × BR × NR × (1+α) | I(γ+ce) per 100 parent decays             |                                    |
+| 4   | RI × NT × BR                         | I(γ) per 100 parent decays                |                                    |
+| 5   | RI                                   | Relative I(γ)                             | Most common for reaction data sets |
+| 6   | RI                                   | Relative photon branching from each level | Adopted data sets                  |
+| 7   | RI                                   | % photon branching from each level        |                                    |
 
-| OPT | Intensity displayed | Comment in drawing |
-| :-- | :------------------ | :----------------- |
-| 1 | TI or RI×(1+α) | Relative I(γ+ce) |
-| 2 | TI×NT or RI×NR×(1+α) | I(γ+ce) per 100 (mode) decays |
-| 3 | TI×NT×BR or RI×BR×NR×(1+α) | I(γ+ce) per 100 parent decays |
-| 4 | RI×NT×BR | I(γ) per 100 parent decays |
-| 5 | RI | Relative I(γ) | Most common for reaction data sets |
-| 6 | RI | Relative photon branching from each level | Adopted data sets |
-| 7 | RI | % photon branching from each level |
+# Normalization Multipliers
 
-## Rules
+| Multiplier | Full Name                   | Apply To                                                    | Local Normalization (to Branch Level) | Global Normalization (to Parent Level) |
+| :--------- | :-------------------------- | :---------------------------------------------------------- | :------------------------------------ | :------------------------------------- |
+| **NR**     | Photon Multiplier           | Relative photons (**RI**)                                   | Photons per 100 branch decays         | RI × (NR × BR)                         |
+| **NT**     | Transition Multiplier       | Relative transitions (**TI** in `G` records)                | Transitions per 100 branch decays     | TI × (NT × BR)                         |
+| **BR**     | Branching-Ratio Multiplier  | **N/A** (bridge)                                            | Bridge from branch → parent           | Multiplies NR, NT, and NB              |
+| **NB**     | Beta/EC Multiplier          | Relative **IB** in `B` records; **IB/IE/TI** in `E` records | Intensity per 100 branch decays       | IB × (NB × BR)                         |
+| **NP**     | Delayed-Particle Multiplier | Delayed transitions                                         | **N/A** (direct step)                 | Intensity per 100 decays of precursor  |
 
-Must follow N record, if N record present.
-It should be given when G records with intensities are present.
-
-
-| Multiplier | Full Name | Apply To | Local Normalization (To Branch Level) | Global Normalization (To Parent Level) |
-| :--- | :--- | :--- | :--- | :--- |
-| **NR** | Photon Multiplier | Relative Photons (**RI**) | Photons per 100 branch decays | $RI \times (NR \times BR)$ |
-| **NT** | Transition Multiplier | Relative Transitions (**TI** in Gamma records) | Transitions per 100 branch decays | $TI \times (NT \times BR)$ |
-| **BR** | Branching Ratio Multiplier | **N/A** (Bridge) | Bridge from Branch $\rightarrow$ Parent | Multiplies NR, NT, and NB |
-| **NB** | Beta/EC Multiplier | Rel. **IB** in Beta records; **IB/IE/TI** in EC records | Intensity per 100 branch decays | $IB \times (NB \times BR)$ |
-| **NP** | Delayed Particle Multiplier | Delayed Transitions | **N/A** (Direct Step) | Intensity per 100 decays of precursor |
-
-### **Absolute Intensity Formulas**
+# **Absolute Intensity Formulas**
 
 The following formulas calculate the **absolute intensity** (per 100 decays of the parent/precursor nuclide):
 
