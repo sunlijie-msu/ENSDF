@@ -9,6 +9,13 @@ ENSDF 80-column rules and uncertainty notation: `.github/agents/ENSDF-Agent.agen
 
 Normalization record for decay and capture data. Fields use 1-based columns:
 
+```text
+Example:
+12345678901234567890123456789012345678901234567890123456789012345678901234567890
+ 35P   N 0.500     1 1.000   1 0.500   1 2.000   1     1.000  1                 
+ 34CL PN 0.250     1 0.500   1           1.000   1     1.000  1                 
+```
+
 | Field | Columns | Meaning |
 | :--- | :--- | :--- |
 | NUCID | 1-5 | Nuclide identification |
