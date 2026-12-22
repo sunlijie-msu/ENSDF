@@ -106,6 +106,8 @@ For any skill that processes source data into ENSDF records, place a user-fillab
 
 ### Recommended Operating Procedures
 
+- Before writing a skill in an existing family (e.g., record formats), read its sibling skills and match their layout.
+
 ---
 
 ## Anti-Patterns
