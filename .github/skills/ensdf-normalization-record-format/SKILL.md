@@ -13,22 +13,26 @@ Normalization record for decay and capture data. Fields use 1-based columns:
 Example:
 12345678901234567890123456789012345678901234567890123456789012345678901234567890
  35P   N 0.500     1 1.000   1 0.500   1 2.000   1     1.000  1                 
- 34CL PN 0.250     1 0.500   1           1.000   1     1.000  1                 
+ 34CL  PN0.250     1 0.500   1           1.000   1     1.000  1                 
 ```
 
-| Field | Columns | Meaning |
-| :--- | :--- | :--- |
-| NUCID | 1-5 | Nuclide identification |
-| CONT | 6 | Blank or continuation identifier |
-| RECORD ID | 7-8 | ` N` |
-| Sequence | 9 | Blank unless an integer links an `N` record to its associated `P` record |
+| Field | Columns | Description                                                       |
+| :---- | :------ | :---------------------------------------------------------------- |
+| NUCID | 1–5     | Nuclide identification (e.g., ` 35P `, ` 76AS`, `127I `, `152GD`) |
+| CONT  | 6       | Blank, or an alphanumeric continuation identifier other than `1`  |
+| SPACE | 7       | Must be blank                                                     |
+| RTYPE | 8       | Record type `N` for normalization                                 |
+| Sequence | 9 | Blank unless an integer links this `N` record to its associated `P` record |
 | NR / DNR | 10-19 / 20-21 | Photon normalization and uncertainty |
 | NT / DNT | 22-29 / 30-31 | Transition normalization and uncertainty |
 | BR / DBR | 32-39 / 40-41 | Branching-ratio multiplier and uncertainty |
 | NB / DNB | 42-49 / 50-55 | Beta/EC normalization and uncertainty |
 | NP / DNP | 56-62 / 63-64 | Delayed-particle normalization and uncertainty |
+| SPACE | 65-80 | Blank |
 
-Use `NR` for relative photon intensity (`RI`), `NT` for relative transition intensity (`TI`), `NB` for relative beta/EC intensity, and `NP` for delayed-transition intensity. `BR` converts branch-normalized intensities to parent-decay normalization.
+Must precede L, G, B, E, A, DP records.
+Required if an absolute normalization is possible;
+used mainly with decay and (n,g) reaction data sets.
 
 # Production Normalization Record (PN-record)
 
@@ -38,9 +42,11 @@ Production-normalization record; field layout:
 | :--- | :--- | :--- |
 | NUCID | 1-5 | Nuclide identification |
 | CONT | 6 | Blank or continuation identifier |
-| RECORD ID | 7-8 | `PN` |
+| SPACE | 7 | Must be blank |
+| RTYPE | 8-9 | `PN` |
 | NRxBR / UNC1 | 10-19 / 20-21 | Combined photon normalization and uncertainty |
 | NTxBR / UNC2 | 22-29 / 30-31 | Combined transition normalization and uncertainty |
+| SPACE | 32-41 | Blank |
 | NBxBR / UNC3 | 42-49 / 50-55 | Combined beta/EC normalization and uncertainty |
 | NP / UNC4 | 56-62 / 63-64 | Delayed-particle normalization and uncertainty |
 | C | 77 | Comment flag |
