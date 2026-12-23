@@ -93,7 +93,7 @@ Example:
 | **NB**     | Beta/EC Multiplier          | Relative **IB** in `B` records; **IB/IE/TI** in `E` records | Intensity per 100 branch decays       | IB × (NB × BR)                         |
 | **NP**     | Delayed-Particle Multiplier | Delayed transitions                                         | **N/A** (direct step)                 | Intensity per 100 decays of precursor  |
 
-# **Absolute Intensity Formulas**
+# Absolute Intensity Formulas
 
 The following formulas calculate the **absolute intensity** (per 100 decays of the parent/precursor nuclide):
 
