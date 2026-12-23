@@ -2,7 +2,7 @@
  60V   H TYP=FUL$AUT=LIJIE SUN AND JUN CHEN$CIT=ENSDF$CUT=30-Sep-2027$          
  60V   H TYP=FUL$AUT=E. BROWNE, J. K. TULI$CIT=NDS 114, 1849 (2013)$            
  60V 2 H CUT=31-Dec-2012$                                                       
- 60V  DG CC$FROM BrIcc v2.3e (17-Jun-2020) 2008Ki07, "Frozen Orbitals" appr.    
+ 60V  dG CC$FROM BrIcc v2.3e (17-Jun-2020) 2008Ki07, "Frozen Orbitals" appr.    
  60V  dL E$Least-squares fitting is done by GLSC (version 16-Nov-2026)          
  60V  c  2021Wi05: Neutron-rich exotic nuclei were produced via the projectile  
  60V 2c  fragmentation of a 345-MeV/nucleon {+238}U primary beam impinging on a 
@@ -11,22 +11,22 @@
  60V 5c  spectrometer, and implanted into the Advanced Implantation Detector    
  60V 6c  Array (AIDA) surrounded by the EUroball RIKEN Cluster Array (EURICA) of
  60V 7c  84 HPGe crystals arranged in 12 clusters. Measured E|g, I|g, implant-|g
- 60V 8c  correlations, |g|g-coin. Deduced levels, isomer T{-1/2}, and transition
- 60V 9c  strengths.                                                             
+ 60V 8c  correlations, and |g|g-coin. Deduced levels, isomer T{-1/2}, and       
+ 60V 9c  transition strengths.                                                  
  60V  c  2012Ka36: Neutron-rich exotic nuclei were produced via the in-flight   
  60V 2c  fission of a 345-MeV/nucleon {+238}U primary beam impinging on a Be    
  60V 3c  target, analyzed and identified by the RIKEN BigRIPS fragment          
  60V 4c  separator, transported to the focal plane of the ZeroDegree            
  60V 5c  spectrometer, and implanted into an aluminum stopper. |g rays from     
  60V 6c  microsecond isomers were detected by three clover-type HPGe detectors. 
- 60V 7c  Measured E|g, I|g, implant-|g correlations, |g|g-coin. Deduced levels  
- 60V 8c  and isomer T{-1/2}.                                                    
+ 60V 7c  Measured E|g, I|g, implant-|g correlations, and |g|g-coin. Deduced     
+ 60V 8c  levels and isomer T{-1/2}.                                             
  60V  c  2010Da06, 1999DaZQ: Neutron-rich isotopes were porduced via the        
  60V 2c  projectile fragmentation of a 60.5-MeV/nucleon {+86}Kr primary beam    
  60V 3c  impinging on a rotating 100-um-thick {+nat}Ni target, separated by the 
  60V 4c  GANIL LISE spectrometer, and implanted into a 500-um-thick             
  60V 5c  position-sensitive silicon detector. Measured E|g, I|g, implant-|g     
- 60V 6c  correlations, |g|g-coin. Deduced levels and isomer T{-1/2}.            
+ 60V 6c  correlations, and |g|g-coin. Deduced levels and isomer T{-1/2}.        
  60V  cL $Evaluators adopt the placement proposed by 2021Wi05 based on the      
  60V 2cL absence of coincidence between the 99.1|g and 103.2|g transitions,     
  60V 3cL their intensity balance, and consistent decay curves from 2021Wi05.    
@@ -34,7 +34,7 @@
  60V  cG E,RI$From 2021Wi05.                                                    
  60V  cL E$From E|g data in 2021Wi05.                                           
  60V   P 103.2     1                   0.203 US  4                              
- 60V   N 0.479     9            1.0                                             
+ 60V   N 0.479     9           1.0                                              
  60V  PN                                                                     3  
  60V   L 0.0                                                                    
  60V   L 4.10      14                                                           
@@ -54,7 +54,7 @@
  60V 3cL (2021Wi05). Others: |t=330 ns {I+36-33} deduced from T{-1/2}=229 ns    
  60V 4cL {I+25-23} from implant-(99.7+104.0|g)(t) (2012Ka36). |t=462 ns {I130}  
  60V 5cL deduced from T{-1/2}=320 ns {I90} from implant-98.9|g(t) (2010Da06,    
- 60V 6cL 1999DaZQ). Discrepancy: |t=19(4) ns deduced from T{-1/2}=13 ns {I3}    
+ 60V 6cL 1999DaZQ). Discrepancy: |t=19 ns {I4} deduced from T{-1/2}=13 ns {I3}  
  60V 7cL from implant-103.2|g(t) (2010Da06,1999DaZQ).                           
  60V   G 99.1      1  100    2  [E2]                   0.392  6               N 
  60V S G  KC=0.353 5$LC=0.0348 5$MC=0.00449 7                                   
@@ -68,4 +68,4 @@
  60V 2 G %IG=24.9 7                                                             
  60V  cG E$others: 104.0 {I5} (2012Ka36); 103.2 {I5} (2010Da06, 1999DaZQ).      
  60V  cG RI$other: 60 {I8} (2012Ka36).                                          
-                                                                                
+
