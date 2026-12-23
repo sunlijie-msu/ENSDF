@@ -59,7 +59,7 @@ Example:
 | SPACE | 32–41   | Must be blank                                                     |
 | NBxBR | 42–49   | Combined beta/EC normalization                                    |
 | UNC3  | 50–55   | Uncertainty in NBxBR                                              |
-| NP    | 56–62   | Delayed-particle normalization                                    |
+| NP    | 56–62   | Delayed-particle normalization (never used)                       |
 | UNC4  | 63–64   | Uncertainty in NP                                                 |
 | SPACE | 65–76   | Must be blank                                                     |
 | C     | 77      | Comment flag                                                      |
@@ -70,6 +70,7 @@ Example:
 
 - Must follow the `N` record, if present.
 - Should be given when `G` records with intensities are present.
+- The OPT field in `PN` records is frequently used. Other fields in `PN` records are rarely used.
 
 ### OPT (Column 78)
 
@@ -85,30 +86,32 @@ Example:
 
 # Normalization Multipliers
 
-| Multiplier | Full Name                   | Apply To                                                    | Local Normalization (to Branch Level) | Global Normalization (to Parent Level) |
-| :--------- | :-------------------------- | :---------------------------------------------------------- | :------------------------------------ | :------------------------------------- |
-| **NR**     | Photon Multiplier           | Relative photons (**RI**)                                   | Photons per 100 branch decays         | RI × (NR × BR)                         |
-| **NT**     | Transition Multiplier       | Relative transitions (**TI** in `G` records)                | Transitions per 100 branch decays     | TI × (NT × BR)                         |
-| **BR**     | Branching-Ratio Multiplier  | **N/A** (bridge)                                            | Bridge from branch → parent           | Multiplies NR, NT, and NB              |
-| **NB**     | Beta/EC Multiplier          | Relative **IB** in `B` records; **IB/IE/TI** in `E` records | Intensity per 100 branch decays       | IB × (NB × BR)                         |
-| **NP**     | Delayed-Particle Multiplier | Delayed transitions                                         | **N/A** (direct step)                 | Intensity per 100 decays of precursor  |
+| Multiplier | Full Name                   | Apply To                                                                     | Local Normalization (to Branch Decay)      | Global Normalization (to Parent Decay)                    |
+| :--------- | :-------------------------- | :--------------------------------------------------------------------------- | :----------------------------------------- | :-------------------------------------------------------- |
+| **NR**     | Photon Multiplier           | Relative photon intensity (**RI** in `G` records)                            | Photon intensity per 100 branch decays     | Absolute photon intensity per 100 parent decays           |
+| **NT**     | Transition Multiplier       | Relative transition intensity (**TI** in `G` records)                        | Transition intensity per 100 branch decays | Absolute transition intensity per 100 parent decays       |
+| **BR**     | Branching-Ratio Multiplier  | **NR, NT, NB** (bridge)                                                      | N/A                                        | Bridge from per branch decay to per parent decay          |
+| **NB**     | Beta/EC Multiplier          | Relative beta intensity (**IB** in `B` records; **IB/IE/TI** in `E` records) | Beta intensity per 100 branch decays       | Absolute beta intensity per 100 parent decays             |
+| **NP**     | Delayed-Particle Multiplier | Delayed transitions (**IP** in `DP` records)                                 | **N/A** (direct to parent decays)          | Absolute delayed particle intensity per 100 parent decays |
 
 # Absolute Intensity Formulas
 
 The following formulas calculate the **absolute intensity** (per 100 decays of the parent/precursor nuclide):
 
-1.  **Absolute Photon Intensity ($I_\gamma$):**
+1.  **Absolute Photon Intensity ($\%I_\gamma$) per 100 parent decays:**
     $$I_\gamma (\text{abs}) = RI \times (NR \times BR)$$
     *(Note: $NR \times BR$ is the combined multiplier in the PN-record.)*
+    *$RI \times NR$: photon intensity per 100 decays through this branch.*
 
-2.  **Absolute Total Transition Intensity ($I_{tot}$):**
+2.  **Absolute Transition Intensity ($\%I_{tot}$) per 100 parent decays:**
     $$I_{tot} (\text{abs}) = TI \times (NT \times BR)$$
-    *(Note: This includes conversion electrons; $TI \times NT \times BR$ is Option 3 in the NDS drawing logic.)*
+    *(Note: This includes conversion electrons; PN Option 3 in the NDS drawing.)*
+    *$TI \times NT$: transition intensity per 100 decays through this branch.*
 
-3.  **Absolute Beta/EC Intensity ($I_\beta$ or $I_\epsilon$ or $I_{tot}$):**
+3.  **Absolute Beta/EC Intensity ($I_\beta$ or $I_\epsilon$ or $I_{tot}$) per 100 parent decays:**
     $$I_\beta (\text{abs}) = I_\beta (\text{rel}) \times (NB \times BR)$$
     *(Technicality: Since $\beta$ intensities are normally reported as absolute, the convention is $NB = 1/BR$ to ensure the product is 1.)*
 
 4.  **Absolute Delayed Transition Intensity ($I_{delayed}$):**
     $$I_{delayed} (\text{abs}) = I_{delayed} (\text{rel}) \times NP$$
-    *(Distinct from others: NP converts directly to per 100 decays of the precursor.)*
+    *(Distinct from others: NP converts directly to per 100 parent decays.)*
