@@ -36,6 +36,7 @@ Example:
 - Must precede `L`, `G`, `B`, `E`, `A`, and `DP` records.
 - Required if an absolute normalization is possible.
 - Used mainly with decay and (n,γ) reaction data sets.
+- Omit fields in the `N` record when there are no corresponding fields in the data records. For example, if no `B` records contain `IB`, the `NB` field in the `N` record should be blank; if no `G` records contain `RI` or `TI`, the `NR` and `NT` fields in the `N` record should be blank.
 
 # Production Normalization Record (PN-record)
 
