@@ -218,7 +218,7 @@ Critical: ENSDF data require exact byte/character positioning. One column off le
 3. A level with no gamma transitions has no associated G-records.
 4. In beta-decay datasets, a level may have associated B-record (beta minus) or E-record (electron capture / beta plus) following the L-record to indicate the decay populated level. Understand L→B→G (Level-Beta-Gamma) or L→E→G (Level-ElectronConversion-Gamma) record grouping relationships.
 5. In delayed-particle decay datasets, a level may have associated DP-records (delayed proton) or DN-records (delayed neutron) following the L-record to indicate the delayed decay populated level. Understand L→DP→G (Level-DelayedProton-Gamma) or L→DN→G (Level-DelayedNeutron-Gamma) record grouping relationships.
-- Continuation records are usually placed before comment lines. Example: `X L`, `2 L`, and `F L` records appear before any ` cL` lines for that level, and `2 G`, and `F G`, `S G`, and `B G` records appear before any ` cG` lines for that gamma.
+- Continuation records are usually placed before comment lines. Example: `X L`, `2 L`, and `F L` records appear before any ` cL` lines for that level, and `2 G`, and `F G`, `S G`, and `B G` records appear before any ` cG` lines for that gamma. Similarly, `S B` records appear before any ` cB` lines for that beta-, and `S E` records appear before any ` cE` lines for that EC / beta+.
 - Less common: FLAG markers (for example, `FLAG=A`) are placed in `F L` or `F G`continuation records following the record (L or G) that they describe.
 
 #### Left-Justification Requirement
