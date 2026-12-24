@@ -76,7 +76,7 @@ Each subsection shows the template (uppercase placeholders) followed by a concre
 ### Two Values
 
 `T$lifetime |t=ADOPTED UNIT {IUNC}: weighted average of VALUE1 UNIT {IUNC1} in REACTION1 from NSR1 with METHOD1 and VALUE2 UNIT {IUNC2} in REACTION2 from NSR2 with METHOD2.`
-`T$lifetime |t=a ns {Ib}: weighted average of 1.7 ns {I3} in (d,p|g) from 2024Co04 with p|g-delayed coin and 1.47 ns {I7} in (d,p|g) from 1971Pr11 with p|g-delayed coin.`
+`T$lifetime |t=a ns {Ib}: weighted average of 1.7 ns {I3} in (d,p|g) from 2024Co04 with p|g(t) and 1.47 ns {I7} in (d,p|g) from 1971Pr11 with p|g(t).`
 
 ### Three or More Values
 
@@ -159,7 +159,6 @@ For adopted weighted averages with many measurements sharing a method, group cit
 **Do NOT modify other lines or records in the data file.**
 
 - **Averaging decisions are final:** Preserve the evaluator's decisions on which values to average and which to place in `Others:`.
-- **Format only:** Standardize syntax only (e.g., fix `from lifetime=` → `lifetime |t=`; add `in REACTION from NSR with METHOD` for adopted datasets).
 
 ### Half-Life vs. Lifetime Terminology
 
