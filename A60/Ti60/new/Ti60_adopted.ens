@@ -11,14 +11,23 @@
  60TI2c  GSI (1997Be70).                                                        
  60TI c  {+60}Ti decay measurements:                                            
  60TI c  2026On01: Radioactive isotopes were produced via C({+82}Se,X) at E=215 
- 60TI2c  MeV/nucleon and selected by the FRIB ARIS separator, identified using  
- 60TI3c  the |DE-ToF method, and implanted into a segmented YSO scintillator at 
- 60TI4c  the first focal plane of the FRIB Decay Station (FDSi), surrounded by  
- 60TI5c  11 HPGe clover detectors, 15 LaBr{-3} detectors, and the VANDLE neutron
+ 60TI2c  MeV/nucleon, selected by the FRIB ARIS separator, identified using the 
+ 60TI3c  |DE-ToF method, and implanted into a segmented YSO scintillator at the 
+ 60TI4c  first focal plane of the FRIB Decay Station (FDSi), surrounded by 11   
+ 60TI5c  HPGe clover detectors, 15 LaBr{-3} detectors, and the VANDLE neutron   
  60TI6c  array. Another YSO-based implantation detector was placed at the second
  60TI7c  focal plane and surrounded by the Modular Total Absorption Spectrometer
  60TI8c  (MTAS). Measured implant-|b and implant-|b|g correlations. Deduced     
  60TI9c  parent T{-1/2}.                                                        
+ 60TI c  2026He13: Radioactive isotopes were produced via Be({+82}Se,X) at E=140
+ 60TI2c  MeV/nucleon and selected by the NSCL A1900 separator. Exp 1: the       
+ 60TI3c  secondary beam was implanted into a 997-|mm-thick DSSD in the NSCL Beta
+ 60TI4c  Counting System (BCS) surrounded by the NERO neutron long counter using
+ 60TI5c  polyethylene matrix as a moderator and BF3 and 3He as counters. Exp 2: 
+ 60TI6c  the secondary beam was implanted into a 1000-|mm-thick DSSD surrounded 
+ 60TI7c  by the Summing NaI(Tl) (SuN) scintillator array. Measured Eγ, Iγ, En,  
+ 60TI8c  In, and implant-|b correlations. Deduced T{-1/2}, P{-n}, and B(GT).    
+ 60TI9c  Also see thesis 2023HeAA.                                              
  60TI c  2025Ze04: Radioactive isotopes were produced via {+9}Be({+70}Zn,XG) at 
  60TI2c  E=345 MeV/nucleon and transported through the RIKEN BigRIPS separator. 
  60TI3c  The secondary beam impinged on a carbon target and a target frame. The 
@@ -56,17 +65,19 @@
  60TI PN                                                                     6  
  60TI  L 0.0          0+               22.3 MS   6                              
  60TIX L XREF=A                                                                 
- 60TI2 L %B-=100 $ %B-N=?                                                       
+ 60TI2 L %B-=100 $ %B-N<19 (2023HeAA)                                           
  60TI cL T$from the Bayesian posterior distribution of T{-1/2} (2026On01). The  
  60TI2cL measured implant-|b|g decay curve gated on a 111-keV |g was fitted     
  60TI3cL using a Bateman equation including T{-1/2} values for the parent,      
  60TI4cL daughter, and granddaughter; P{-1n}, P{-2n}, and P{-3n} branching      
  60TI5cL ratios; activity at the decay-curve peak; and a constant background.   
  60TI6cL Fit-parameter posterior distributions were obtained via Markov chain   
- 60TI7cL Monte Carlo (MCMC) sampling. Others: 22.6 ms {I8} (2025Ze04            
- 60TI8cL supplemental material), 22.4 ms {I25} (2011Da08), and 22 ms {I2}       
- 60TI9cL (2005Ga01, 2003So21), all from fit of the implant-|b(t) correlations.  
- 60TI cL $Experimental %|b{+-}n values are unknown.                             
+ 60TI7cL Monte Carlo (MCMC) sampling. Others: 21 ms {I4} from the BCS detector  
+ 60TI8cL (2026He13, 2023HeAA), 20 ms {I2} from the SuN detector (2026He13,      
+ 60TI9cL 2023HeAA), 22.6 ms {I8} (2025Ze04 supplemental material), 22.4 ms {I25}
+ 60TIAcL (2011Da08), and 22 ms {I2} (2005Ga01, 2003So21), all from fit of the   
+ 60TIBcL implant-|b(t) correlations.                                            
+ 60TI cL %B-N$upper limit is given by 2023HeAA at a 95% confidence level.       
  60TI cL $Theoretical %|b{+-}0n=97, %|b{+-}1n=3 (2021Mi17).                     
  60TI cL $Theoretical %|b{+-}0n=97, %|b{+-}1n=3 (2019Mo01).                     
  60TI  L 850       5  (2+)                                                  A   
