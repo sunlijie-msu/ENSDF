@@ -195,7 +195,7 @@ Critical: ENSDF data require exact byte/character positioning. One column off le
 - Continuation comments must remain attached to the immediately preceding comment.
 - `2cL` must follow `cL`, and `3cL` must follow `2cL`, etc.
 - `2cG` must follow `cG`, and `3cG` must follow `2cG`, etc.
-- Continuation records have their own text-format standards. Do not use comment text format in continuation records. Example: ` 35CA2 L %EC+%B+=100$%ECP=95.8 3$%EC2P=4.2 3`.
+- Continuation records have their own text-format standards. Do not use comment text format in continuation records. Example: ` 35CA2 L %EC+%B+=100 $ %ECP=95.8 3 $ %EC2P=4.2 3 (1999Tr04)`.
 
 #### Integral Understanding of `Record Comments`
 
@@ -483,7 +483,7 @@ Exit code 0 = pass; exit code 1 = errors. Fix all errors before proceeding.
 
 **`column_calibrate.py`** — file-level field positioning, flag placement, and line-length check:
 
-- `"file.ens"` → full validation; `--fix` → pad/trim lines to 80 chars by adding/removing spaces (field content unchanged); `--fix --dry-run` → preview without modifying
+- `"file.ens"` → full validation; `--fix` → pad/trim lines to 80 chars by adding/removing spaces (No data content is changed); `--fix --dry-run` → preview without modifying
 - Does NOT validate DP, B, or E record field content; use `ensdf_1line_ruler.py` for those.
 
 **`check_gamma_ordering.py`** — ascending energy order for L- and G-records (check-only, no fixes):
