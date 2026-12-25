@@ -244,7 +244,7 @@ Only in the Adopted Datasets: XREF (cross-reference) labels in continuation reco
 
 - `Label(energy)`: dataset reports an energy outside the Adopted uncertainty range but is still considered to match the same physical level. Example: L 4858.5 with `XREF=BEG(4851)H(4865)K`, in which `G(4851)` and `H(4865)` mean datasets G contain a level at 4851 and H contains a level at 4865 keV that both firmly match the Adopted level 4858.5. The energy in parentheses is the individual dataset level energy, not the Adopted level energy. The energy value must match the individual dataset level energy exactly, including decimal places. Usually, the energy values in parentheses are integers.
 
-- `Letter(*)`: ambiguous matching or multi matching; one dataset level may correspond to two or more Adopted levels. Example: `XREF=CDFK(*)LN`, in which `G(*)` means the level from dataset G has ambiguous doublet or multiplet matching. Because `(*)` denotes ambiguity among multiple Adopted levels, an XREF label with `(*)` must appear on at least two levels in the Adopted dataset. **Critical parsing rule:** `(*)` attaches ONLY to the immediately preceding (last) letter — in `CDFK(*)LN`, only K gets the `(*)` modifier notation; C, D, F are plain matches.
+- `Letter(*)`: ambiguous matching or multi matching; one dataset level may correspond to two or more Adopted levels. Example: `XREF=CDFK(*)LN`, in which `K(*)` means the level from dataset K has ambiguous doublet or multiplet matching. Because `(*)` denotes ambiguity among multiple Adopted levels, an XREF label with `(*)` must appear on at least two levels in the Adopted dataset. **Critical parsing rule:** `(*)` attaches ONLY to the immediately preceding (last) letter — in `CDFK(*)LN`, only K gets the `(*)` modifier notation; C, D, F are plain matches.
 
 - `Letter(energy*)`: same as `Letter(*)` while providing energy information. It is recommended to use `Letter(energy*)` instead of `Letter(*)` alone. For example, `XREF=CDFK(4256*)LN` means the level from dataset K has a level at 4256 keV that is ambiguously matched to several Adopted levels. `K(4256*)` must appear exactly on all occurrences of ambiguously matched levels' XREF labels, and the `*` modifier notation cannot be omitted.
 
@@ -354,14 +354,14 @@ Format: Plain integers only (NO `{I}` notation, NO parentheses).
     - Symmetric: `"14    "` (1 or 2 digits + 5 or 4 spaces).
     - Asymmetric: `"+3-4  "` (2 spaces), `"+19-8 "` (1 space), `"+13-28"` (no spaces).
     - Limit markers: `"GT    "`, `"LT    "` (two letters + 4 spaces).
-- For source data using the Rose and Brink (1967) sign convention, reverse the sign of the mixing ratio value before entering it into ENSDF. Reverse the asymmetric uncertainty order at the same time so the ENSDF value keeps the correct upper and lower bounds. Example: -0.27$_{-0.04}^{+0.03}$ becomes +0.27$_{+0.04}^{-0.03}$ in ENSDF.
+- For source data using the Rose and Brink (1967) sign convention, reverse the sign of the mixing ratio value before entering it into ENSDF. Reverse the asymmetric uncertainty order at the same time so the ENSDF value keeps the correct upper and lower bounds. Example: `-0.27_{-0.04}^{+0.03}` becomes `+0.27_{+0.04}^{-0.03}` in ENSDF.
 
 **Critical Formatting Rules:**
 
-- Single digits in 2-column fields: MUST be padded with trailing space.
-- Double digits in 2-column fields: Fill both columns completely.
-- Asymmetric uncertainties: Use +X-Y format in 6-character fields (DT, DMR).
-- **FORBIDDEN:** `123` is not allowed in either 2-column fields (corrupts adjacent data) or in 6-column fields.
+- Single-digit uncertainty in 2-column fields: MUST be padded with a trailing space.
+- Two-digit uncertainty in 2-column fields: occupy both columns.
+- Asymmetric uncertainties: Use +X-Y format in 6-column fields (DT, DMR etc).
+- **Prohibited:** Three-digit uncertainty is not allowed in either 2-column or 6-column fields.
 
 #### Scientific Notation Format
 
