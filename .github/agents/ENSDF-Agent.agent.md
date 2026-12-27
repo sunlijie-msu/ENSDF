@@ -189,9 +189,9 @@ Critical: ENSDF data require exact byte/character positioning. One column off le
 
 - Column 6 contains the continuation identifier: blank for the first line of a record and alphanumeric for continuation of the preceding record.
 
-- Common continuation records are `X L`, `2 L`, and `F L` for L-records, `2 G`, and `F G`, `S G`, and `B G` for G-records, `S B` for B-records, `S E` for E-records.
+- Common continuation records are `X L`, `2 L`, and `F L` for `L` records, `2 G`, `F G`, `S G`, and `B G` for `G` records, `S B` for `B` records, and `S E` for `E` records.
 - Common continuation comments are `2c `, `3c `, and `4c ` for general comment lines, `2cL`, `3cL`, and `4cL` for L-comment lines, and `2cG`, `3cG`, and `4cG` for G-comment lines.
-- Continuation data records must remain attached to, and apply only to, the immediately preceding record (L or G or other types).
+- Continuation data records must remain attached to, and apply only to, the immediately preceding record (`L`, `G`, or another type).
 - Continuation comments must remain attached to the immediately preceding comment.
 - `2cL` must follow `cL`, and `3cL` must follow `2cL`, etc.
 - `2cG` must follow `cG`, and `3cG` must follow `2cG`, etc.
@@ -201,23 +201,23 @@ Critical: ENSDF data require exact byte/character positioning. One column off le
 
 - Column 7 contains the comment identifier: `c`.
 - Multi-line `c` comments (with `2c`, `3c` continuation and comment identifiers in columns 6 and 7 respectively) must be fully concatenated as an **Inseparable Whole** during data editing and parsing.
-- **cL lines:** an `L-record-comment` applies only to the immediately preceding L-record.
-- **cL, 2cL, 3cL lines:** Form a unified comment block of that `L-record comment`.
-- When multiple symbols of data fields being commented on are present in `L-record comments`, order them as follows: `E$ → J$ → T$ → S$ → general (i.e., no identifier before $)`.
+- **cL lines:** an `L-record` comment applies only to the immediately preceding `L` record.
+- **cL, 2cL, 3cL lines:** Form a unified comment block for that `L-record` comment.
+- When multiple symbols of data fields being commented on are present in `L-record` comments, order them as follows: `E$ → J$ → T$ → S$ → general (i.e., no identifier before $)`.
 - If the symbols of data fields being commented on are continuation data records (BE2, MOME2, MOMM1, etc.), the record comments should appear after the record comments for the regular data fields. For example: `E$ → J$ → T$ → S$ → BE2 → %B- → ISPIN → general`.
-- **cG lines:** a `G-record-comment` applies only to the immediately preceding G-record.
-- **cG, 2cG, 3cG lines:** Form a unified comment block of that `G-record comment`.
-- When multiple symbols of data fields being commented on are present in `G-record comments`, order them as follows: `E$ → RI$ → M$ → MR$ → general (i.e., no identifier before $)`.
+- **cG lines:** a `G`-record comment applies only to the immediately preceding `G` record.
+- **cG, 2cG, 3cG lines:** Form a unified comment block for that `G`-record comment.
+- When multiple symbols of data fields being commented on are present in `G-record` comments, order them as follows: `E$ → RI$ → M$ → MR$ → general (i.e., no identifier before $)`.
 
 ### Critical ENSDF Structural Relationships
 
 **Level Blocks or Level Units**
 
-1. Each L-record starts a level block representing a nuclear state. The G-, E-, B-, DP-, DN-, or A-records following the L-record are associated with that level only. The G-, E-, B-, DP-, DN-, or A-records do not belong to the next or following level block.
-2. G-records following an L-record constitute the level block and represent gamma transitions that deexcite the level represented by the L-record above; G-records do not belong to the next or following level block.
-3. A level with no gamma transitions has no associated G-records.
-4. In beta-decay datasets, a level may have associated B-record (beta minus) or E-record (electron capture / beta plus) following the L-record to indicate the decay populated level. Understand L→B→G (Level-Beta-Gamma) or L→E→G (Level-ElectronConversion-Gamma) record grouping relationships.
-5. In delayed-particle decay datasets, a level may have associated DP-records (delayed proton) or DN-records (delayed neutron) following the L-record to indicate the delayed decay populated level. Understand L→DP→G (Level-DelayedProton-Gamma) or L→DN→G (Level-DelayedNeutron-Gamma) record grouping relationships.
+1. Each `L` record starts a level block representing a nuclear state. The `G`, `E`, `B`, `DP`, `DN`, or `A` records following the `L` record are associated with that level only. The `G`, `E`, `B`, `DP`, `DN`, or `A` records do not belong to the next or following level block.
+2. `G` records following an `L` record constitute the level block and represent gamma transitions that deexcite the level represented by the `L` record above; they do not belong to the next or following level block.
+3. A level with no gamma transitions has no associated `G` records.
+4. In beta-decay datasets, a level may have an associated `B` record (beta minus) or `E` record (electron capture / beta plus) following the `L` record to indicate the decay populated level. Understand `L`→`B`→`G` (Level-Beta-Gamma) or `L`→`E`→`G` (Level-ElectronConversion-Gamma) record grouping relationships.
+5. In delayed-particle decay datasets, a level may have associated `DP` records (delayed proton) or `DN` records (delayed neutron) following the `L` record to indicate the delayed decay populated level. Understand `L`→`DP`→`G` or `L`→`DN`→`G` record grouping relationships.
 - Continuation records are usually placed before comment lines. Example: `X L`, `2 L`, and `F L` records appear before any ` cL` lines for that level, and `2 G`, and `F G`, `S G`, and `B G` records appear before any ` cG` lines for that gamma. Similarly, `S B` records appear before any ` cB` lines for that beta-, and `S E` records appear before any ` cE` lines for that EC / beta+.
 - Less common: FLAG markers (for example, `FLAG=A`) are placed in `F L` or `F G`continuation records following the record (L or G) that they describe.
 
@@ -231,14 +231,14 @@ Critical: ENSDF data require exact byte/character positioning. One column off le
 
 **Requirement:**
 
-- L-records MUST be in ascending energy order.
-- G-records (following a given L-record) MUST also be in ascending energy order.
+- `L` records MUST be in ascending energy order.
+- `G` records (following a given `L` record) MUST also be in ascending energy order.
 - **Consequence:** Violations break automated ENSDF parsers and database ingestion.
 - **Common error:** Inserting new levels or gammas without reordering by energy.
 
 ### Cross-Reference Record (XREF-Record)
 
-Only in the Adopted Datasets: XREF (cross-reference) labels in continuation records immediately follow an L-record indicate which datasets observe this level. XREF labels use capital letters and can be followed by notations such as (energy), (*), (?), or combinations thereof.
+Only in the Adopted Datasets: XREF (cross-reference) labels in continuation records immediately following an `L` record indicate which datasets observe this level. XREF labels use capital letters and can be followed by notations such as (energy), (*), (?), or combinations thereof.
 
 - `Plain capital letter` label: dataset contains a level that matches the Adopted level. Example: `XREF=EK` means datasets E and K contain a level that firmly matches the Adopted level.
 
@@ -254,12 +254,12 @@ Only in the Adopted Datasets: XREF (cross-reference) labels in continuation reco
 
 Use the individual 80-column record standards:
 
-- L-record: `.github/skills/ensdf-level-record-format/SKILL.md`
-- G-record: `.github/skills/ensdf-gamma-record-format/SKILL.md`
-- DP-record: `.github/skills/ensdf-delayed-particle-record-format/SKILL.md`
-- B-record: `.github/skills/ensdf-beta-minus-record-format/SKILL.md`
-- E-record: `.github/skills/ensdf-electron-capture-beta-plus-record-format/SKILL.md`
-- A-record: `.github/skills/ensdf-alpha-record-format/SKILL.md`
+- `L` record: `.github/skills/ensdf-level-record-format/SKILL.md`
+- `G` record: `.github/skills/ensdf-gamma-record-format/SKILL.md`
+- `DP` record: `.github/skills/ensdf-delayed-particle-record-format/SKILL.md`
+- `B` record: `.github/skills/ensdf-beta-minus-record-format/SKILL.md`
+- `E` record: `.github/skills/ensdf-electron-capture-beta-plus-record-format/SKILL.md`
+- `A` record: `.github/skills/ensdf-alpha-record-format/SKILL.md`
 - General comment: `.github/skills/ensdf-general-comment-format/SKILL.md`
 - Record comment: `.github/skills/ensdf-record-comment-format/SKILL.md`
 - Footnote comment: `.github/skills/ensdf-footnote-comment-format/SKILL.md`
@@ -459,7 +459,7 @@ print('Length:', len(line))
 **Process**:
 
 1. Display 80-char ruler.
-2. Extract L/G/E/B records.
+2. Extract `L`, `G`, `E`, `B` records.
 3. Validate against ENSDF Manual.
 4. Report issues.
 
@@ -477,7 +477,7 @@ Exit code 0 = pass; exit code 1 = errors. Fix all errors before proceeding.
 
 ### Validation Scripts
 
-**`ensdf_1line_ruler.py`** — line-level field layout and length check (L/G/E/B/DP records):
+**`ensdf_1line_ruler.py`** — line-level field layout and length check (`L`, `G`, `E`, `B`, and `DP` records):
 
 - `--line "…"` → single line; `--file f.ens [--show-only-wrong] [--line-number N]` → file scan
 
@@ -486,7 +486,7 @@ Exit code 0 = pass; exit code 1 = errors. Fix all errors before proceeding.
 - `"file.ens"` → full validation; `--fix` → pad/trim lines to 80 chars by adding/removing spaces (No data content is changed); `--fix --dry-run` → preview without modifying
 - Does NOT validate DP, B, or E record field content; use `ensdf_1line_ruler.py` for those.
 
-**`check_gamma_ordering.py`** — ascending energy order for L- and G-records (check-only, no fixes):
+**`check_gamma_ordering.py`** — ascending energy order for `L` and `G` records (check-only, no fixes):
 
 - `"file.ens" [--verbose] [--summary]`; `--summary` auto-enables for multiple files; glob patterns accepted
 

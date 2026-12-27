@@ -1,6 +1,6 @@
 ---
 name: ensdf-footnote-comment-format
-description: "Defines ENSDF footnote-comment fields, SYM(FLAG)$ syntax, FLAG rules, BAND labels, and field relabeling. Use when checking or formatting footnote comments for L, G, B, E, A, and DP records."
+description: "Defines ENSDF footnote-comment fields, SYM(FLAG)$ syntax, FLAG rules, BAND labels, and field relabeling. Use when checking or formatting footnote comments for `L`, `G`, `B`, `E`, `A`, and `DP` records."
 ---
 
 # Footnote Comment
@@ -19,7 +19,7 @@ description: "Defines ENSDF footnote-comment fields, SYM(FLAG)$ syntax, FLAG rul
 
 1. Footnote comments must precede all `L`, `G`, `B`, `E`, `A`, and `DP` records.
 2. `SYM` cannot be omitted.
-3. `SYM` can be any data field of the `L`, `G`, `B`, `E`, `A`, or `DP` record (e.g., `E`, `J`, `T`, `S`, `RI`, `M`, `MR`, or `BAND`).
+3. `SYM` can be any data field of an `L`, `G`, `B`, `E`, `A`, or `DP` record (e.g., `E`, `J`, `T`, `S`, `RI`, `M`, `MR`, or `BAND`).
 4. Without `(FLAG)`: applies to the `SYM` field of all `RTYPE` records in the dataset.
    - Example: ` 34S  cL E$From a least-squares fit to |g-ray energies.` applies to the `E` field of all `L` records in the dataset.
 5. With `(FLAG)`: applies to the `SYM` field of the `RTYPE` records that carry the `FLAG`.

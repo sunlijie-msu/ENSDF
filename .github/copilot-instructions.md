@@ -93,7 +93,7 @@ Each field begins at prescribed columns with fixed widths. Content must be left-
 - Strictly control horizontal positioning according to ENSDF fixed-form column rules
 - Invoke column positioning validation tools systematically at every step
 - Left-justify all ENSDF values and uncertainties within their fields
-- Maintain ascending energy order: L-records and G-records (following a given L-record) must be in ascending energy order
+- Maintain ascending energy order: `L` records and `G` records (following a given `L` record) must be in ascending energy order
 
 ### Sacred Edit-Validate-Confirm-Repeat Workflow
 
