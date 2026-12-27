@@ -20,7 +20,7 @@ ENSDF rules and column positions: `.github/agents/ENSDF-Agent.agent.md`.
 
 ### Matching
 
-- L-records: `[ ]` exact E  `[ ]` E within ±[N] keV  `[ ]` XREF letter → dataset
+- `L` records: `[ ]` exact E  `[ ]` E within ±[N] keV  `[ ]` XREF letter → dataset
   If an XREF letter is followed by asterisk (*) or (energy*), it is usually not considered for Jπ assignment.
 
 ### Operations
@@ -35,7 +35,7 @@ Standardize only the L-transfer portion of cL J$ comments. Preserve all other J$
 ## Workflow
 
 1. Map each non-asterisk XREF letter to its reaction dataset.
-2. Read the L-transfer field (cols 56–64) from the matched source L-record. **Never** use old adopted comment text as the L value source.
+2. Read the `L-transfer` field (cols 56–64) from the matched source `L` record. **Never** use old adopted comment text as the L value source.
 3. Run `python .github/scripts/angular_momentum_coupling.py Jπ_target Jπ_particle` to compute allowed Jπ for each L value.
    > **Two-layer accuracy check:** (a) quoted L-value must match source cols 56–64 — never trust existing comment text; (b) deduced Jπ range must be correct per the script. L=A+B (simultaneous) requires AND intersection, not union. L=A,B (alternative) requires separate sub-clauses, and then the union of their Jπ results. Every L-transfer clause must include an explicit `gives <Jπ_results>`.
 4. Write standardized cL J$ comment, preserving all non-L-transfer arguments exactly.

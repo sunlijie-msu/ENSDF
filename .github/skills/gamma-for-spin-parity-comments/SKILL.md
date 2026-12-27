@@ -8,7 +8,7 @@ description: >
 
 - ENSDF 80-column data record and field definitions, structural rules, column positions, and uncertainty notation: `.github/agents/ENSDF-Agent.agent.md`.
 - Gamma-ray multipolarity selection rules: `.github/docs/gamma_selection_rules.md`.
-- G-record data field notation: `.github/skills/ensdf-gamma-record-format/SKILL.md`.
+- `G-record` data field notation: `.github/skills/ensdf-gamma-record-format/SKILL.md`.
 
 Examples of using gamma properties in `cL J$` comments to deduce Jπ:
 

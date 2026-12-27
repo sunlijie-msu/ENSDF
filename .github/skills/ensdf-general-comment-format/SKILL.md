@@ -1,6 +1,6 @@
 ---
 name: ensdf-general-comment-format
-description: "Defines ENSDF general comment 80-column fields, c identifiers, and scope. Use when checking, interpreting, or formatting general comments that precede L, G, B, E, A, and DP records."
+description: "Defines ENSDF general comment 80-column fields, c identifiers, and scope. Use when checking, interpreting, or formatting general comments that precede `L`, `G`, `B`, `E`, `A`, and `DP` records."
 ---
 
 # General Comment
@@ -17,7 +17,7 @@ description: "Defines ENSDF general comment 80-column fields, c identifiers, and
 
 ## Notes
 
-1. General comments must precede all L, G, B, E, A, and DP data records.
+1. General comments must precede all `L`, `G`, `B`, `E`, `A`, `DP`, `P`, `N`, and `PN` data records.
 
 2. If columns 8 and 9 are blank, the general comment applies to the entire dataset.
 - Example:
@@ -25,7 +25,7 @@ description: "Defines ENSDF general comment 80-column fields, c identifiers, and
  34AL c  Comment for the entire dataset.
 ```
 
-3. A general comment with a specified `RTYPE` applies all records of that `RTYPE` in the dataset. `$` delimiter cannot be omitted.
+1. A general comment with a specified `RTYPE` applies all records of that `RTYPE` in the dataset. `$` delimiter cannot be omitted.
 - Example:
 ```
  34S  cL $Comment for all L records.

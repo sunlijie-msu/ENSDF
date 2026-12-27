@@ -31,7 +31,7 @@ Apply mapping — notations `(energy)`, `(*)`, `(?)` travel with their labels:
 
 #### 3. Insert New XREF Labels
 
-Match each new dataset L-record to adopted levels before insertion. Insert labels alphabetically; use `Label(source-energy)` when source/adopted energies differ, and retain source `?`/`*` only when present in the source record:
+Match each new dataset `L` record to adopted levels before insertion. Insert labels alphabetically; use `Label(source-energy)` when source/adopted energies differ, and retain source `?`/`*` only when present in the source record:
 - `XREF=ABCDGHIJK` → `XREF=ABCDFGHIJK`
 - `XREF=ABCDFG` → `XREF=ABCDE(3326)FG`
 
@@ -94,8 +94,8 @@ Verify 5%+ of XREF entries (at least 5):
 
 ## Implementation Pitfalls
 
-**Continuation records:** Some L-records have `dL`, `2 L`, or similar continuation lines between the L-record and the XREF line. The `replace_string_in_file` context must include the continuation record; do not assume L-record directly precedes XREF.
+**Continuation records:** Some `L` records have `dL`, `2 L`, or similar continuation lines between the `L` record and the XREF line. The `replace_string_in_file` context must include the continuation record; do not assume `L` record directly precedes XREF.
 
-**Repeated XREF content:** Adjacent levels can share identical XREF line content (e.g., doublet pairs). Use L-record + XREF + next-L-record context to identify each entry uniquely; avoid using the preceding XREF line as context since it may change in the same batch.
+**Repeated XREF content:** Adjacent levels can share identical XREF line content (e.g., doublet pairs). Use `L` record + XREF + next `L-record` context to identify each entry uniquely; avoid using the preceding XREF line as context since it may change in the same batch.
 
 **Partial-run false flags:** After partial batch application, a shift-check script may falsely flag already-correct lines (e.g., the new L label caught again by an L→M rule). Verify remaining changes manually rather than re-running the full script output.

@@ -1,7 +1,7 @@
 ---
 name: level-matching
 description: >
-  Use this skill when matching L-records between an individual dataset (.ens)
+  Use this skill when matching `L` records between an individual dataset (.ens)
   and the adopted dataset (adopted.ens) to identify which levels are shared and which
   are newly observed. Produces matched/unmatched/adopted-only tables.
   CHECK-ONLY — reports findings without editing files.
@@ -23,7 +23,7 @@ Set before running. Adjust per dataset:
 
 ## Algorithm
 
-### 1. Parse L-Records (both files)
+### 1. Parse `L` Records (both files)
 
 Exact 0-based Python indices:
 - Guard: `line[5]==' ' and line[6]==' ' and line[7]=='L' and line[8]==' '`
@@ -76,8 +76,8 @@ Three sections (read-only; no file edits). Script: `.github/temp/match_levels.py
 | `!!`, possible match (Δ near threshold) | Likely different levels; raise `BASELINE_KEV` or flag unmatched |
 | Many new source levels in a region | Adopted incomplete for that excitation range |
 | Adopted-only, high-spin or blank Jπ | Inaccessible to this reaction type, or fine-grained resonance levels |
-| One adopted L-record wrongly grouped multiple datasets' levels | Split: `.github/skills/split-adopted-levels/SKILL.md` |
-| One physical level is wrongly split into multiple adopted L-records | Group: `.github/skills/group-adopted-levels/SKILL.md` |
+| One adopted `L` record wrongly grouped multiple datasets' levels | Split: `.github/skills/split-adopted-levels/SKILL.md` |
+| One physical level is wrongly split into multiple adopted `L` records | Group: `.github/skills/group-adopted-levels/SKILL.md` |
 
 ## Pitfalls
 

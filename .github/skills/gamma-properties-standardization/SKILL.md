@@ -3,8 +3,8 @@ name: gamma-properties-standardization
 description: >
   Use this skill when standardizing multipolarity (M), mixing ratio (MR),
   angular correlation coefficients (A2, A4, A6), and polarization (POL) in
-  ENSDF G-records. Extracts data from messy raw comment text, populates
-  G-record fields, and adds standardized cG comment lines with proper
+  ENSDF `G` records. Extracts data from messy raw comment text, populates
+  `G-record` fields, and adds standardized `cG` comment lines with proper
   subscript notation and {I} uncertainties.
 argument-hint: "[ENSDF file path]"
 ---
@@ -15,7 +15,7 @@ ENSDF 80-column data record and field definitions, structural rules, column posi
 
 ## Purpose
 
-Extract M, MR, A2/A4/A6, and POL data from source/raw data and create properly formatted G-records with standardized `cG` comment lines.
+Extract M, MR, A2/A4/A6, and POL data from source/raw data and create properly formatted `G` records with standardized `cG` comment lines.
 
 ## cG Comment Templates
 
@@ -56,7 +56,7 @@ Read the target file. Identify levels with M, MR, A2/A4, or POL data in comments
 
 ### 3. Update G-Records
 
-- Create missing G-records or update existing ones
+- Create missing `G` records or update existing ones
 - Position M at column 33, MR at column 42, DMR at column 50
 - Ensure every line is exactly 80 characters
 

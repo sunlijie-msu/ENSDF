@@ -205,8 +205,8 @@ Critical: ENSDF data require exact byte/character positioning. One column off le
 - **cL, 2cL, 3cL lines:** Form a unified comment block for that `L-record` comment.
 - When multiple symbols of data fields being commented on are present in `L-record` comments, order them as follows: `E$ → J$ → T$ → S$ → general (i.e., no identifier before $)`.
 - If the symbols of data fields being commented on are continuation data records (BE2, MOME2, MOMM1, etc.), the record comments should appear after the record comments for the regular data fields. For example: `E$ → J$ → T$ → S$ → BE2 → %B- → ISPIN → general`.
-- **cG lines:** a `G`-record comment applies only to the immediately preceding `G` record.
-- **cG, 2cG, 3cG lines:** Form a unified comment block for that `G`-record comment.
+- **cG lines:** a `G-record` comment applies only to the immediately preceding `G` record.
+- **cG, 2cG, 3cG lines:** Form a unified comment block for that `G-record` comment.
 - When multiple symbols of data fields being commented on are present in `G-record` comments, order them as follows: `E$ → RI$ → M$ → MR$ → general (i.e., no identifier before $)`.
 
 ### Critical ENSDF Structural Relationships
@@ -219,7 +219,7 @@ Critical: ENSDF data require exact byte/character positioning. One column off le
 4. In beta-decay datasets, a level may have an associated `B` record (beta minus) or `E` record (electron capture / beta plus) following the `L` record to indicate the decay populated level. Understand `L`→`B`→`G` (Level-Beta-Gamma) or `L`→`E`→`G` (Level-ElectronConversion-Gamma) record grouping relationships.
 5. In delayed-particle decay datasets, a level may have associated `DP` records (delayed proton) or `DN` records (delayed neutron) following the `L` record to indicate the delayed decay populated level. Understand `L`→`DP`→`G` or `L`→`DN`→`G` record grouping relationships.
 - Continuation records are usually placed before comment lines. Example: `X L`, `2 L`, and `F L` records appear before any ` cL` lines for that level, and `2 G`, and `F G`, `S G`, and `B G` records appear before any ` cG` lines for that gamma. Similarly, `S B` records appear before any ` cB` lines for that beta-, and `S E` records appear before any ` cE` lines for that EC / beta+.
-- Less common: FLAG markers (for example, `FLAG=A`) are placed in `F L` or `F G`continuation records following the record (L or G) that they describe.
+- Less common: FLAG markers (for example, `FLAG=A`) are placed in `F L` or `F G`continuation records following the record (`L` or `G`) that they describe.
 
 #### Left-Justification Requirement
 
@@ -484,7 +484,7 @@ Exit code 0 = pass; exit code 1 = errors. Fix all errors before proceeding.
 **`column_calibrate.py`** — file-level field positioning, flag placement, and line-length check:
 
 - `"file.ens"` → full validation; `--fix` → pad/trim lines to 80 chars by adding/removing spaces (No data content is changed); `--fix --dry-run` → preview without modifying
-- Does NOT validate DP, B, or E record field content; use `ensdf_1line_ruler.py` for those.
+- Does NOT validate `DP`, `B`, or `E` record field content; use `ensdf_1line_ruler.py` for those.
 
 **`check_gamma_ordering.py`** — ascending energy order for `L` and `G` records (check-only, no fixes):
 

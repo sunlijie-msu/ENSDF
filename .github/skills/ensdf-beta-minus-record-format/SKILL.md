@@ -1,9 +1,9 @@
 ---
 name: ensdf-beta-minus-record-format
-description: "Defines ENSDF beta-minus (B-record) 80-column fields and record-specific rules. Use when checking, interpreting, or formatting an ENSDF B-record."
+description: "Defines ENSDF beta-minus (`B` record) 80-column fields and record-specific rules. Use when checking, interpreting, or formatting an ENSDF `B` record."
 ---
 
-# Beta-Minus Decay Record (B-Record)
+# Beta-Minus Decay Record (B Record)
 
 ```text
 Example:
@@ -33,8 +33,8 @@ Example:
 | UN    | 78–79   | Forbiddenness classification (`1U`, `2U` for unique forbidden, blank = allowed) |
 | Q     | 80      | `?` denotes uncertain or questionable beta minus decay                          |
 
-**Critical B-Record Rules:**
-- Must follow the L record populated by beta-minus decay.
+**Critical `B-Record` Rules:**
+- Must follow the `L` record populated by beta-minus decay.
 - `IB` uses the same units as the other intensity fields in the dataset.
 - `LOGFT` is the log of the comparative half-life, log ft.
 - `UN` (columns 78–79) gives the forbiddenness classification; blank denotes an allowed transition.

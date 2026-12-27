@@ -1,9 +1,9 @@
 ---
 name: ensdf-delayed-particle-record-format
-description: "Defines ENSDF delayed-particle (DP-record) 80-column fields and shared DN, DA, DD, and DT formatting. Use when checking or formatting delayed proton or related delayed-particle records."
+description: "Defines ENSDF delayed-particle (`DP` record) 80-column fields and shared DN, DA, DD, and DT formatting. Use when checking or formatting delayed proton or related delayed-particle records."
 ---
 
-# Delayed Proton Emission Record (DP-Record)
+# Delayed Proton Emission Record (DP Record)
 
 ```text
 Example:
@@ -30,4 +30,4 @@ Example:
 
 ## Related Delayed-Particle Records
 - Delayed-neutron (DN), delayed-alpha (DA), delayed-deuteron (DD), and delayed-triton (DT) records use the same field layout. Column 8 contains `D`; column 9 contains `N`, `A`, `D`, or `T`, respectively.
-- EI does not have a corresponding DEI field for its uncertainty.
+- `EI` field does not have a corresponding DEI field for its uncertainty.

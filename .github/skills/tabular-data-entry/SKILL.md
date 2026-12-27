@@ -1,6 +1,6 @@
 ---
 name: tabular-data-entry
-description: "Performs bulk data entry from CSV or Markdown tables into ENSDF dataset L-records and G-records. Enforces bidirectional column mapping and mandatory 15% spot-check validation. Use when transferring ≥10 numeric data points from CSV or Markdown tables into an ENSDF dataset file."
+description: "Performs bulk data entry from CSV or Markdown tables into ENSDF dataset `L` records and `G` records. Enforces bidirectional column mapping and mandatory 15% spot-check validation. Use when transferring ≥10 numeric data points from CSV or Markdown tables into an ENSDF dataset file."
 ---
 
 # Tabular Data Entry for ENSDF
@@ -71,7 +71,7 @@ Trace entries to source: verify value, uncertainty, row, column, header, and uni
 
 ### Placement of Unplaced Gammas
 
-- Unplaced G-records form one ascending-energy block immediately after the `PN` record and before the first `L`-record.
+- Unplaced `G` records form one ascending-energy block immediately after the `PN` record and before the first `L` record.
 - Set col-77 flag letters from the dataset's own field-flagged general comment (e.g. `cG E(X)$…` defines flag `X`); reproduce the author's existing flagged record byte-for-byte to confirm the mapping.
 - Intensities absent in the source leave RI/DRI blank; never fabricate.
 - A value too wide for the 7-char RI field (cols 23–29) becomes E-notation (`1.82E-4`) with DRI unchanged.

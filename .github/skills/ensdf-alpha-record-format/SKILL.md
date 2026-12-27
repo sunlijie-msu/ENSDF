@@ -1,9 +1,9 @@
 ---
 name: ensdf-alpha-record-format
-description: "Defines ENSDF alpha-decay (A-record) 80-column fields and record-specific rules. Use when checking, interpreting, or formatting an ENSDF A-record."
+description: "Defines ENSDF alpha-decay (`A` record) 80-column fields and record-specific rules. Use when checking, interpreting, or formatting an ENSDF `A` record."
 ---
 
-# Alpha Decay Record (A-Record)
+# Alpha Decay Record (A Record)
 
 ```text
 Example:
@@ -32,5 +32,5 @@ MMMXX  A EEEE.E    DE IA     DI HF     DHF                                  C  Q
 | SPACE | 78–79   | Must be blank                                                                  |
 | Q     | 80      | `?` = uncertain or questionable α branch, `S` = expected or predicted α branch |
 
-**Critical A-Record Rules:**
-- Must follow the daughter L record populated by the alpha decay.
+**Critical `A-Record` Rules:**
+- Must follow the daughter `L` record populated by the alpha decay.

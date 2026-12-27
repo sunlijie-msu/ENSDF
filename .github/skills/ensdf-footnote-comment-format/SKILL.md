@@ -17,7 +17,7 @@ description: "Defines ENSDF footnote-comment fields, SYM(FLAG)$ syntax, FLAG rul
 
 ## Notes
 
-1. Footnote comments must precede all `L`, `G`, `B`, `E`, `A`, and `DP` records.
+1. Footnote comments must precede all `L`, `G`, `B`, `E`, `A`, `DP`, `P`, `N`, and `PN` records.
 2. `SYM` cannot be omitted.
 3. `SYM` can be any data field of an `L`, `G`, `B`, `E`, `A`, or `DP` record (e.g., `E`, `J`, `T`, `S`, `RI`, `M`, `MR`, or `BAND`).
 4. Without `(FLAG)`: applies to the `SYM` field of all `RTYPE` records in the dataset.

@@ -50,7 +50,7 @@ Column/field rules: `.github/agents/ENSDF-Agent.agent.md`. Spot-check policy: `.
   - Record-specific (after first data record comments) **with** field identifier (`cL E$`, `cL J$`, `cL T$`, `cG E$`, `cG RI$`, `cG M$`, etc.) → lowercase, unless first token is numeral, symbol, isotope token, or acronym.
   - Record-specific comments (after first data record comments) **without** field identifier (`cL $`, `cG $`) → uppercase (standalone statements).
   - **Exception:** `cP` and `cN` comments always uppercase.
-  - Examples (top-block, before first L/G/E/B/DP record): `cL E$From a least-squares fit` ✓; `cG E,RI$From 2017Li03` ✓; `cB IB,LOGFT$From I(|g+ce)` ✓ — all uppercase.
+  - Examples (top-block, before first `L`/`G`/`E`/`B`/`DP` record): `cL E$From a least-squares fit` ✓; `cG E,RI$From 2017Li03` ✓; `cB IB,LOGFT$From I(|g+ce)` ✓ — all uppercase.
   - Examples (record-specific, after first data record): `cL T$from lifetime measurement` ✓ (lowercase continuation); `cL J$from the Adopted Levels` ✓; `cL J$1+ from shell model` ✓ (numeral exception).
 - **NUCID case on comment lines:** Cols 1–5 must be uppercase. Wrong: `34Si cL J$` → Correct: `34SI cL J$`.
 - **Extra space after `$`:** `cL J$ from ...` → `cL J$from ...`. Scan: `\$\s`.
@@ -119,19 +119,19 @@ Column/field rules: `.github/agents/ENSDF-Agent.agent.md`. Spot-check policy: `.
 Missing terminal periods, XREF notation. Valid ENSDF symbols: `|?`, `{+n}`, `{-n}`, `|a`, `|b`, `|g`, `|d`, `|w`, `|*`, `|+`, `|-`.
 - Never strip a leading `|`: `|<` = ≤, `|>` = ≥, `|*` = ×. A leading `|` is never a stray artifact.
 - Comment lines need not be padded to 80 columns (human wraps later); still confirm the diff is comment-only (col 7 = `c`).
-- Comment-unit order inside one L/G block: identifiers run `E$` → `RI$` → `M$` → `MR$` → general (no identifier before `$`). A general comment sitting ahead of `M$`/`MR$` is a violation that `check_gamma_ordering.py` reports; read its COMMENT ORDERING section, not just the gamma/level ordering.
-- Before reordering a checker-flagged comment block, verify its L/G-record boundary: comment-order findings can span adjacent levels and be false positives.
+- Comment-unit order inside one `L`/`G` block: identifiers run `E$` → `RI$` → `M$` → `MR$` → general (no identifier before `$`). A general comment sitting ahead of `M$`/`MR$` is a violation that `check_gamma_ordering.py` reports; read its COMMENT ORDERING section, not just the gamma/level ordering.
+- Before reordering a checker-flagged comment block, verify its `L-record`/`G-record` boundary: comment-order findings can span adjacent levels and be false positives.
 - Two datasets reporting the same value must share one clause; never demote an agreeing value to `Other:` (see the lifetime SKILL). Sentence-initial `Other:` is capitalized, identifier-adjacent `$other:` is lowercase.
 - When a fix changes a line's trailing pad count, re-measure that line's length in the same turn: a replacement whose length differs from the matched span can relocate one space to the match boundary and yield 79/81-column lines.
 - LaTeX/HTML leaked from a digest is a per-line repair: convert `$^{37}\text{Cl}(d,^3\text{He})^{36}\text{S}$` to `{+37}Cl(d,{+3}He){+36}S` and re-wrap the block (the replacement is shorter, so pads change).
 - The 80-column all-space line that ends a file is part of the ENSDF submission format: never delete it, and treat a missing one as a repair candidate rather than noise.
 - `d`/`D` (col 7) hidden-message records are free-text notes, not comments: never length-check or reword them.
 - Values quoted in comments must name the specific gamma/level/multipolarity record and match it character-for-character — see `comment-quoted-values-check`.
-- Resolve a `|DJ`/multipolarity claim's gamma destination from that G-record's own `FL=` continuation when present, else by nearest level energy; when several levels share the quoted Jπ, accept the claim if any candidate matches, and report only true failures.
+- Resolve a `|DJ`/multipolarity claim's gamma destination from that `G-record`'s own `FL=` continuation when present, else by nearest level energy; when several levels share the quoted Jπ, accept the claim if any candidate matches, and report only true failures.
 - A capital that starts a new sentence (including after abbreviations such as `g.s.`, `m.s.`, `r.m.s.`) is not a capitalization error; do not lowercase it.
 - Bare `|<`, `|>`, `|=` in comment should not convert to `<`, `>`, `=`.
-- Column 78–79 findings are data errors, never `misplaced flags`: legal content there is L `MS` (`M `, `M1`/`M2`, `R `, `C `), G col-79 `N` (normalization), B/E `UN` (`1U`/`2U`), blank elsewhere. Never relocate these to column 77; `column_calibrate.py` and the ruler are record-type aware.
-- G-record cols 33–76 are deliberately dense (M|MR|DMR|CC|DCC|TI all adjacent); `DCC` (63–64) touching `TI` (65–74) renders glued, e.g. `0.1656 24100` — do not insert a readability space or shift TI.
+- Column 78–79 findings are data errors, never `misplaced flags`: legal content there is `L` `MS` (`M `, `M1`/`M2`, `R `, `C `), `G` col-79 `N` (normalization), `B`/`E` `UN` (`1U`/`2U`), blank elsewhere. Never relocate these to column 77; `column_calibrate.py` and the ruler are record-type aware.
+- `G-record` cols 33–76 are deliberately dense (M|MR|DMR|CC|DCC|TI all adjacent); `DCC` (63–64) touching `TI` (65–74) renders glued, e.g. `0.1656 24100` — do not insert a readability space or shift TI.
 
 ## Editing Discipline
 

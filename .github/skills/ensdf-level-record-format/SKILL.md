@@ -1,9 +1,9 @@
 ---
 name: ensdf-level-record-format
-description: "Defines ENSDF level (L-record) 80-column fields and record-specific rules. Use when checking, interpreting, or formatting an ENSDF L-record."
+description: "Defines ENSDF level (`L` record) 80-column fields and record-specific rules. Use when checking, interpreting, or formatting an ENSDF `L` record."
 ---
 
-# Energy Level Record (L-Record)
+# Energy Level Record (L Record)
 
 ```text
 Example:
@@ -33,6 +33,6 @@ Example:
 | MS    | 78–79   | `M` isomer; `R` resonance; `C` PN comment (uncommon)               |
 | Q     | 80      | `?` questionable/uncertain; `S` assumed/at separation energy.      |
 
-
-J field: For multiple J-π values separated by commas, no spaces after commas.
+## Notes
+`J` field: For multiple J-π values separated by commas, no spaces after commas.
 Critical: Be sure to distinguish comment flags (col 77), MS labels (col 78–79), and `?` (col 80).

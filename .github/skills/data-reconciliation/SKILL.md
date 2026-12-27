@@ -24,14 +24,14 @@ ENSDF 80-column data record and field definitions, structural rules, column posi
 
 ### Matching
 - Scope: which data records / comments
-- L-records: `[ ]` exact E  `[ ]` E within ±[N] keV
-- G-records: `[ ]` exact Eγ  `[ ]` Eγ within ±[N] keV  `[ ]` matching parent Level first, matching then γ
+- `L` records: `[ ]` exact E  `[ ]` E within ±[N] keV
+- `G` records: `[ ]` exact Eγ  `[ ]` Eγ within ±[N] keV  `[ ]` matching parent Level first, matching then γ
 
 ### Operations
 
 - **Keep** `[field]` already in target (e.g., M, MR, DMR; cG M$ comments)
 - **Replace/Update** `[field]` with source value (e.g., RI, DRI)
-- **Add/Insert** `[field]` from source (e.g., new G-records absent in target)
+- **Add/Insert** `[field]` from source (e.g., new `G` records absent in target)
 - **Merge/Combine** `[field]` from both (e.g., cG RI$ comments quoting both)
 - **Average** `[field]` across sources (e.g., weighted average of RI)
 - **Rescale** `[field]` onto a common normalization reference → `.github/skills/rescale-gamma-ri/SKILL.md`
@@ -69,8 +69,8 @@ Read the target file and cache every field marked KEEP — exact character-for-c
 
 ### Step 4 — Match Records
 
-- Match L-records first by energy (exact or within stated tolerance).
-- Within each matched L-record, match G-records by Eγ (exact or within stated tolerance).
+- Match `L` records first by energy (exact or within stated tolerance).
+- Within each matched `L` record, match `G` records by Eγ (exact or within stated tolerance).
 - **Log every unmatched case** — do not silently skip or auto-assign.
 - Do not replace a credible existing energy merely because a source value differs within tolerance. Report and confirm with user if ambiguous.
 

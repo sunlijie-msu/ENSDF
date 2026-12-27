@@ -134,11 +134,11 @@ Apply these rules based on measured POL to assign electromagnetic character:
 
 ### Overview
 
-To further constrain multipolarities (G-record M field) and then use them to deduce Jπ for each level (L-record Jπ field).
+To further constrain multipolarities (`G-record` `M` field) and then use them to deduce Jπ for each level (`L-record` `Jπ` field).
 
 ### Conversion Decision Table
 
-| Individual G | Measurement                      | Adopted G | For G record M field     | For L record Jπ field          |
+| Individual G | Measurement                      | Adopted G | For `G-record` `M` field | For `L-record` `Jπ` field      |
 | ------------ | -------------------------------- | --------- | ------------------------ | ------------------------------ |
 | M1           | DCO stretched D, POL             | M1        |                          | M1, ΔJ=1, Δπ=no                |
 | E1           | DCO stretched D, POL             | E1        |                          | E1, ΔJ=1, Δπ=yes               |

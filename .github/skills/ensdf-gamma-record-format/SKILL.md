@@ -1,9 +1,9 @@
 ---
 name: ensdf-gamma-record-format
-description: "Defines ENSDF gamma (G-record) 80-column fields, flags, and indicators. Use when checking, interpreting, or formatting an ENSDF G-record."
+description: "Defines ENSDF gamma (`G` record) 80-column fields, flags, and indicators. Use when checking, interpreting, or formatting an ENSDF `G` record."
 ---
 
-# Gamma Transition Record (G-Record)
+# Gamma Transition Record (G Record)
 
 ```text
 Example:
@@ -38,7 +38,7 @@ Example:
 | SPACE | 79      | Usually blank; may be N to indicate use for normalization         |
 | Q     | 80      | Additional indicator (space, `?`, `S`); see Indicator rules       |
 
-## G-Record Flag Rules
+## `G-Record` Flag Rules
 
 **Column 77 (C Field, Comment Flag):**
 - `A-Z`, `a-z`: Any single letter used to refer to a specific comment record (cannot be a number).
@@ -51,7 +51,7 @@ Example:
 
 Identical gamma rays multiplaced in multiple level blocks may carry `*`, `&`, or `@`.
 
-## G-Record Indicator Rules
+## `G-Record` Indicator Rules
 
 **Column 80 (Q Field, Additional Indicator):**
 - `Space`: Normal, valid gamma transition.
@@ -61,6 +61,6 @@ Identical gamma rays multiplaced in multiple level blocks may carry `*`, `&`, or
 
 ## Unplaced Gamma Transitions
 - Unplaced gamma transitions do not have an initial level, hence they are not associated with any level record.
-- Unplaced gamma transitions are G records after the PN record and before the first L record in the dataset.
-- Within the unplaced gamma block, G records are sorted in ascending energy order.
+- Unplaced gamma transitions are `G` records after the `PN` record and before the first `L` record in the dataset.
+- Within the unplaced gamma block, `G` records are sorted in ascending energy order.
 

@@ -2,7 +2,7 @@
 name: comment-quoted-values-check
 description: >
   Use this skill when cross-checking all quoted values in cL J$ comment
-  lines against L-record and G-record data fields in ENSDF adopted files.
+  lines against `L-record` and `G-record` data fields in ENSDF adopted files.
   Detects mismatches in gamma energies, multipolarities, level energies,
   J-π values, and energy conservation violations. Fixes comment text
   only — never edits data records. Skip ruler and column validation
@@ -16,11 +16,11 @@ ENSDF 80-column data record and field definitions, structural rules, column posi
 
 ## Purpose
 
-Cross-check all quoted values in `cL J$` comments against corresponding L-record and G-record data fields. Detect discrepancies between comment text and data records.
+Cross-check all quoted values in `cL J$` comments against corresponding `L-record` and `G-record` data fields. Detect discrepancies between comment text and data records.
 
 **Scope:**
 - **Checks:** Quoted energies, multipolarities, and J-π values within `cL J$` comment lines
-- **Fixes:** Comment text only — do NOT edit data record fields (L, G)
+- **Fixes:** Comment text only — do NOT edit data record fields (`L`, `G`)
 - **Data-record issues** (e.g., multipolarity at wrong column): Flag for separate handling
 - **Validation:** Skip ruler, column calibration, and gamma ordering checks (this workflow edits comments only)
 
@@ -30,7 +30,7 @@ Cross-check all quoted values in `cL J$` comments against corresponding L-record
 
 Be sure to follow the **Integral Understanding of Continuation Records and Comments (Column 6)** specified in `.github/agents/ENSDF-Agent.agent.md`.
 
-### L-Record Fields Used
+### `L-Record` Fields Used
 
 | Field | Columns | Purpose           |
 | :---- | :------ | :---------------- |
@@ -39,7 +39,7 @@ Be sure to follow the **Integral Understanding of Continuation Records and Comme
 
 Column 22 may be a readability space (some evaluators use column 22 as start of J field, which is acceptable).
 
-### G-Record Fields Used
+### `G-Record` Fields Used
 
 | Field | Columns | Purpose          |
 | :---- | :------ | :--------------- |
@@ -54,27 +54,27 @@ Column 32 may be part of M field (some evaluators do not use readability space a
 
 ### 1. Gamma Energy
 
-Quoted gamma energy must match G-record energy character-for-character.
+Quoted gamma energy must match `G-record` `E` field value character-for-character.
 - **Pattern:** `energy|g` (e.g., `1824.7|g`)
 - **Requirement:** Exact string match
 
 ### 2. Multipolarity
 
-Quoted multipolarity must match the G-record M field character-for-character.
+Quoted multipolarity must match the `G-record` `M` field character-for-character.
 - **Pattern:** `energy|g MULT` (e.g., `1824.7|g M1+E2`)
 - **Equivalence:** a measured `D`/`Q`/`D+Q`/`D(+Q)` form and the electromagnetic character derived from it describe the same transition, so quoting the measured form for a record whose M field holds the character form is accepted, e.g. `D, |DJ=1` quoted for an `(E1)` record. The character derived from the level scheme must not be quoted back as evidence for that same level's Jπ (circular); see `.github/skills/gamma-selection-rules/SKILL.md`.
 - **Zero tolerance** on multipole order — quoted `D` against an `M1+E2` record, or quoted `E2` against a `D` record, is a mismatch
 
 ### 3. Level Energy
 
-Quoted level energy must match L-record energy character-for-character.
+Quoted level energy must match `L-record` `E` field value character-for-character.
 - **Pattern:** `to J-π, ENERGY level` or `from J-π, ENERGY level`; the designator may also be `resonance`
 - **Coverage:** Every quoted level energy in a `cL J$` block is checked, including comments that quote no γ energy
 - **Special Convention:** Comments use `g.s.` for ground state; data records show `0.0` — these are semantically equivalent (no error flagged)
 
 ### 4. J-π Notation
 
-Quoted J-π must match the L-record J field character-for-character. Parentheses encode distinct physical meaning:
+Quoted J-π must match the `L-record` `J` field character-for-character. Parentheses encode distinct physical meaning:
 - `1/2+` — definite J and π
 - `1/2(+)` — definite J, tentative π
 - `(1/2+)` — tentative J and π
@@ -95,9 +95,9 @@ For transitions quoted as `E_gamma|g to/from E_level`, verify:
 
 | Pattern Example                           | Checks Performed                                                                      |
 | :---------------------------------------- | :------------------------------------------------------------------------------------ |
-| `1824.7\|g M1+E2 to 7/2-, 1991 level`           | γ vs G-record, mult vs G-record, level E vs L-record, J-π vs L-record, E conservation |
+| `1824.7\|g M1+E2 to 7/2-, 1991 level`           | γ vs `G` record, mult vs `G` record, level E vs `L` record, J-π vs `L` record, E conservation |
 | `2061.6\|g D, \|DJ=1 from (11/2+), 5877.7 level` | Same as above (`from` reverses energy conservation)                                   |
-| `1986\|g to 1/2+, 1572 level`                   | γ vs G-record, level E vs L-record, J-π, E conservation                               |
+| `1986\|g to 1/2+, 1572 level`                   | γ vs `G` record, level E vs `L` record, J-π, E conservation                               |
 | `3594.5\|g Q, \|DJ=2 to 3/2+, g.s.`       | Same as above (g.s. treated as 0.0 keV)                                               |
 
 ---
@@ -106,12 +106,12 @@ For transitions quoted as `E_gamma|g to/from E_level`, verify:
 
 | Code                          | Severity | Description                               |
 | :---------------------------- | :------- | :---------------------------------------- |
-| `GAMMA_NOT_FOUND`             | ERROR   | No G-record matches quoted gamma energy    |
-| `GAMMA_ENERGY_MISMATCH`       | ERROR   | Quoted gamma energy ≠ G-record E field     |
-| `MULTIPOLARITY_MISMATCH`      | ERROR   | Comment multipolarity ≠ G-record M field   |
-| `LEVEL_NOT_FOUND`             | ERROR   | No L-record matches quoted level energy    |
-| `LEVEL_ENERGY_MISMATCH`       | ERROR   | Quoted level energy ≠ L-record E field     |
-| `JPI_MISMATCH`                | ERROR   | Comment J-π ≠ L-record J field             |
+| `GAMMA_NOT_FOUND`             | ERROR   | No `G` record matches quoted gamma energy    |
+| `GAMMA_ENERGY_MISMATCH`       | ERROR   | Quoted gamma energy ≠ `G-record` `E` field   |
+| `MULTIPOLARITY_MISMATCH`      | ERROR   | Comment multipolarity ≠ `G-record` `M` field |
+| `LEVEL_NOT_FOUND`             | ERROR   | No `L` record matches quoted level energy    |
+| `LEVEL_ENERGY_MISMATCH`       | ERROR   | Quoted level energy ≠ `L-record` `E` field   |
+| `JPI_MISMATCH`                | ERROR   | Comment J-π ≠ `L-record` `J` field           |
 | `MISSING_LEVEL_ENERGY`        | ERROR   | Missing quoted level energy in comment     |
 | `MISSING_LEVEL_SUFFIX`        | ERROR   | Quoted level energy not followed by `level`|
 | `ENERGY_CONSERVATION_WARNING` | WARNING | \|E_initial - E_final - E_gamma\| > 3 keV  |
@@ -134,7 +134,7 @@ Optional flags: `--tolerance N` (default 1.0 keV search window), `--debug` (verb
 ### Step 2: Investigate Each Finding
 
 For each discrepancy:
-1. Read the comment line and its surrounding L/G-record context
+1. Read the comment line and its surrounding `L-record`/`G-record` context
 2. Determine whether the comment or the data record is the source of truth
 3. If comment is wrong → fix comment (Step 3)
 4. If data record is wrong → flag for separate handling (do NOT fix in this workflow)
@@ -157,7 +157,7 @@ python .github/scripts/check_quoted_values.py "path/to/adopted.ens"
 ```
 Confirm zero errors.
 
-Re-run the checker after any L-record J-π or level-energy edit: existing comment quotations immediately go stale and surface as `JPI_MISMATCH` or `LEVEL_ENERGY_MISMATCH`. Fix the comment text, never the L-record.
+Re-run the checker after any `L-record` J-π or level-energy edit: existing comment quotations immediately go stale and surface as `JPI_MISMATCH` or `LEVEL_ENERGY_MISMATCH`. Fix the comment text, never the `L` record.
 
 ---
 
@@ -170,7 +170,7 @@ Re-run the checker after any L-record J-π or level-energy edit: existing commen
 5. **Energy-conservation mismatches:** Check cited endpoints against E_gamma, accounting for stated uncertainties
 6. **J-π lists misread as energies:** a comma-separated J-π list (`|g D(+Q) to 2+, 3+, 3-, and 4- levels`) quotes no energies; `_LEVEL_QUOTE` ignores a number immediately followed by `+`/`-` (`(?![+-])`), so never `fix` such a comment to satisfy a parse.
 7. **Merged datasets and incomplete endpoints:** isolate each dataset; match by parent level, not E|g alone; each quoted transition followed by J|p must identify exact destination energy or g.s.
-8. **Attributed source values:** preserve a cited paper's rejected multipolarity as historical evidence; distinguish it from the evaluator's adopted G-record value.
+8. **Attributed source values:** preserve a cited paper's rejected multipolarity if in comments; distinguish it from the evaluator's adopted `G-record` value.
 9. **Energy conservation:** use stated level/gamma uncertainties before treating a residual as an error.
 
 ---

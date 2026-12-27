@@ -1,9 +1,9 @@
 ---
 name: ensdf-electron-capture-beta-plus-record-format
-description: "Defines ENSDF electron-capture/beta-plus (E-record) 80-column fields and record-specific rules. Use when checking, interpreting, or formatting an ENSDF E-record."
+description: "Defines ENSDF electron-capture/beta-plus (`E` record) 80-column fields and record-specific rules. Use when checking, interpreting, or formatting an ENSDF `E` record."
 ---
 
-# Electron Capture and Beta Plus Decay Record (E-Record)
+# Electron Capture and Beta Plus Decay Record (E Record)
 
 ```text
 Example:
@@ -36,8 +36,8 @@ Example:
 | UN    | 78–79   | Forbiddenness classification                                             |
 | Q     | 80      | `?` = uncertain branch, `S` = expected or assumed transition             |
 
-**Critical E-Record Rules:**
-- Must follow the L record for the level populated in the decay.
+**Critical `E-Record` Rules:**
+- Must follow the `L` record for the level populated in the decay.
 - `IE`, `IB`, and `TI` must use the same normalization reference.
 - `TI` is the total decay intensity to the level: `TI = IE + IB`.
 - `UN` (columns 78–79) gives the forbiddenness classification (`1U`, `2U` for first- and second-forbidden unique transitions).
