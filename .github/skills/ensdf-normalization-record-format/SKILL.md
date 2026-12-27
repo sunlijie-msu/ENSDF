@@ -23,7 +23,7 @@ Example:
 | DNR   | 20–21   | Uncertainty in NR                                                 |
 | NT    | 22–29   | Transition normalization                                          |
 | DNT   | 30–31   | Uncertainty in NT                                                 |
-| BR    | 32–39   | Branching-ratio multiplier                                        |
+| BR    | 32–39   | Branching-ratio multiplier. BR value must ≤1.0                    |
 | DBR   | 40–41   | Uncertainty in BR                                                 |
 | NB    | 42–49   | Beta/EC normalization                                             |
 | DNB   | 50–55   | Uncertainty in NB                                                 |
@@ -87,13 +87,13 @@ Example:
 
 # Normalization Multipliers
 
-| Multiplier | Full Name                   | Apply To                                                                     | Local Normalization (to Branch Decay)      | Global Normalization (to Parent Decay)                    |
-| :--------- | :-------------------------- | :--------------------------------------------------------------------------- | :----------------------------------------- | :-------------------------------------------------------- |
-| **NR**     | Photon Multiplier           | Relative photon intensity (**RI** in `G` records)                            | Photon intensity per 100 branch decays     | Absolute photon intensity per 100 parent decays           |
-| **NT**     | Transition Multiplier       | Relative transition intensity (**TI** in `G` records)                        | Transition intensity per 100 branch decays | Absolute transition intensity per 100 parent decays       |
-| **BR**     | Branching-Ratio Multiplier  | **NR, NT, NB** (bridge)                                                      | N/A                                        | Bridge from per branch decay to per parent decay          |
-| **NB**     | Beta/EC Multiplier          | Relative beta intensity (**IB** in `B` records; **IB/IE/TI** in `E` records) | Beta intensity per 100 branch decays       | Absolute beta intensity per 100 parent decays             |
-| **NP**     | Delayed-Particle Multiplier | Delayed transitions (**IP** in `DP` records)                                 | **N/A** (direct to parent decays)          | Absolute delayed particle intensity per 100 parent decays |
+| Multiplier | Full Name                         | Apply To                                                                     | Local Normalization (to Branch Decay)      | Global Normalization (to Parent Decay)                    |
+| :--------- | :-------------------------------- | :--------------------------------------------------------------------------- | :----------------------------------------- | :-------------------------------------------------------- |
+| **NR**     | Photon Multiplier                 | Relative photon intensity (**RI** in `G` records)                            | Photon intensity per 100 branch decays     | Absolute photon intensity per 100 parent decays           |
+| **NT**     | Transition Multiplier             | Relative transition intensity (**TI** in `G` records)                        | Transition intensity per 100 branch decays | Absolute transition intensity per 100 parent decays       |
+| **BR**     | Branching-Ratio Multiplier (≤1.0) | **NR, NT, NB** (bridge)                                                      | N/A                                        | Bridge from per branch decay to per parent decay          |
+| **NB**     | Beta/EC Multiplier                | Relative beta intensity (**IB** in `B` records; **IB/IE/TI** in `E` records) | Beta intensity per 100 branch decays       | Absolute beta intensity per 100 parent decays             |
+| **NP**     | Delayed-Particle Multiplier       | Delayed transitions (**IP** in `DP` records)                                 | **N/A** (direct to parent decays)          | Absolute delayed particle intensity per 100 parent decays |
 
 # Absolute Intensity Formulas
 
