@@ -33,7 +33,7 @@ Example:
 
 ## N-Record Rules
 
-- Must precede `L`, `G`, `B`, `E`, `A`, and `DP` records.
+- Must precede `L`, `G`, `B`, `E`, `A`, and `DP` records, 
 - Required if an absolute normalization is possible.
 - Used mainly with decay and (n,γ) reaction data sets.
 - Omit fields in the `N` record when there are no corresponding fields in the data records. For example, if no `B` records contain `IB`, the `NB` field in the `N` record should be blank; if no `G` records contain `RI` or `TI`, the `NR` and `NT` fields in the `N` record should be blank.
@@ -69,7 +69,7 @@ Example:
 
 ## PN-Record Rules
 
-- Must follow the `N` record, if present.
+- `PN`-Record follows the `N` record, if present.
 - Should be given when `G` records with intensities are present.
 - The OPT field in `PN` records is frequently used. Other fields in `PN` records are rarely used.
 
