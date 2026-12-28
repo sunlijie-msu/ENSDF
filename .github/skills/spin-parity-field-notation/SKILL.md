@@ -100,7 +100,7 @@ L-Transfer values and corresponding J-π assignments:
 | `(1/2:7/2)(+)` | Tentative | Tentative | Possible | Possible | 1/2+ or 3/2+ or 5/2+ or 7/2+ or low-probability other Jπ |
 | `1/2(+),3/2(+),5/2(+),7/2(+)` | Firm | Tentative | Impossible | Possible | 1/2+ or 3/2+ or 5/2+ or 7/2+ or low-probability other 1/2-, 3/2-, 5/2-, 7/2- |
 
-*Note: The last entry is too long for the J field (cols 23-39) and should be placed in the 2 L continuation record.*
+*Note: The last entry is too long for the `J` field (cols 23-39) and should be placed in the `2 L` continuation record.*
 
 #### Mixed Confidence Patterns
 
@@ -125,7 +125,7 @@ L-Transfer values and corresponding J-π assignments:
 
 ### Critical Parentheses Matching Rule
 
-Spin-parity with/without parentheses convey different confidence levels. When creating J$ comments or adding values to J fields from reference data sources, ensure parentheses are preserved exactly as written in the source:
+Spin-parity with/without parentheses convey different confidence levels. When creating `J$` comments or adding values to `J` fields from reference data sources, ensure parentheses are preserved exactly as written in the source:
 
 - **Source shows `3/2`** → Comment: `J$3/2 from [reference]` (NO parentheses)
 - **Source shows `(3/2)`** → Comment: `J$(3/2) from [reference]` (single parentheses preserved)

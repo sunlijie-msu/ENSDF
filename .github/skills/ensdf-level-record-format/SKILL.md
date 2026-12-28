@@ -3,7 +3,7 @@ name: ensdf-level-record-format
 description: "Defines ENSDF level (`L` record) 80-column fields and record-specific rules. Use when checking, interpreting, or formatting an ENSDF `L` record."
 ---
 
-# Energy Level Record (L Record)
+# Energy Level Record (`L` record)
 
 ```text
 Example:

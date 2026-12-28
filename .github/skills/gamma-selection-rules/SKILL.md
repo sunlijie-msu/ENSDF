@@ -16,7 +16,7 @@ description: >
 - γ-ray multipolarity selection rules: `.github/docs/gamma_selection_rules.md`.
 - DCO and ADO interpretation rules: `.github/docs/angular_correlations_DCO.md`.
 - γ-ray angular distribution, mixing ratios, and polarization: `.github/docs/gamma_angular_distribution_mixing_ratio_polarization.md`.
-- M and MR field notation: `.github/skills/multipolarity-mixing-ratio/SKILL.md`.
+- `M` and `MR` field notation: `.github/skills/multipolarity-mixing-ratio/SKILL.md`.
 
 ---
 
@@ -33,9 +33,9 @@ Deduce the Jπ of levels by combining constraints from:
 
 ### Scenario A: Only Mixing Ratios and Spins Given in Literature
 
-- If level scheme indicates ΔJ = 0 or 1, assign D+Q in M field.
-- If level scheme indicates ΔJ = 2, assign Q+O in M field.
-- If level scheme indicates ΔJ = 3, assign O in M field and note O+H and δ value in cG M,MR comment.
+- If level scheme indicates ΔJ = 0 or 1, assign D+Q in `M` field.
+- If level scheme indicates ΔJ = 2, assign Q+O in `M` field.
+- If level scheme indicates ΔJ = 3, assign O in `M` field and note O+H and δ value in `cG M,MR` comment.
 
 ### Scenario B: DCO Ratios, Mixing Ratio, and Spins Given in Literature
 
@@ -71,28 +71,28 @@ Based on the Step 1 classification:
 
 **For Transitions Marked D**
 
-- If δ is not given, assign D in M field.
-- If |δ| < 1 is given, assign D+Q in M field.
+- If δ is not given, assign D in `M` field.
+- If |δ| < 1 is given, assign D+Q in `M` field.
 
 **For Transitions Marked Q**
 
-- If δ is not given, assign Q in M field.
-- If |δ| < 1 is given, assign Q+O in M field.
-- Then look at spins, the level scheme should indicate ΔJ = 2; but if it indicates ΔJ = 1, assign D+Q in M field and flag this discrepancy for user review.
-- If |δ| > 1 is given, assign D+Q in M field because dipole is the weaker component.
+- If δ is not given, assign Q in `M` field.
+- If |δ| < 1 is given, assign Q+O in `M` field.
+- Then look at spins, the level scheme should indicate ΔJ = 2; but if it indicates ΔJ = 1, assign D+Q in `M` field and flag this discrepancy for user review.
+- If |δ| > 1 is given, assign D+Q in `M` field because dipole is the weaker component.
 
 **For Transitions Marked ΔJ=0**
 
-- If δ is not given, assign D in M field and note `consistent with |DJ=0` in the cG comment after the DCO value.
-- If |δ| < 1 is given, assign D+Q in M field and note `consistent with |DJ=0` in the cG comment after the DCO value.
+- If δ is not given, assign D in `M` field and note `consistent with |DJ=0` in the `cG` comment after the DCO value.
+- If |δ| < 1 is given, assign D+Q in `M` field and note `consistent with |DJ=0` in the `cG` comment after the DCO value.
 
 **For Transitions Marked Mixed**
 
-- If δ is not given, no need to assign M field.
+- If δ is not given, no need to assign `M` field.
 - If δ is given:
-    - If level scheme indicates ΔJ = 0 or 1, assign D+Q in M field.
-    - If level scheme indicates ΔJ = 2, assign Q+O in M field.
-    - If level scheme indicates ΔJ = 3, assign O in M field and note O+H and δ value in cG M,MR comment.
+    - If level scheme indicates ΔJ = 0 or 1, assign D+Q in `M` field.
+    - If level scheme indicates ΔJ = 2, assign Q+O in `M` field.
+    - If level scheme indicates ΔJ = 3, assign O in `M` field and note O+H and δ value in `cG M,MR` comment.
 
 #### Step 3: Mixing Ratio Refinement
 

@@ -16,7 +16,7 @@ ENSDF record/field definitions, column positions, uncertainty notation: `.github
 3. Compute k = RI_ref(adopted) / RI_ref(other) at the same physical reference γ, then multiply each other RI and uncertainty by k.
 4. Round value and σ together per `.github/skills/rounding/SKILL.md`; align decimal places and avoid over-rounding σ.
 5. Add `cG RI$other: RI' {Iσ'} from REACTION.`; delete superseded average comments and continuations.
-6. Never average RI values with different references; rescaling exposes the disagreement.
+6. Never average `RI` values with different references; rescaling exposes the disagreement.
 
 **Attribution check** - to identify which dataset an adopted RI came from, rescale each candidate source by its block factor k and compare value *and* uncertainty: DRI_adopted = k*DRI_src*10^(decimals_adopted-decimals_src). An exact value+DRI match identifies the source; a smaller adopted DRI means the field came from elsewhere (or the reference gamma's DRI was deliberately dropped).
 

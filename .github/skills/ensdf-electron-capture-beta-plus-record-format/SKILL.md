@@ -3,7 +3,7 @@ name: ensdf-electron-capture-beta-plus-record-format
 description: "Defines ENSDF electron-capture/beta-plus (`E` record) 80-column fields and record-specific rules. Use when checking, interpreting, or formatting an ENSDF `E` record."
 ---
 
-# Electron Capture and Beta Plus Decay Record (E Record)
+# Electron Capture and Beta Plus Decay Record (`E` record)
 
 ```text
 Example:

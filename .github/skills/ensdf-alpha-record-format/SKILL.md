@@ -3,7 +3,7 @@ name: ensdf-alpha-record-format
 description: "Defines ENSDF alpha-decay (`A` record) 80-column fields and record-specific rules. Use when checking, interpreting, or formatting an ENSDF `A` record."
 ---
 
-# Alpha Decay Record (A Record)
+# Alpha Decay Record (`A` record)
 
 ```text
 Example:

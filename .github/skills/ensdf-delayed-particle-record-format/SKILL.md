@@ -3,7 +3,7 @@ name: ensdf-delayed-particle-record-format
 description: "Defines ENSDF delayed-particle (`DP` record) 80-column fields and shared DN, DA, DD, and DT formatting. Use when checking or formatting delayed proton or related delayed-particle records."
 ---
 
-# Delayed Proton Emission Record (DP Record)
+# Delayed Proton Emission Record (`DP` record)
 
 ```text
 Example:

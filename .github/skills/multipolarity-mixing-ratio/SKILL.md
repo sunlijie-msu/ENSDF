@@ -11,7 +11,7 @@ argument-hint: "[multipolarity (M) and mixing ratio (MR) of gamma (`G` record)]"
 
 ENSDF 80-column data record and field definitions, structural rules, column positions, and uncertainty notation: `.github/agents/ENSDF-Agent.agent.md`. Spot-check policy: `.github/copilot-instructions.md`.
 
-## Multipolarity Field (M Field, Columns 33-41)
+## Multipolarity Field (`M` field, Columns 33-41)
 
 **ENSDF Shorthand Notation**: The multipolarity field uses standard abbreviations for electromagnetic transition types.
 
@@ -58,17 +58,17 @@ ENSDF 80-column data record and field definitions, structural rules, column posi
 
 ## Multipole Mixing Ratios
 
-### Mixing Ratio Field (MR Field, Columns 42-49)
+### Mixing Ratio Field (`MR` field, Columns 42-49)
 
 **Nuclear Physics Definition**: Multipole mixing ratios (δ) quantify the degree to which different angular momentum multipoles are mixed in a gamma-ray transition. They represent the amplitude ratio between different electromagnetic transition modes. δ is generally defined as the ratio of the reduced transition matrix element of the higher multipole (L+1) to that of the lower multipole (L).
 
 #### Physical Significance
 
-- **δ = 0**: Pure transition (single multipolarity, e.g., pure E1); the MR field is blank.
+- **δ = 0**: Pure transition (single multipolarity, e.g., pure E1); the `MR` field is blank.
 - **δ > 0 or δ < 0**: Mixed transition (higher multipolarities contributing).
-- **δ compatible with 0**: Lower-order transition dominant, with small or negligible contributions from higher-order multipoles. The corresponding M field should reflect the dominant multipolarity and the small / negligible higher multipolarity should be put in parentheses. e.g., `M1(+E2)` or `E1(+M2)`.
+- **δ compatible with 0**: Lower-order transition dominant, with small or negligible contributions from higher-order multipoles. The corresponding `M` field should reflect the dominant multipolarity and the small / negligible higher multipolarity should be put in parentheses. e.g., `M1(+E2)` or `E1(+M2)`.
 
-### Mixing Ratio Uncertainties (DMR Field, Columns 50-55)
+### Mixing Ratio Uncertainties (`DMR` field, Columns 50-55)
 
 #### Symmetric Uncertainties (1-2 Digits)
 
@@ -76,10 +76,10 @@ ENSDF 80-column data record and field definitions, structural rules, column posi
 
 - **Format**: `+X-Y` notation, left-justified in a 6-character field.
 
-#### Special DMR Field Cases
+#### Special `DMR` Field Cases
 
-- **Limit measurements**: Use `GT`/`LT` when the MR field has a lower/upper limit.
+- **Limit measurements**: Use `GT`/`LT` when the `MR` field has a lower/upper limit.
 
 ### Formatting Rules for Mixing Ratios
 
-- **Always include sign** in the MR field (+ or -), except for MR=0.0.
+- **Always include sign** in the `MR` field (+ or -), except for `MR=0.0`.

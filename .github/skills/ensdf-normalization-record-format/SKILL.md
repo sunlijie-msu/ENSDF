@@ -3,7 +3,7 @@ name: ensdf-normalization-record-format
 description: "Defines ENSDF normalization (N) and production-normalization (PN) records. Use when checking, interpreting, or formatting normalization factors and absolute intensities."
 ---
 
-# Normalization Record (N record)
+# Normalization Record (`N` record)
 
 ```text
 Example:
@@ -31,14 +31,14 @@ Example:
 | DNP   | 63–64   | Uncertainty in NP                                                 |
 | SPACE | 65–80   | Must be blank                                                     |
 
-## `N-Record` Rules
+## `N-record` Rules
 
 - Must precede `L`, `G`, `B`, `E`, `A`, and `DP` records, and must follow the `P` record, if present.
 - Required if an absolute normalization is possible.
 - Used mainly with decay and (n,γ) reaction data sets.
 - Omit fields in the `N` record when there are no corresponding fields in the data records. For example, if no `B` records contain `IB`, the `NB` field in the `N` record should be blank; if no `G` records contain `RI` or `TI`, the `NR` and `NT` fields in the `N` record should be blank.
 
-# Production Normalization Record (PN record)
+# Production Normalization Record (`PN` record)
 
 ```text
 Example:
@@ -67,11 +67,11 @@ Example:
 | OPT   | 78      | Intensity option for Nuclear Data Sheets drawings                 |
 | SPACE | 79–80   | Must be blank                                                     |
 
-## `PN-Record` Rules
+## `PN-record` Rules
 
-- `PN`-Record follows the `N` record, if present.
+- `PN` record follows the `N` record, if present.
 - Should be given when `G` records with intensities are present.
-- The OPT field in `PN` records is frequently used. Other fields in `PN` records are rarely used.
+- The `OPT` field in `PN` records is frequently used. Other fields in `PN` records are rarely used.
 
 ### OPT (Column 78)
 
@@ -101,7 +101,7 @@ The following formulas calculate the **absolute intensity** (per 100 decays of t
 
 1.  **Absolute Photon Intensity ($\%I_\gamma$) per 100 parent decays:**
     $$I_\gamma (\text{abs}) = RI \times (NR \times BR)$$
-    *(Note: $NR \times BR$ is the combined multiplier in the PN-record.)*
+    *(Note: $NR \times BR$ is the combined multiplier in the `PN` record.)*
     *$RI \times NR$: photon intensity per 100 decays through this branch.*
 
 2.  **Absolute Transition Intensity ($\%I_{tot}$) per 100 parent decays:**

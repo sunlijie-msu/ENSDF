@@ -37,7 +37,7 @@ Be sure to follow the **Integral Understanding of Continuation Records and Comme
 | E     | 10–19   | Level energy      |
 | J     | 23–39   | Spin-parity (J-π) |
 
-Column 22 may be a readability space (some evaluators use column 22 as start of J field, which is acceptable).
+Column 22 may be a readability space (some evaluators use column 22 as start of `J` field, which is acceptable).
 
 ### `G-Record` Fields Used
 
@@ -46,7 +46,7 @@ Column 22 may be a readability space (some evaluators use column 22 as start of 
 | E     | 10–19   | Gamma-ray energy |
 | M     | 33–41   | Multipolarity    |
 
-Column 32 may be part of M field (some evaluators do not use readability space at column 32, which is acceptable).
+Column 32 may be part of `M` field (some evaluators do not use readability space at column 32, which is acceptable).
 
 ---
 
@@ -62,7 +62,7 @@ Quoted gamma energy must match `G-record` `E` field value character-for-characte
 
 Quoted multipolarity must match the `G-record` `M` field character-for-character.
 - **Pattern:** `energy|g MULT` (e.g., `1824.7|g M1+E2`)
-- **Equivalence:** a measured `D`/`Q`/`D+Q`/`D(+Q)` form and the electromagnetic character derived from it describe the same transition, so quoting the measured form for a record whose M field holds the character form is accepted, e.g. `D, |DJ=1` quoted for an `(E1)` record. The character derived from the level scheme must not be quoted back as evidence for that same level's Jπ (circular); see `.github/skills/gamma-selection-rules/SKILL.md`.
+- **Equivalence:** a measured `D`/`Q`/`D+Q`/`D(+Q)` form and the electromagnetic character derived from it describe the same transition, so quoting the measured form for a `G` record whose `M` field holds the character form is accepted, e.g. `D, |DJ=1` quoted for an `(E1)` record. The character derived from the level scheme must not be quoted back as evidence for that same level's Jπ (circular); see `.github/skills/gamma-selection-rules/SKILL.md`.
 - **Zero tolerance** on multipole order — quoted `D` against an `M1+E2` record, or quoted `E2` against a `D` record, is a mismatch
 
 ### 3. Level Energy

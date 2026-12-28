@@ -335,9 +335,9 @@ Format: Plain integers only (NO `{I}` notation, NO parentheses).
 
 **Examples:**
 
-- Energy: `1572.0` with uncertainty `12` in DE field means 1572.0(12).
-- RI: `70.0` with uncertainty `24` in DRI field means 70.0(24).
-- T1/2: `2.29 PS` with uncertainty `14` in DT field means 2.29(14) PS.
+- Energy: `1572.0` with uncertainty `12` in `DE` field means 1572.0(12).
+- RI: `70.0` with uncertainty `24` in `DRI` field means 70.0(24).
+- T1/2: `2.29 PS` with uncertainty `14` in `DT` field means 2.29(14) PS.
 
 #### Standard 2-Column Uncertainty Fields (DE, DRI, DIP, DCC, DTI, DS)
 
@@ -379,8 +379,8 @@ For intensities and other values in scientific notation:
 
 #### Markers in Uncertainty Fields
 
-- **LT** = `Less Than` (e.g., `<1.6 ps` becomes `1.6 PS    LT` in T and DT fields).
-- **GT** = `Greater Than` (e.g., `>5.2 fs` becomes `5.2 FS   GT` in T and DT fields).
+- **LT** = `Less Than` (e.g., `<1.6 ps` becomes `1.6 PS    LT` in `T` and `DT` fields).
+- **GT** = `Greater Than` (e.g., `>5.2 fs` becomes `5.2 FS   GT` in `T` and `DT` fields).
 - LE = `Less or equal to` (≤) and GE = `Greater or equal to` (≥) are also allowed markers.
 - AP = `Approximate` (≈), CA = `Calculated`, and SY = `Systematic` are markers that may be put in uncertainty fields to indicate the nature of the value.
 - **Format:** Place the value in the main field and the GT/LT marker in the uncertainty field.

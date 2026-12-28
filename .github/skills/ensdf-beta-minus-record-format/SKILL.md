@@ -3,7 +3,7 @@ name: ensdf-beta-minus-record-format
 description: "Defines ENSDF beta-minus (`B` record) 80-column fields and record-specific rules. Use when checking, interpreting, or formatting an ENSDF `B` record."
 ---
 
-# Beta-Minus Decay Record (B Record)
+# Beta-Minus Decay Record (`B` record)
 
 ```text
 Example:

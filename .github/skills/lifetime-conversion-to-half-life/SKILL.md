@@ -27,7 +27,7 @@ ENSDF 80-column data record and field definitions, structural rules, column posi
 - Asymmetric uncertainty: Min and max are converted separately and then combined.
 - Limits preserve direction: `|t>...` -> `T>...`, `|t<...` -> `T<...`.
 - Follow uncertainty-in-last-digits notation. See `.github/agents/ENSDF-Agent.agent.md` § ENSDF Uncertainty Notation Rules.
-- Round the T value and DT uncertainty together so DT is a valid 1- or 2-digit.
+- Round the `T` value and `DT` uncertainty together so `DT` is a valid 1- or 2-digit.
 - Example: `|t=649 fs {I190}` → `T{-1/2}=0.45 PS`, `DT=13`.
 - Choose a natural T-field unit by scaling between `FS`, `PS`, `NS`, `US`, etc. so the stored final value is not `>100` or `<0.1`; if the converted value is `>100` or `<0.1`, scale up or down to the nearest appropriate unit.
   - Example: `T{-1/2}=650 FS {I80}` should be converted to `T{-1/2}=0.65 PS {I8}`.

@@ -3,7 +3,7 @@ name: ensdf-gamma-record-format
 description: "Defines ENSDF gamma (`G` record) 80-column fields, flags, and indicators. Use when checking, interpreting, or formatting an ENSDF `G` record."
 ---
 
-# Gamma Transition Record (G Record)
+# Gamma Transition Record (`G` record)
 
 ```text
 Example:
@@ -40,7 +40,7 @@ Example:
 
 ## `G-Record` Flag Rules
 
-**Column 77 (C Field, Comment Flag):**
+**Column 77 (`C` field, Comment Flag):**
 - `A-Z`, `a-z`: Any single letter used to refer to a specific comment record (cannot be a number).
 - `*` (asterisk): Denotes a multiply-placed gamma ray.
 - `&` (ampersand): Denotes a multiply-placed gamma transition with intensity not divided.
@@ -53,7 +53,7 @@ Identical gamma rays multiplaced in multiple level blocks may carry `*`, `&`, or
 
 ## `G-Record` Indicator Rules
 
-**Column 80 (Q Field, Additional Indicator):**
+**Column 80 (`Q` field, Additional Indicator):**
 - `Space`: Normal, valid gamma transition.
 - `?`: Denotes uncertain placement of gamma transition in the level scheme.
 - `S`: Denotes expected or assumed, but as yet unobserved, gamma transition.
