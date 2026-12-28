@@ -1,4 +1,4 @@
-"""Add the decay parent to beta/EC decay .ens file names.
+"""Add the decay parent to beta/EC decay .ens file names; contents remain unchanged.
 
 Cr60_beta_decay.ens      -> Cr60_60v_beta_decay.ens
 Cu60_ec_decay.ens        -> Cu60_60zn_ec_decay.ens
