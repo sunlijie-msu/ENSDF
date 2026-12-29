@@ -25,7 +25,7 @@ Replace uppercase placeholders in patterns with details supported by the cited s
 
 `PARTICLES1 were detected by DETECTOR1. PARTICLES2 were detected by DETECTOR2. PARTICLES3 were detected by DETECTOR3.`
 
-`|b particles and protons were detected by the implantation detector. |g rays were detected by the CLARION array of 11 HPGe clover detectors. Neutrons were detected by the VANDLE array.`
+`|b particles and protons were detected by the implantation detector at the FRIB Decay Station (FDS). |g rays were detected by the CLARION array of 11 HPGe clover detectors. Neutrons were detected by the VANDLE array.`
 
 ### Measured and Deduced
 
