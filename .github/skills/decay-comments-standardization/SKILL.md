@@ -6,11 +6,12 @@ argument-hint: "[decay .ens file, paper or NSR key]"
 
 # ENSDF Decay General Comments Standardization
 
-Follow the uncertainty notation in comments in `.github/agents/ENSDF-Agent.agent.md`.
+For comment uncertainty notation, see the "Uncertainty Format in Comment Lines" section of `.github/agents/ENSDF-Agent.agent.md`.
 
 ## Paragraph Structure
 
-One paragraph per NSR literature.
+
+Replace uppercase placeholders in patterns with details supported by the cited source. Examples illustrate formatting.
 
 ### NSR Key, produced via, selected by, and implanted into
 
@@ -18,7 +19,7 @@ One paragraph per NSR literature.
 
 `1999AaAA: A secondary beam containing {+35}Ca at 10 pps and 90% purity was produced via projectile fragmentation of a 100-MeV/nucleon {+40}Ca primary beam impinging on a 100-|mg/cm{+2}-thick {+nat}Ni primary target, selected by the GANIL LISE3 spectrometer using |DE-ToF-B|r, and implanted into a 500-|mm-thick DSSD.`
 
-`2026On01: A secondary beam containing {+60}Ti at 1 pps and 30% purity was produced via projectile fragmentation of a 200-MeV/nucleon {+82}Se primary beam impinging on a 5-mm-thick {+12}C primary target, selected by the FRIB ARIS separator using |DE-ToF-B|r, and implanted into a segmented YSO scintillator.`
+`2026Bb01: A secondary beam containing {+60}Ti at 1 pps and 30% purity was produced via projectile fragmentation of a 200-MeV/nucleon {+82}Se primary beam impinging on a 5-mm-thick {+12}C primary target, selected by the FRIB ARIS separator using |DE-ToF-B|r, and implanted into a segmented YSO scintillator.`
 
 ### Detected by
 
@@ -42,7 +43,7 @@ One paragraph per NSR literature.
 
 ## Rules
 
-- **Traceability:** Write what the source reports. Never add unverifiable or unavailable information.
+- **Traceability:** Include only source-supported details; do not infer unavailable information.
 - **Scope:** Edit general comments only; confirm by `git diff` that no data records changed.
-- **Exactness:** Ensure numbers and units are absolutely accurate.
-- **Scientific writing style:** Concise, Oxford commas, hyphenation, and capitalization.
+- **Exactness:** Transcribe source-reported values, units, and signs exactly; format uncertainties using ENSDF comment notation.
+- **Scientific writing style:** Use concise, telegraphic prose, Oxford commas, standard hyphenation, and consistent capitalization.
