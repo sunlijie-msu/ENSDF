@@ -10,17 +10,13 @@ argument-hint: "[decay .ens file, paper or NSR key]"
 
 One paragraph per literature, sentences in the order below. Each subsection shows the template (uppercase placeholders) followed by a concrete example.
 
-### NSR Key and Production: Fragmentation
+### NSR Key, produced, selected, and implanted
 
-`NSR: {+A}El secondary beam at RATE pps and PURITY% purity was produced via projectile fragmentation of a ENERGY-MeV/nucleon PRIMARY{+Q+} primary beam impinging on a rotating TARGET primary target.`
-`1999Tr04: {+35}Ca secondary beam at 0.3 pps and 98% purity was produced via projectile fragmentation of a 95-MeV/nucleon {+40}Ca{+20+} primary beam impinging on a rotating {+nat}Ni primary target.`
-
-### NSR Key and Production: Reaction
+`NSR: {+A}El secondary beam at RATE pps and PURITY% purity was produced via projectile fragmentation of a ENERGY-MeV/nucleon PRIMARY primary beam impinging on a rotating TARGET primary target.`
+`1999Tr04: {+35}Ca secondary beam at 0.3 pps and 98% purity was produced via projectile fragmentation of a 95-MeV/nucleon {+40}Ca primary beam impinging on a rotating {+nat}Ni primary target.`
 
 `NSR: {+A}El was produced via the REACTION reaction using a ENERGY-MeV PROJECTILE beam bombarding a THICKNESS TARGET target, ENRICHMENT%-enriched in ISOTOPE, at LAB.`
 `1973Go33: {+34}P was produced via the {+18}O({+18}O,pn) reaction using a 42-MeV {+18}O beam bombarding a 3-mg/cm{+2} Ta{-2}O{-5} target, 99%-enriched in {+18}O, at BNL.`
-
-### Separation and Implantation
 
 `The beam was selected by the LAB SPECTROMETER using METHOD and implanted into a THICKNESS-UNIT-thick DETECTOR.`
 `The beam was selected by the GANIL LISE3 spectrometer using |DE-ToF-B|r and implanted into a 500-|mm-thick DSSD.`
