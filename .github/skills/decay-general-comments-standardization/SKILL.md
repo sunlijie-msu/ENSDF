@@ -8,46 +8,41 @@ argument-hint: "[decay .ens file, paper or NSR key]"
 
 ## Paragraph Structure
 
-One paragraph per literature, sentences in the order below. Each subsection shows the template (uppercase placeholders) followed by a concrete example.
+One paragraph per literature.
 
-### NSR Key, produced, selected, and implanted
+### NSR Key: produced via, selected by, and implanted into
 
-`NSR: {+A}El secondary beam at RATE pps and PURITY% purity was produced via projectile fragmentation of a ENERGY-MeV/nucleon PRIMARY primary beam impinging on a rotating TARGET primary target.`
-`1999Tr04: {+35}Ca secondary beam at 0.3 pps and 98% purity was produced via projectile fragmentation of a 95-MeV/nucleon {+40}Ca primary beam impinging on a rotating {+nat}Ni primary target.`
+`NSR: A secondary beam containing {+A}ELEMENT at INTENSITY pps and PURITY% purity was produced via REACTION of a ENERGY-MeV/nucleon {+B}ELEMENT primary beam impinging on a THICKNESS-thick target, selected by LAB SEPARATOR / SPECTROMETER using METHOD, and implanted into a THICKNESS-thick DETECTOR.`
 
-`NSR: {+A}El was produced via the REACTION reaction using a ENERGY-MeV PROJECTILE beam bombarding a THICKNESS TARGET target, ENRICHMENT%-enriched in ISOTOPE, at LAB.`
-`1973Go33: {+34}P was produced via the {+18}O({+18}O,pn) reaction using a 42-MeV {+18}O beam bombarding a 3-mg/cm{+2} Ta{-2}O{-5} target, 99%-enriched in {+18}O, at BNL.`
+`1999AaAA: A secondary beam containing {+35}Ca at 10 pps and 90% purity was produced via projectile fragmentation of a 100-MeV/nucleon {+40}Ca primary beam impinging on a 100-|mg/cm{+2}-thick {+nat}Ni primary target, selected by the GANIL LISE3 spectrometer using |DE-ToF-B|r, and implanted into a 500-|mm-thick DSSD.`
 
-`The beam was selected by the LAB SPECTROMETER using METHOD and implanted into a THICKNESS-UNIT-thick DETECTOR.`
-`The beam was selected by the GANIL LISE3 spectrometer using |DE-ToF-B|r and implanted into a 500-|mm-thick DSSD.`
+`2026On01: A secondary beam containing {+60}Ti at 1 pps and 30% purity was produced via projectile fragmentation of a 200-MeV/nucleon {+82}Se primary beam impinging on a 5-mm-thick {+12}C primary target, selected by the FRIB ARIS separator using |DE-ToF-B|r, and implanted into a segmented YSO scintillator.`
 
-### Particle Detection
 
-`PARTICLES were detected by the DETECTOR.`
-`|e+|b{++}-delayed protons were detected by the implantation detector.`
 
-### Gamma Detection
+### Detected by
 
-`DECAY-delayed |g rays were detected by N1 TYPE1 detectors and N2 TYPE2 detectors.`
-`|e+|b{++}-delayed |g rays were detected by three Ge detectors and two NaI detectors.`
 
-### Measured
+`PARTICLES1 were detected by DETECTOR1. PARTICLES2 were detected by DETECTOR2. PARTICLES3 were detected by DETECTOR3.`
+`|b particles and protons were detected by the implantation detector. |g rays were detected by 12 Ge detectors. Neutrons were detected by a neutron time-of-flight array.`
 
-`Measured QUANTITY1, QUANTITY2, ..., and QUANTITYn.`
+### Measured and Deduced
+
+`Measured observables1, observables2, ..., and observablesn.`
 `Measured E{-p}, I{-p}, E|g, I|g, |bp-coin, |b|g-coin, p|g-coin, implant-p correlations, and implant-|b|g correlations.`
 
-### Deduced
 
 `Deduced QUANTITY1, QUANTITY2, ..., and QUANTITYn.`
 `Deduced parent T{-1/2}, decay scheme, decay branching ratios, log {Ift}, and B(GT).`
 
-### Implanted Ions
-
-`A total of NUMBER {+A}El ions were implanted.`
 `A total of 3.5|*10{+4} {+35}Ca ions were implanted.`
-
 ## Rules
 
+- **Source only:** Write only what the paper reports; omit unsupported phrases. Flag, do not alter, unverifiable evaluator text.
+- **Exactness:** Copy numbers and units; `1.2(3) keV` becomes `1.2 keV {I3}`.
+- **Keys:** Same experiment shares one prefix (`1999Tr04, 1998Le45:`).
+- **Layout:** `c`, `2c`-`9c`, `Ac`, ...; text starts at column 10.
+- **Scope:** General comments only; no data records changed.
 - **Source only:** Write what the paper reports. Omit any sentence or phrase it does not support (e.g., rate, purity, "rotating", ion total); never infer or borrow from another paper.
 - **Exactness:** Copy numbers and units as published; write uncertainties in comment notation without changing digits (`1.2(3) keV` becomes `1.2 keV {I3}`).
 - **Measured vs. Deduced:** `Measured` lists observables the experiment recorded; `Deduced` lists quantities the authors derived from them. Follow the paper's own statements.
