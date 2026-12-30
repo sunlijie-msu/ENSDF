@@ -22,13 +22,13 @@ description: "Defines ENSDF general comment 80-column fields, c identifiers, and
 2. If columns 8 and 9 are blank, the general comment applies to the entire dataset.
 - Example:
 ```
- 34AL c  Comment for the entire dataset.
+ 60CU c  Comment for the dataset in general.
 ```
 
 1. A general comment with a specified `RTYPE` applies all records of that `RTYPE` in the dataset. `$` delimiter cannot be omitted.
 - Example:
 ```
- 34S  cL $Comment for all L records.
+ 36S  cL $Comment for all L records.
  34CL cG $Comment for all G records.
 ```
 

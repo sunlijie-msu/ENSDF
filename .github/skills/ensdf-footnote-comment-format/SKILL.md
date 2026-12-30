@@ -1,6 +1,6 @@
 ---
 name: ensdf-footnote-comment-format
-description: "Defines ENSDF footnote-comment fields, SYM(FLAG)$ syntax, FLAG rules, BAND labels, and field relabeling. Use when checking or formatting footnote comments for `L`, `G`, `B`, `E`, `A`, and `DP` records."
+description: "Defines ENSDF footnote-comment fields, SYM(FLAG)$ syntax, FLAG rules, BAND labels, and LABEL= relabeling. Use when checking or formatting footnote comments that precede `L`, `G`, `B`, `E`, `A`, `DP`, `P`, `N`, or `PN` records."
 ---
 
 # Footnote Comment
@@ -23,6 +23,6 @@ description: "Defines ENSDF footnote-comment fields, SYM(FLAG)$ syntax, FLAG rul
 4. Without `(FLAG)`: applies to the `SYM` field of all `RTYPE` records in the dataset.
    - Example: ` 34S  cL E$From a least-squares fit to |g-ray energies.` applies to the `E` field of all `L` records in the dataset.
 5. With `(FLAG)`: applies to the `SYM` field of the `RTYPE` records that carry the `FLAG`.
-   - Example: ` 34S  cL E(A),J(A)$From {+30}Si(|a,|g):resonances.` applies to the `E` and `J` fields of the `L` records that carry the `A` flag.
+   - Example: ` 34S  cL E(A),J(A)$From {+30}Si(|a,|g):resonances.` applies to the `E` and `J` fields of the `L` records that carry the `A` flag, such as ` 34S   L 9981      5  1-                                                    A   `.
 6. `FLAG` is placed in column 77 of the record (single character), or assigned in a `FLAG=` continuation record (character string).
 7. `LABEL=name` is special case of `CTEXT`, which is only used to relabel the standard heading of a field in the output table, e.g., ` 34S  S$LABEL=C{+2}S`.
