@@ -23,7 +23,7 @@ Example:
 | E     | 10–19   | Level energy.                                                      |
 | DE    | 20–21   | Uncertainty in energy (or markers).                                |
 | SPACE | 22      | Readability space.                                                 |
-| J     | 23–39   | Spin `J` and parity `π`                                            |
+| J     | 23–39   | `Jπ` field or `Jpi` field. Spin `J` and parity `π`                 |
 | T     | 40–49   | Half-life (FS, PS, NS, MS, S, H, D) or level width (EV, KEV, MEV). |
 | DT    | 50–55   | Half-life uncertainty.                                             |
 | L     | 56–64   | Angular momentum transfer (L-transfer).                            |
