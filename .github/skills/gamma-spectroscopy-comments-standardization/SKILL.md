@@ -44,9 +44,11 @@ Target backing:
 
 `States of {+34}Cl were populated via the {+27}Al({+12}C,|an){+34}Cl heavy-ion reaction, and the deexciting |g rays were detected by the Indian National Gamma Array, consisting of 15 Compton-suppressed clover detectors.`
 
-### Particle detection and product identification
+### Reaction particle detection and residue/recoil identification
 
-`PARTICLES were detected by ARRAY, consisting of N DETECTOR_TYPE detectors.`
+`PARTICLES were detected by DETECTOR, consisting of N DETECTOR_TYPE detectors.`
+
+`Protons and deuterons were detected by the Silicon Highly-segmented Array for Reactions and Coulex (SHARC) consisting of 12 double-sided silicon strip detectors (DSSDs).`
 
 `Reaction products containing NUCLEUS were identified by SPECTROGRAPH.`
 
@@ -68,9 +70,7 @@ Target backing:
 
 ### Additional details (optional)
 
-**Specify lifetime method:**
-
-`Lifetimes from METHOD.`
+Specify `Lifetimes from METHOD.`
 
 `Lifetimes from DSAM lineshape analysis.`
 
