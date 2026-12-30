@@ -238,7 +238,7 @@ Critical: ENSDF data require exact byte/character positioning. One column off le
 
 ### Cross-Reference Record (XREF-Record)
 
-Only in the Adopted Datasets: XREF (cross-reference) labels in continuation records immediately following an `L` record indicate which datasets observe this level. XREF labels use capital letters and can be followed by notations such as (energy), (*), (?), or combinations thereof.
+Only in the Adopted Datasets: XREF (cross-reference) labels in continuation records immediately following an `L` record indicate which datasets observe this level. XREF labels use capital letters `A`, `B`, `C`, etc and can be followed by notations such as (energy), (*), (?), or combinations thereof.
 
 - `Plain capital letter` label: dataset contains a level that matches the Adopted level. Example: `XREF=EK` means datasets E and K contain a level that firmly matches the Adopted level.
 
