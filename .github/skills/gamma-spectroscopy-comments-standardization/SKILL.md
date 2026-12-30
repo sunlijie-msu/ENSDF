@@ -1,6 +1,6 @@
 ---
 name: gamma-spectroscopy-comments-standardization
-description: "Writes and standardizes NSR-keyed `c` general comments on in-beam gamma-ray spectroscopy, covering beams, targets, reactions, detector arrays, measured and deduced quantities, and comparisons. Use when adding or revising comments for in-beam ENSDF datasets."
+description: "Writes and standardizes NSR-keyed `c` general comments on in-beam gamma-ray spectroscopy, covering beams, targets, reactions, detectors, and measured and deduced quantities. Use when adding or revising comments for in-beam ENSDF datasets."
 argument-hint: "[reaction .ens file, paper or NSR key]"
 ---
 
@@ -10,30 +10,53 @@ For comment uncertainty notation, see the "Uncertainty Format in Comment Lines" 
 
 ## Paragraph structure
 
-Replace uppercase placeholders with details supported by the cited source. Examples illustrate formatting.
+Write the sections below in the order shown, omitting any that the cited source does not support. Replace uppercase placeholders with source-supported details. Examples are independent and illustrate formatting only; never copy their values into a new comment.
+
+### Opening reaction description (optional)
+
+`REACTION_DESCRIPTION. J|p=SPIN_PARITY for NUCLEUS ground state.`
+
+`Intermediate-energy {+9}Be-induced inelastic scattering of {+60}Cr.`
+
+`Proton inelastic scattering of {+60}Cr in inverse kinematics.`
+
+`{+86}Kr(d,p|g){+87}Kr in inverse kinematics. J|p=0+ for {+86}Kr ground state.`
 
 ### NSR key, beam, and target
+
+Stable beam:
 
 `NSR: E=ENERGY MeV BEAM beam was produced from FACILITY and bombarded a THICKNESS-thick TARGET.`
 
 `1999AaAA: E=95 MeV {+24}Mg beam was produced from the ANL ATLAS accelerator and bombarded a |?200-|mg/cm{+2}-thick {+12}C target.`
 
-### Reaction and population
+Secondary beam:
 
-`Reaction products, containing {+60}Cr, were identified by the S800 spectrograph.`
+`NSR: E=ENERGY MeV/nucleon SECONDARY_BEAM secondary beam was produced via REACTION of a PRIMARY_BEAM primary beam on a THICKNESS-thick PRODUCTION_TARGET, separated by SEPARATOR, and impinged on a THICKNESS-thick TARGET.`
 
-`States of NUCLEUS were populated via the REACTION_TYPE reaction and the deexciting |g rays were detected by DETECTOR.`
+Target backing:
 
-`States of {+34}Cl were populated via the {+27}Al({+12}C,|an){+34}Cl heavy-ion reaction, and the deexciting |g rays were detected by the Indian National Gamma Array consisting of seven Compton-suppressed HPGe detectors.`
+`The target was backed by a THICKNESS-thick BACKING.`
 
-`ARRAY consisting of N DETECTOR_TYPE detectors.`
+### Reaction, population, and |g-ray detection
 
+`States of NUCLEUS were populated via the REACTION_NOTATION REACTION_TYPE reaction, and the deexciting |g rays were detected by ARRAY, consisting of N DETECTOR_TYPE detectors.`
+
+`States of {+34}Cl were populated via the {+27}Al({+12}C,|an){+34}Cl heavy-ion reaction, and the deexciting |g rays were detected by the Indian National Gamma Array, consisting of 15 Compton-suppressed clover detectors.`
+
+### Particle detection and product identification
+
+`PARTICLES were detected by ARRAY, consisting of N DETECTOR_TYPE detectors.`
+
+`Reaction products containing NUCLEUS were identified by SPECTROGRAPH.`
+
+`Reaction products containing {+60}Cr were identified by the S800 spectrograph.`
 
 ### Measured
 
 `Measured OBSERVABLE1, OBSERVABLE2, and OBSERVABLE3.`
 
-`Measured E|g, I|g, (residual)|g-coin, |g|g-coin, |g|g(|q)(DCO), |g|g(|q)(ADO), and |g|g(|q)(POL).`
+`Measured E|g, I|g, (residue)|g-coin, |g|g-coin, |g|g(|q)(DCO), |g|g(|q)(ADO), and |g|g(|q)(POL).`
 
 ### Deduced
 
@@ -43,17 +66,11 @@ Replace uppercase placeholders with details supported by the cited source. Examp
 
 `Deduced levels, J, |p, multipolarities, transition strengths, bands, and lifetimes from DSAM.`
 
-### Optional details
+### Additional details (optional)
 
-**A concise reaction description at the beginning:**
+**Specify lifetime method:**
 
-`Intermediate-energy {+9}Be-induced inelastic scattering of {+60}Cr.`
-
-`Proton inelastic scattering on {+60}Cr in inverse kinematics.`
-
-J|p=0+ for {+86}Kr ground state.
-
-**Lifetime method:**
+`Lifetimes from METHOD.`
 
 `Lifetimes from DSAM lineshape analysis.`
 
@@ -67,4 +84,5 @@ J|p=0+ for {+86}Kr ground state.
 - **Scope:** Edit general comments only; confirm by `git diff` that no data records changed.
 - **Exactness:** Transcribe source-reported energies, thicknesses, angles, and detector counts exactly; express uncertainties in ENSDF comment notation.
 - **Measured versus Deduced:** Place observed quantities (E|g, I|g, coincidences, DCO, POL) under Measured and derived quantities (levels, J, |p, multipolarities, lifetimes) under Deduced.
+- **Kinematics:** Distinguish beam from target, especially in inverse kinematics, and name the ground-state J|p if involving transfer reactions.
 - **Scientific writing style:** Use concise, telegraphic prose, Oxford commas, standard hyphenation, and consistent capitalization.
