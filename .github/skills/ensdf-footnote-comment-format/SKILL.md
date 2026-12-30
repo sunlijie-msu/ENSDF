@@ -1,6 +1,6 @@
 ---
 name: ensdf-footnote-comment-format
-description: "Defines ENSDF footnote-comment fields, SYM(FLAG)$ syntax, FLAG rules, BAND labels, and LABEL= relabeling. Use when checking or formatting footnote comments that precede `L`, `G`, `B`, `E`, `A`, `DP`, `P`, `N`, or `PN` records."
+description: "Defines ENSDF footnote-comment fields, SYM(FLAG)$ syntax, FLAG rules, BAND flags. Use when checking or formatting footnote comments (or flag comments)."
 ---
 
 # Footnote Comment
