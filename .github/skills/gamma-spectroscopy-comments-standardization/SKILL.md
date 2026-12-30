@@ -1,6 +1,6 @@
 ---
 name: gamma-spectroscopy-comments-standardization
-description: "Writes and standardizes NSR-keyed general comments that summarize in-beam gamma-spectroscopy experiments in ENSDF in-beam datasets: beam, target, reaction, detector array, measured and deduced quantities, and comparisons. Use when adding or revising `c` general comments from a gamma-ray spectroscopy paper in an in-beam ENS data file."
+description: "Writes and standardizes NSR-keyed general comments that summarize in-beam gamma-spectroscopy experiments in ENSDF in-beam γ-spectroscopy datasets: beam, target, reaction, detector array, measured and deduced quantities, and comparisons. Use when adding or revising `c` general comments from a gamma-ray spectroscopy paper in an in-beam ENS data file."
 argument-hint: "[in-beam .ens file, paper or NSR key]"
 ---
 
@@ -16,13 +16,13 @@ Replace uppercase placeholders with details supported by the cited source. Examp
 
 `NSR: E=ENERGY MeV BEAM beam was produced from FACILITY and bombarded a THICKNESS-thick TARGET.`
 
-`2020Ke03: a 95-MeV {+24}Mg beam was produced from the ATLAS accelerator at ANL and bombarded a |?200-|mg/cm{+2} {+12}C target.`
-
-`2026BaAA: E=40 MeV |a beam was produced from the K-130 cyclotron facility at VECC, Kolkata.`
+`1999AaAA: E=95 MeV {+24}Mg beam was produced from the ANL ATLAS accelerator and bombarded a |?200-|mg/cm{+2}-thick {+12}C target.`
 
 ### Reaction and populating mechanism
 
-`States of NUCLEUS were populated via the REACTION REACTION_TYPE reaction and the deexciting |g rays were detected by ARRAY.`
+`Reaction products, containing {+60}Cr, were identified by the S800 spectrograph.`
+
+`States of NUCLEUS were populated via the REACTION_TYPE reaction and the deexciting |g rays were detected by DETECTOR.`
 
 `States of {+34}Cl were populated via the {+27}Al({+12}C,|an){+34}Cl heavy-ion reaction and the deexciting |g rays were detected using the Indian National Gamma Array.`
 
@@ -36,26 +36,23 @@ Replace uppercase placeholders with details supported by the cited source. Examp
 
 `Measured OBSERVABLE1, OBSERVABLE2, and OBSERVABLE3.`
 
-`Measured E|g, I|g, |g|g-coin, |g|g(|q)(DCO), |g|g(|q)(POL), and integrated polarization asymmetry (IPDCO).`
+`Measured E|g, I|g, (residual)|g-coin, |g|g-coin, |g|g(|q)(DCO), |g|g(|q)(ADO), and |g|g(|q)(POL).`
 
-`Measured E|g, I|g, |g|g-coin, |g|g(|q)(DCO), |g|g(|q)(ADO), and linear polarization (POL).`
+`Deduced QUANTITY1, QUANTITY2, and QUANTITY3.`
 
 `Deduced levels, J, |p, and |g-ray multipolarities.`
 
 `Deduced levels, J, |p, multipolarities, lifetimes, transition strengths, and bands.`
 
-### Comparisons
-
-`Comparisons with shell-model calculations.`
-
-`Comparisons with semiclassical calculations and cranked Nilsson-Strutinsky calculations.`
-
-`Comparisons with mirror nuclei and Particle Rotor Model (PRM) calculations.`
-
 ### Optional, if available
+A detailed reaction description:
+`Intermediate-energy {+9}Be-induced inelastic scattering of {+60}Cr.`
+`Proton inelastic scattering on {+60}Cr in inverse kinematics.`
 
+Lifetime method:
 `Lifetimes from DSAM lineshape analysis.`
 
+Additional details:
 `Calculated astrophysical REACTION rate and discussed its implications.`
 
 ## Rules
