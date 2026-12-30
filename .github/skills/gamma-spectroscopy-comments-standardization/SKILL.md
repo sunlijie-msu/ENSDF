@@ -24,13 +24,10 @@ Replace uppercase placeholders with details supported by the cited source. Examp
 
 `States of NUCLEUS were populated via the REACTION_TYPE reaction and the deexciting |g rays were detected by DETECTOR.`
 
-`States of {+34}Cl were populated via the {+27}Al({+12}C,|an){+34}Cl heavy-ion reaction and the deexciting |g rays were detected using the Indian National Gamma Array.`
+`States of {+34}Cl were populated via the {+27}Al({+12}C,|an){+34}Cl heavy-ion reaction, and the deexciting |g rays were detected by the Indian National Gamma Array consisting of seven Compton-suppressed HPGe detectors.`
 
-### Detected
+`ARRAY consisting of N DETECTOR_TYPE detectors.`
 
-`ARRAY consisting of N DETECTOR_TYPE detectors. N1 detectors were placed at ANGLE1, N2 at ANGLE2, and N3 at ANGLE3.`
-
-`Four detectors were placed at 90|', two at 125|', and one at 40|'.`
 
 ### Measured
 
@@ -44,7 +41,7 @@ Replace uppercase placeholders with details supported by the cited source. Examp
 
 `Deduced levels, J, |p, and |g-ray multipolarities.`
 
-`Deduced levels, J, |p, multipolarities, lifetimes, transition strengths, and bands.`
+`Deduced levels, J, |p, multipolarities, transition strengths, bands, and lifetimes from DSAM.`
 
 ### Optional details
 
@@ -53,6 +50,8 @@ Replace uppercase placeholders with details supported by the cited source. Examp
 `Intermediate-energy {+9}Be-induced inelastic scattering of {+60}Cr.`
 
 `Proton inelastic scattering on {+60}Cr in inverse kinematics.`
+
+J|p=0+ for {+86}Kr ground state.
 
 **Lifetime method:**
 
