@@ -1,6 +1,6 @@
 ---
 name: decay-comments-standardization
-description: "Writes and standardizes general comments that summarize a paper's experiment in individual ENSDF decay datasets (EC, beta+, beta-, delayed-particle): production, separation, implantation, detection, Measured, Deduced. Use when adding or revising NSR-keyed `c` comments from a publication in a decay .ens file. Not for Adopted datasets or record comments."
+description: "Writes and standardizes general comments that summarize a paper's experiment in ENSDF decay datasets (EC, beta+, beta-, delayed-particle): production, separation, implantation, detection, measurement, deduction. Use when adding or revising NSR-keyed `c` general comments from a literature in a decay ENS data file."
 argument-hint: "[decay .ens file, paper or NSR key]"
 ---
 
