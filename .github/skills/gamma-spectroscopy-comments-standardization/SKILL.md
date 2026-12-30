@@ -1,6 +1,6 @@
 ---
 name: gamma-spectroscopy-comments-standardization
-description: "Writes and standardizes NSR-keyed `c` general comments on in-beam gamma-ray spectroscopy, covering beams, targets, reactions, detectors, and measured and deduced quantities. Use when adding or revising comments for in-beam ENSDF datasets."
+description: "Writes and standardizes NSR-keyed `c` general comments in ENSDF in-beam gamma-ray spectroscopy datasets, covering beams, targets, reactions, detectors, and measured and deduced quantities. Use when checking, writing, or revising general comments."
 argument-hint: "[reaction .ens file, paper or NSR key]"
 ---
 
