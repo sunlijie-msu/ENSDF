@@ -1,6 +1,6 @@
 ---
 name: decay-comments-standardization
-description: "Writes and standardizes general comments that summarize a paper's experiment in ENSDF decay datasets (EC, beta+, beta-, delayed-particle): production, separation, implantation, detection, measurement, deduction. Use when adding or revising NSR-keyed `c` general comments from a literature in a decay ENS data file."
+description: "Writes and standardizes NSR-keyed `c` general comments on experiments in ENSDF decay datasets (EC, beta+, beta-, and delayed-particle decay), covering production, separation, implantation, detection, measurements, and deductions. Use when adding or revising comments from the literature."
 argument-hint: "[decay .ens file, paper or NSR key]"
 ---
 
@@ -8,8 +8,7 @@ argument-hint: "[decay .ens file, paper or NSR key]"
 
 For comment uncertainty notation, see the "Uncertainty Format in Comment Lines" section of `.github/agents/ENSDF-Agent.agent.md`.
 
-## Paragraph Structure
-
+## Paragraph structure
 
 Replace uppercase placeholders in patterns with details supported by the cited source. Examples illustrate formatting.
 
@@ -21,29 +20,33 @@ Replace uppercase placeholders in patterns with details supported by the cited s
 
 `2026Bb01: A secondary beam containing {+60}Ti at 1 pps and 30% purity was produced via projectile fragmentation of a 200-MeV/nucleon {+82}Se primary beam impinging on a 5-mm-thick {+12}C primary target, selected by the FRIB ARIS separator using |DE-ToF-B|r, and implanted into a segmented YSO scintillator.`
 
-### Detected by
+### Detected
 
 `PARTICLES1 were detected by DETECTOR1. PARTICLES2 were detected by DETECTOR2. PARTICLES3 were detected by DETECTOR3.`
 
 `|b particles and protons were detected by the implantation detector at the FRIB Decay Station (FDS). |g rays were detected by the CLARION array of 11 HPGe clover detectors. Neutrons were detected by the VANDLE array.`
 
-### Measured and Deduced
+### Measured
 
 `Measured OBSERVABLE1, OBSERVABLE2, and OBSERVABLE3.`
 
 `Measured E{-p}, I{-p}, E{-n}, I{-n}, E|g, I|g, |bp-coin, |b|g-coin, p|g-coin, implant-|b correlations, and implant-|b|g correlations.`
 
+### Deduced
+
 `Deduced QUANTITY1, QUANTITY2, and QUANTITY3.`
 
 `Deduced parent T{-1/2}, decay scheme, decay branching ratios, P{-n}, log {Ift}, and B(GT).`
 
-### Optional, if available
-Total statistics:
+### Optional details
+
+**Total implanted ions:**
+
 `A total of 3.5|*10{+4} {+35}Ca ions were implanted.`
 
 ## Rules
 
 - **Traceability:** Include only source-supported details; do not infer unavailable information.
 - **Scope:** Edit general comments only; confirm by `git diff` that no data records changed.
-- **Exactness:** Transcribe source-reported values, units, and signs exactly; format uncertainties using ENSDF comment notation.
+- **Exactness:** Transcribe source-reported values, units, and signs exactly; express uncertainties in ENSDF comment notation.
 - **Scientific writing style:** Use concise, telegraphic prose, Oxford commas, standard hyphenation, and consistent capitalization.
