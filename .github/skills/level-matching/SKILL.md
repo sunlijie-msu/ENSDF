@@ -1,10 +1,6 @@
 ---
 name: level-matching
-description: >
-  Use this skill when matching `L` records between an individual dataset (.ens)
-  and the adopted dataset (adopted.ens) to identify which levels are shared and which
-  are newly observed. Produces matched/unmatched/adopted-only tables.
-  CHECK-ONLY — reports findings without editing files.
+description: "Matches `L` records between a dataset (.ens) and the adopted file to identify shared and newly observed levels, producing matched, unmatched, and adopted-only tables. Use when comparing dataset levels to adopted levels; CHECK-ONLY, no file edits."
 argument-hint: "[source.ens] [adopted.ens]"
 ---
 

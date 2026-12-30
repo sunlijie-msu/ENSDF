@@ -1,7 +1,6 @@
 ---
 name: lifetime-conversion-to-half-life
-description: >
-  Update `L-record` half-life value `T` and uncertainty `DT` from adopted `cL T$` lifetime values by converting |t to T{-1/2} with ln(2), applying ENSDF uncertainty notation, unit scaling, and validation.
+description: "Updates `L record` `T` fields from `cL T$` lifetimes (|t, τ) by converting |t to half-lives (T{-1/2}) with ln(2)≈0.693, applying uncertainty notation and unit scaling. Use when syncing half-lives with lifetimes in `cL T$` comments."
 argument-hint: "[ENSDF file path]"
 ---
 

@@ -1,12 +1,6 @@
 ---
 name: comment-quoted-values-check
-description: >
-  Use this skill when cross-checking all quoted values in cL J$ comment
-  lines against `L-record` and `G-record` data fields in ENSDF adopted files.
-  Detects mismatches in gamma energies, multipolarities, level energies,
-  J-π values, and energy conservation violations. Fixes comment text
-  only — never edits data records. Skip ruler and column validation
-  (comment-only workflow).
+description: "Cross-checks quoted values in `cL J$` comments against `L record` and `G record` data fields in ENS data files, energy, multipolarity, Jπ, and conservation consistencies. Use when validating comments; revise comments only, never data records."
 argument-hint: "[crosscheck comment quoted values]"
 ---
 

@@ -1,11 +1,6 @@
 ---
 name: spin-parity-field-notation
-description: >
-  Use this skill as a reference guide for ENSDF spin-parity (Jπ) notation
-  rules. Covers L-transfer field positioning at column 56, J-π assignment
-  confidence levels using parentheses, single/multiple/range spin
-  assignments, and critical parentheses placement rules. Suitable for
-  writing J-π values in `L` records or J$ comment lines.
+description: "Defines ENSDF level record, spin parity (Jπ) field notation, including `L-transfer` field, parenthesis usage, and single, multiple, or range spin parity assignments. Use when reading or editing `Jπ` fields in `L` records or `cL J$` comment lines."
 argument-hint: "[spin-parity expression or `L-record` line]"
 ---
 

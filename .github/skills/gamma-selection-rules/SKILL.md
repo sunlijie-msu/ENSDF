@@ -1,12 +1,6 @@
 ---
 name: gamma-selection-rules
-description: >
-  Use this skill when deducing multipolarities for gamma transitions and then Jπ for
-  nuclear levels by combining constraints from deexciting and feeding gamma transitions
-  using electromagnetic selection rules. Applies D/E2 rules to primary capture
-  transitions, D/E2 rules to deexciting gammas (if RUL applies), and takes AND
-  intersection of all constraints. Handles multi-valued initial Jπ via union before
-  intersection.
+description: "Deduces gamma records multipolarity fields, then level records Jπ fields, from deexciting and feeding γ transitions using D/E2 and electromagnetic selection rules, intersecting constraints and unioning multi-valued initial Jπ. Use when deducing multipolarities or Jπ based on gamma transitions."
 ---
 
 # Gamma Transition Selection Rules: Deducing Multipolarities and Jπ

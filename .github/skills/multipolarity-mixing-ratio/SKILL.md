@@ -1,9 +1,6 @@
 ---
 name: multipolarity-mixing-ratio
-description: >
-  Use this skill as a reference guide for ENSDF multipolarity (M) and mixing ratio (MR)
-  field notation. Suitable for writing or reviewing `G-record` multipolarity and mixing
-  ratio fields.
+description: "Defines ENSDF multipolarity (M) and mixing ratio (MR) field notation for `G` records. Use when writing or reviewing `G-record` M and MR fields."
 argument-hint: "[multipolarity (M) and mixing ratio (MR) of gamma (`G` record)]"
 ---
 

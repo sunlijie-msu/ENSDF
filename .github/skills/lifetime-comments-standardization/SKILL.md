@@ -1,10 +1,6 @@
 ---
 name: lifetime-comments-standardization
-description: >
-  Standardize cL T$ lifetime comments in ENSDF files. Use (NSR, METHOD) format for individual datasets 
-  and "in REACTION from NSR with METHOD" for adopted datasets. Handles single values, weighted averages, 
-  limits, and mixed patterns. Applies Oxford comma, chronological ordering, {IUNC} uncertainty (limit 99 
-  for lifetime full precision).
+description: "Standardizes `cL T$` lifetime/half-life comments in ENS data files, specifying NSR and METHOD in individual datasets and  REACTION datasets, NSR, METHOD in adopted datasets, including single values, weighted averages, and limits. Use when writing or editing lifetime comments."
 argument-hint: "[list of lifetimes, uncertainties, NSR keys, and methods]"
 ---
 

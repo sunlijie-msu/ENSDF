@@ -1,11 +1,6 @@
 ---
 name: editorial-review-guidelines
-description: >
-  Use this skill when performing editorial review of ENSDF comment lines.
-  Checks grammatical precision, subject-verb agreement, hyphenation,
-  technical terminology, ENSDF text notation, and data traceability. Suitable for
-  editorial checks, grammar reviews, manuscript audits, or ENSDF comment
-  validation in Nuclear Data Sheets manuscripts.
+description: "Checks grammar, subject-verb agreement, hyphenation, terminology, ENSDF text notation, and data traceability in ENSDF comment lines. Use when performing editorial review or manuscript audits for Nuclear Data Sheets."
 ---
 
 # ENSDF Editorial Review Skill

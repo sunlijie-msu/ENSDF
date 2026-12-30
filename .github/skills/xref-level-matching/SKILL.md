@@ -1,7 +1,6 @@
 ---
 name: xref-level-matching
-description: >
-  Use this skill to generate the level-by-level matching table between an ENSDF adopted dataset and the individual datasets referenced by its XREF labels, and to identify possible mismatches in level matching. CHECK-ONLY — reports findings without editing files.
+description: "Generates the level-by-level matching table between an ENSDF adopted dataset and the datasets its XREF labels reference, flagging possible mismatches. Use when checking XREF level matching; CHECK-ONLY, no file edits."
 argument-hint: "[adopted.ens] [dataset.ens ...]"
 ---
 

@@ -1,7 +1,6 @@
 ---
 name: gamma-for-spin-parity-comments
-description: >
-  Use this skill when writing spin (J) and parity (π) comments for nuclear levels by listing multipolarities of deexciting and feeding gamma transitions.
+description: "Writes spin (J) parity (π) comments for level records by listing multipolarities of γ transitions. Use when reading or editing `cL J$` comments based on Gamma records (or multipolarity fields)."
 ---
 
 # Writing Spin-Parity Comments from Gamma Transitions

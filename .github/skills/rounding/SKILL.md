@@ -1,7 +1,6 @@
 ---
 name: rounding
-description: >
-  Use this skill when applying rounding and uncertainty conventions in nuclear data evaluation.
+description: "Defines rounding and uncertainty conventions for nuclear data evaluation. Use when applying rounding or uncertainty rules to ENSDF values."
 argument-hint: "[source.ens] [adopted.ens]"
 ---
 

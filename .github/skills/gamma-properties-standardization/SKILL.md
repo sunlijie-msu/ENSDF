@@ -1,11 +1,6 @@
 ---
 name: gamma-properties-standardization
-description: >
-  Use this skill when standardizing multipolarity (M), mixing ratio (MR),
-  angular correlation coefficients (A2, A4, A6), and polarization (POL) for
-  ENSDF gamma transitions. Extracts data from messy raw comment text, populates
-  `G-record` fields, and adds standardized `cG` comment lines with proper
-  subscript notation and {I} uncertainties.
+description: "Standardizes multipolarity (M), mixing ratio (MR), A2/A4/A6 correlation coefficients, and polarization (POL) from gamma transition data, populating `G-record` data fields and `cG` comment lines from source or raw data."
 argument-hint: "[ENSDF file path]"
 ---
 

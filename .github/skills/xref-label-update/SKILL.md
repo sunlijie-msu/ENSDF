@@ -1,9 +1,6 @@
 ---
 name: xref-label-update
-description: >
-  Use this skill when updating XREF labels in ENSDF adopted files after
-  datasets are added or removed. Handles systematic label shifting and
-  parenthetical notations such as (energy), (*), and (?).
+description: "Updates XREF labels in ENSDF Adopted dataset files, handling systematic label shifts and (energy), (*), and (?) notations. Use when datasets are added to or removed from an XREF list in an Adopted dataset."
 argument-hint: "[adopted.ens] [add|remove] [dataset-label]"
 ---
 
