@@ -38,7 +38,7 @@ Replace uppercase placeholders in patterns with details supported by the cited s
 `Deduced parent T{-1/2}, decay scheme, decay branching ratios, P{-n}, log {Ift}, and B(GT).`
 
 ### Optional, if available
-
+Total statistics:
 `A total of 3.5|*10{+4} {+35}Ca ions were implanted.`
 
 ## Rules
