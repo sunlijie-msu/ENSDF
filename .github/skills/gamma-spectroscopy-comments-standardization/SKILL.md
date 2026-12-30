@@ -1,7 +1,7 @@
 ---
 name: gamma-spectroscopy-comments-standardization
-description: "Writes and standardizes NSR-keyed general comments that summarize in-beam gamma-spectroscopy experiments in ENSDF in-beam γ-spectroscopy datasets: beam, target, reaction, detector array, measured and deduced quantities, and comparisons. Use when adding or revising `c` general comments from a gamma-ray spectroscopy paper in an in-beam ENS data file."
-argument-hint: "[in-beam .ens file, paper or NSR key]"
+description: "Writes and standardizes NSR-keyed `c` general comments on in-beam gamma-ray spectroscopy, covering beams, targets, reactions, detector arrays, measured and deduced quantities, and comparisons. Use when adding or revising comments for in-beam ENSDF datasets."
+argument-hint: "[reaction .ens file, paper or NSR key]"
 ---
 
 # ENSDF In-Beam Gamma-Spectroscopy General Comments Standardization
@@ -45,14 +45,14 @@ Replace uppercase placeholders with details supported by the cited source. Examp
 `Deduced levels, J, |p, multipolarities, lifetimes, transition strengths, and bands.`
 
 ### Optional, if available
-A detailed reaction description:
+**Reaction description:**
 `Intermediate-energy {+9}Be-induced inelastic scattering of {+60}Cr.`
 `Proton inelastic scattering on {+60}Cr in inverse kinematics.`
 
-Lifetime method:
+**Lifetime method:**
 `Lifetimes from DSAM lineshape analysis.`
 
-Additional details:
+**Additional details:**
 `Calculated astrophysical REACTION rate and discussed its implications.`
 
 ## Rules
