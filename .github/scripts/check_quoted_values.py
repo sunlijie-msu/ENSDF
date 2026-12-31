@@ -12,6 +12,9 @@ L-record and G-record data fields. Detects discrepancies in:
   5. Level designator — quoted level energy followed by the "level" keyword
   6. Energy conservation — |E_own_level - E_quoted| vs. quoted |g energy
 
+For an adopted file it also checks the quadruple dataset mapping:
+X record <-> file name <-> file line 1 <-> quotation in record comments.
+
 ENSDF CONVENTIONS RECOGNIZED:
 
   Ground state notation (g.s.):
@@ -35,6 +38,7 @@ Usage:
     python check_quoted_values.py <file.ens>
     python check_quoted_values.py <file.ens> --tolerance 2.0
     python check_quoted_values.py <file.ens> --debug
+    python check_quoted_values.py <adopted.ens> --mapping-only
 """
 
 import argparse
@@ -45,6 +49,8 @@ from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
+
+from add_decay_parent import Z  # element symbols
 
 # ---------------------------------------------------------------------------
 # ANSI colour helpers (degrade gracefully when piped)
@@ -817,6 +823,209 @@ def dedupe(findings: List[Finding]) -> List[Finding]:
 
 
 # ---------------------------------------------------------------------------
+# Quadruple mapping: X record <-> file name <-> file line 1 <-> comment quotation
+# ---------------------------------------------------------------------------
+_NUC = r'\{\+(?:\d+|nat)\}[A-Z][a-z]?'
+_GROUP = (r'\((?:pol )?(?:' + _NUC + r'|p|n|d|t|e|HI|\|a|\|g|\|p\{\+[+-]\}|\|m\{\+-\}),'
+          r'[^()]*\)')
+_REACTION = re.compile(
+    r'(?<![A-Za-z|])(?P<target>(?:\{\+(?:\d+|nat)\})?(?P<element>[A-Z][a-z]?))'
+    r'(?P<groups>' + _GROUP + r'(?:, ?' + _GROUP + r')*)'
+    r'(?P<suffix>(?::[a-z]+)?(?: E=(?:thermal|[\d.]+ [kMG]?eV))?)'
+)
+_BARE = re.compile(r'(?<![A-Za-z0-9}\),])(?<!\), )' + _GROUP)
+_DECAY = re.compile(
+    r'\{\+(?P<mass>\d+)\}(?P<element>[A-Z][a-z]?) '
+    r'(?P<mode>\|b\{\+-\}(?:\d?n)?|\|e\+\|b\{\+\+\}p?|\|b\{\+\+\}p?|\|ep|\|e|\|a|IT)[ -]decay'
+    r'(?::(?P<mixed>mixed)| \((?:T\{-1/2\}=)?'
+    r'(?P<half>[\d.]+ (?i:\|ms|ms|us|ns|ps|min|s|m|h|d|y))(?:[,;][^()]*)?\))?'
+)
+_ALL_CAPS = re.compile(
+    r'\b\d{1,3}[A-Z]{1,2}\([^()]*,[^()]*\)|[A-Z][a-z]?\(\d{1,3}[A-Z]{1,2},[^()]*\)'
+    r'|\}[A-Z][a-z]?\((?:POL )?[PNDTAEG],[PNDTAEG\']+\)|COULOMB EXCITATION'
+    r'|\b(?:B-N|B-2N|B-|EC\+B\+|ECP|EC|IT) DECAY\b')
+_DECAY_DSID = re.compile(
+    r'^(?P<parent>\d+[A-Z]{1,2}) (?P<mode>\S+) DECAY'
+    r'(?::(?P<mixed>\S+)| \((?P<half>[^)]*)\))?')
+_MODES = {'|b{+-}': {'B-'}, '|b{+-}n': {'B-N'}, '|b{+-}2n': {'B-2N'},
+          '|e+|b{++}': {'EC+B+'}, '|e+|b{++}p': {'ECP'}, '|ep': {'ECP'},
+          '|b{++}': {'B+', 'EC+B+'}, '|b{++}p': {'B+P', 'ECP'},
+          '|e': {'EC', 'EC+B+'}, '|a': {'A'}, 'IT': {'IT'}}
+
+
+def _dsid(line: str) -> str:
+    return line.rstrip('\r\n').ljust(80)[9:39].rstrip()
+
+
+def _to_dsid(quote: str) -> str:
+    """Turn a comment quotation back into DSID spelling (spaces removed)."""
+    for old, new in (('|p{++}', 'PI+'), ('|p{+-}', 'PI-'), ('|m{+-}', 'MU-'),
+                     ('|a', 'A'), ('|g', 'G'), ('|n', 'NU')):
+        quote = quote.replace(old, new)
+    quote = re.sub(r'\{\+([^}]*)\}', r'\1', quote)
+    return re.sub(r'\s+', '', quote).upper()
+
+
+def _split_reaction(key: str) -> Tuple[str, set, str]:
+    """Split a normalized DSID into target, reaction groups, and suffix."""
+    target = key.split('(', 1)[0]
+    groups = set(re.findall(r'\([^()]*\)', key))
+    return target, groups, key[key.rfind(')') + 1:].strip(',')
+
+
+def _name_matches(dsid: str, filename: str) -> bool:
+    """File name after the nuclide prefix must spell the DSID."""
+    stem = filename.split('_', 1)[-1][:-len('.ens')].lower()
+    text = (dsid.lower().replace('coulomb excitation', 'coulex')
+            .replace(' b- decay', ' beta decay').replace("'", 'p'))
+    if stem.startswith('ng_') and '(n,g)' in text:  # (n,g) files omit the target
+        text = text[text.find('(') + 1:]
+
+    def squash(value: str) -> str:
+        return re.sub(r'[^a-z0-9+-]', '', value.lower())
+
+    return squash(text) == squash(stem)
+
+
+def _record_comments(lines: List[str]):
+    """Yield (text, line_of_offset) for comments attached to a record type.
+
+    General 'c' comments (discovery, production, mass) and cQ are not dataset
+    quotations and are skipped.
+    """
+    text, marks = '', []
+    for num, line in enumerate(lines + [''], start=1):
+        is_comment = len(line) > 9 and line[6] == 'c' and line[7] not in ' Q'
+        if not (is_comment and line[5] != ' ' and text):
+            if text:
+                yield (text, lambda off, m=marks: [n for o, n in m if o <= off][-1])
+            text, marks = '', []
+        if is_comment:
+            body = line[9:].strip()
+            if not text:
+                body = body[body.find('$') + 1:]
+            text = f'{text} {body}' if text else body
+            marks.append((len(text) - len(body), num))
+
+
+def check_dataset_mapping(adopted: Path) -> Tuple[List[Finding], List[str]]:
+    """Cross-check X records, dataset files, and quotations; return a map too."""
+    findings: List[Finding] = []
+
+    def report(code, line, context, message, severity='ERROR'):
+        findings.append(Finding(code, severity, line, context, message, quoted=context))
+
+    lines = adopted.read_text(encoding='utf-8', errors='replace').splitlines()
+    nucid = lines[0][:5]
+    prefix = adopted.name.split('_', 1)[0]
+    xrefs = [(line[8], _dsid(line), num) for num, line in enumerate(lines, start=1)
+             if re.match(r'^.{5}  X', line)]
+    files: Dict[str, str] = {}  # dataset file name -> line 1
+    for path in sorted(adopted.parent.glob('*.ens')):
+        name = path.name.lower()
+        if path.name == adopted.name or 'xundl' in name or 'comment' in name:
+            continue
+        with open(path, encoding='utf-8', errors='replace') as handle:
+            files[path.name] = handle.readline().rstrip('\r\n')
+
+    for index, (label, dsid, num) in enumerate(xrefs):
+        if any(label == l or dsid == d for l, d, _ in xrefs[:index]):
+            report('XREF_DUPLICATE', num, f'{label} {dsid}',
+                   'X record repeats an earlier label or DSID')
+
+    rows, used = [], set()
+    for label, dsid, num in xrefs:
+        same_line1 = [n for n, first in files.items() if _dsid(first) == dsid]
+        same_name = [n for n in files if _name_matches(dsid, n)]
+        name = (same_line1 or same_name or ['** NO FILE **'])[0]
+        used.update(same_line1 or same_name[:1])
+        line1_ok = len(same_line1) == 1 and files[name][:5] == nucid
+        name_ok = name in same_name and name.split('_', 1)[0] == prefix
+        if not line1_ok:
+            found = f'{name} has "{files[name][:39].rstrip()}"' if name in files else 'no file'
+            report('LINE1_MISMATCH', num, dsid,
+                   f'Exactly one file must carry "{nucid} {dsid}" on line 1; {found}')
+        if name in files and not name_ok:
+            report('FILE_NAME_MISMATCH', num, name,
+                   f'File name must be "{prefix}_" followed by the spelling of "{dsid}"')
+        rows.append([label, dsid, name, 'ok' if name_ok else 'FAIL',
+                     'ok' if line1_ok else 'FAIL'])
+    for name, first in files.items():
+        if name not in used:
+            report('FILE_NO_XREF', 1, name, f'Line-1 DSID "{_dsid(first)}" has no X record')
+
+    counts = {dsid: 0 for _, dsid, _ in xrefs}
+    keys = {re.sub(r'\s+', '', d).upper().rstrip(','): d for d in counts}
+
+    def settle(candidates, quote, num):
+        if len(candidates) == 1:
+            counts[candidates[0]] += 1
+        elif candidates:
+            report('QUOTE_AMBIGUOUS', num, quote,
+                   'Fits several X records: ' + '; '.join(candidates), 'WARNING')
+        else:
+            # "(beam,X)" and unlisted Coulomb excitation are usually literature
+            report('QUOTE_NO_XREF', num, quote, 'No X record has this dataset',
+                   'WARNING' if quote.endswith(',X)') or quote.lower().startswith('coulomb')
+                   else 'ERROR')
+
+    for text, line_at in _record_comments(lines):
+        for match in _ALL_CAPS.finditer(text):
+            report('QUOTE_NOT_ENSDF_STYLE', line_at(match.start()), match.group(0),
+                   'Dataset name copied in all caps; write it in ENSDF style')
+        for match in _BARE.finditer(text):
+            report('QUOTE_NO_TARGET', line_at(match.start()), match.group(0),
+                   'Reaction quoted without its target')
+        for match in _REACTION.finditer(text):
+            if match.group('element').upper() not in Z:
+                continue
+            quote, num = match.group(0), line_at(match.start())
+            key = _to_dsid(quote)
+            if key in keys:
+                counts[keys[key]] += 1
+                continue
+            target, groups, suffix = _split_reaction(key)
+            candidates = []
+            for full, dsid in keys.items():
+                t, g, s = _split_reaction(full)
+                if t == target and groups <= g and (not suffix or suffix == s):
+                    candidates.append(dsid)
+            settle(candidates, quote, num)
+            if len(candidates) == 1:
+                report('QUOTE_SHORTENED', num, quote,
+                       f'Shorter than "{candidates[0]}"; confirm the value comes '
+                       'from this part alone', 'WARNING')
+        for match in _DECAY.finditer(text):
+            parent = (match['mass'] + match['element']).upper()
+            half = match['mixed'] or match['half'] or ''
+            half = half.replace('|ms', 'us').replace('min', 'm')
+            candidates = []
+            for _, dsid, _ in xrefs:
+                x = _DECAY_DSID.match(dsid)
+                if (x and x['parent'] == parent and x['mode'] in _MODES.get(match['mode'], ())
+                        and (not half or _to_dsid(half) == _to_dsid(x['mixed'] or x['half'] or ''))):
+                    candidates.append(dsid)
+            settle(candidates, match.group(0), line_at(match.start()))
+        for match in re.finditer(r'[Cc]oulomb [Ee]xcitation', text):
+            settle([d for d in counts if d.startswith('COULOMB EXCITATION')],
+                   match.group(0), line_at(match.start()))
+
+    grouped: Dict[Tuple[str, str, str], List[Finding]] = {}
+    for finding in findings:
+        grouped.setdefault((finding.code, finding.context, finding.message), []).append(finding)
+    for group in grouped.values():
+        if len(group) > 1:
+            numbers = ', '.join(str(n) for n in sorted({f.line for f in group}))
+            group[0].message += f' ({len(group)} times; lines {numbers})'
+
+    table = [f'  {"ID":<3}{"X record DSID":<32}{"File name":<46}{"Name":<6}'
+             f'{"Line 1":<8}Quotes']
+    table += [f'  {label:<3}{dsid:<32}{name:<46}{name_ok:<6}{line1_ok:<8}{counts[dsid]}'
+              for label, dsid, name, name_ok, line1_ok in rows]
+    return [group[0] for group in grouped.values()], table
+
+
+# ---------------------------------------------------------------------------
 # Report
 # ---------------------------------------------------------------------------
 def print_report(filepath: Path, findings: List[Finding],
@@ -882,6 +1091,8 @@ def build_parser() -> argparse.ArgumentParser:
                         '(default: 1.0). Does NOT define acceptance criteria.')
     p.add_argument('--debug', action='store_true',
                    help='Print verbose parser diagnostics')
+    p.add_argument('--mapping-only', action='store_true',
+                   help='Adopted file: check only the dataset mapping')
     return p
 
 
@@ -899,7 +1110,7 @@ def main() -> None:
     ranges = dataset_ranges(filepath)
     findings: List[Finding] = []
     n_levels = n_gammas = n_refs = n_level_quotes = 0
-    for line_range in ranges:
+    for line_range in ([] if args.mapping_only else ranges):
         levels = parse_levels(filepath, line_range)
         gammas = parse_gammas(filepath, debug=args.debug,
                               line_range=line_range)
@@ -911,6 +1122,16 @@ def main() -> None:
         findings.extend(verify(refs, levels, gammas, window))
         findings.extend(verify_level_quotes(level_quotes, levels, window))
     findings = dedupe(findings)
+
+    with open(filepath, encoding='utf-8', errors='replace') as fh:
+        is_adopted = _dsid(fh.readline()).startswith('ADOPTED LEVELS')
+    if args.mapping_only and not is_adopted:
+        print(f'Error: --mapping-only needs an adopted file: {filepath}', file=sys.stderr)
+        sys.exit(2)
+    if is_adopted:
+        mapping_findings, rows = check_dataset_mapping(filepath)
+        findings.extend(mapping_findings)
+        print('\n' + '\n'.join(rows))
     print(f'  Dataset sections: {len(ranges)}')
     print(f'  Levels: {n_levels}    Gammas: {n_gammas}')
     print(f'  Quoted references: {n_refs}'

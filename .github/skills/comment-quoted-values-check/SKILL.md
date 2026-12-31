@@ -1,6 +1,6 @@
 ---
 name: comment-quoted-values-check
-description: "Cross-checks quoted values in `cL J$` comments against `L record` and `G record` data fields in ENS data files, energy, multipolarity, Jπ, and conservation consistencies. Use when validating comments; revise comments only, never data records."
+description: "Cross-checks quoted values in `cL J$` comments against `L record` and `G record` data fields in ENS data files, energy, multipolarity, Jπ, and conservation consistencies, and quoted dataset names (reactions, decays) in any comment. Use when validating comments or revising quoted reactions; revise comments only, never data records."
 argument-hint: "[crosscheck comment quoted values]"
 ---
 
@@ -13,7 +13,7 @@ ENSDF 80-column data record and field definitions, structural rules, column posi
 Cross-check all quoted values in `cL J$` comments against corresponding `L-record` and `G-record` data fields. Detect discrepancies between comment text and data records.
 
 **Scope:**
-- **Checks:** Quoted energies, multipolarities, and J-π values within `cL J$` comment lines
+- **Checks:** Quoted energies, multipolarities, and J-π values within `cL J$` comment lines; quoted dataset names in adopted record comments (§6)
 - **Fixes:** Comment text only — do NOT edit data record fields (`L`, `G`)
 - **Data-record issues** (e.g., multipolarity at wrong column): Flag for separate handling
 - **Validation:** Skip ruler, column calibration, and gamma ordering checks (this workflow edits comments only)
@@ -83,6 +83,42 @@ For transitions quoted as `E_gamma|g to/from E_level`, verify:
 - `to` direction: E_gamma = E_initial - E_final (de-excitation)
 - `from` direction: E_gamma = E_final - E_initial (feeding transition)
 
+### 6. Quadruple Dataset Mapping (adopted file)
+
+`X` record ↔ file name ↔ file line 1 ↔ comment quotation; all four must identify the same dataset.
+
+| Link | Must |
+| :--- | :--- |
+| `X` record | Carry the `DSID` once (columns 10–39) |
+| File name | Nuclide prefix, then the spelling of that `DSID`, decay mode exactly (`EC+B+` → `ec+b+`, never `ec`); `(N,G)` files may be `ng_…` without the target |
+| File line 1 | Same NUCID and `DSID`, character for character, in exactly one file |
+| Comment quotation | `DSID` in ENSDF style, keeping target, `\|g`, every reaction and suffix |
+
+```bash
+python .github/scripts/check_quoted_values.py "path/to/adopted.ens" --mapping-only
+```
+
+The script prints one row per `X` record (file name, `Name` and `Line 1` status, quotation count), then:
+
+| Code | Action |
+| :--- | :----- |
+| `LINE1_MISMATCH`, `XREF_DUPLICATE`, `FILE_NO_XREF` | Data defect: flag to evaluator |
+| `FILE_NAME_MISMATCH` | Flag file for renaming |
+| `QUOTE_NO_XREF`, `QUOTE_NO_TARGET`, `QUOTE_NOT_ENSDF_STYLE` | Fix comment; a literature citation that is not an `X` dataset stays |
+| `QUOTE_AMBIGUOUS` (warning) | Add `E=` or half-life, unless all sibling datasets are meant |
+| `QUOTE_SHORTENED` (warning) | Confirm the value comes from that reaction alone |
+
+```text
+X record                    File name                         File line 1                 Comment quotation
+32S(3HE,PG)                 Cl34_32s_3he_pg.ens               32S(3HE,PG)                 {+32}S({+3}He,p|g)
+C(37AL,34MGG)               Mg34_c_37al_34mgg.ens             C(37AL,34MGG)               C({+37}Al,{+34}Mg|g)
+34S(P,P),(P,P'),(POL P,P')  S34_34s_p_p_p_pP_pol_p_pP.ens     34S(P,P),(P,P'),(POL P,P')  {+34}S(p,p),(p,p'),(pol p,p')
+18O(18O,PNG) E=24 MEV       P34_18o_18o_png_E_24_mev.ens      18O(18O,PNG) E=24 MEV       {+18}O({+18}O,pn|g) E=24 MeV
+34CL EC+B+ DECAY (31.99 M)  S34_34cl_ec+b+_decay_31.99_m.ens  34CL EC+B+ DECAY (31.99 M)  {+34}Cl |e+|b{++} decay (31.99 min)
+34P B- DECAY (12.43 S)      S34_34p_beta_decay_12.43_s.ens    34P B- DECAY (12.43 S)      {+34}P |b{+-} decay
+COULOMB EXCITATION          Al34_coulex.ens                   COULOMB EXCITATION          Coulomb excitation
+```
+
 ---
 
 ## Comment Patterns Detected
@@ -136,7 +172,7 @@ For each discrepancy:
 
 ### Step 3: Correct Comments
 
-Fix ONLY comment text (`cL`, `2cL`, `3cL` lines) using `replace_string_in_file`.
+Fix ONLY comment text (`cL`, `2cL`, `3cL` lines; any comment line for §6) using `replace_string_in_file`.
 
 - Rewrapped blocks: set `old_str` to the comment block plus the following record line, and `new_str` to the corrected block (every line padded to exactly 80 columns) plus that same record line. Content is then written verbatim; the final matched line keeps its own padding.
 - A single-line `old_str` cannot fix line length: the original trailing padding survives after `new_str`, so a rewritten comment stays over-long or short.
