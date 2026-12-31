@@ -14,7 +14,7 @@
  60CR c  {+60}Cr mass measurements: 2018Mo14, 2016Me07, 1995ViZX, 1994Se12,     
  60CR2c  1990Tu01                                                               
  60CR cG E,RI$From 2006Zh42, unless otherwise noted. 2006Zh42 combined data from
- 60CR2cG {+14}C({+48}Ca,60CR|g) and 14C(48CA,60CRG).                            
+ 60CR2cG {+14}C({+48}Ca,{+60}Cr|g) and {+238}U({+48}Ca,X|g).                    
  60CR cL E$From a least-squares fit to |g-ray energies.                         
  60CR cL J$Rotational band structure and positive-parity yrast sequence         
  60CR2cL (2006Zh42), unless otherwise noted.                                    
@@ -32,31 +32,33 @@
  60CRX L XREF=ABCDEFGHI                                                         
  60CR  L 643.9     2  2+               18.4 PS   22                         A   
  60CRX L XREF=ABCDEFGHI                                                         
- 60CR cL J$644|g, E2, |DJ=2, to 0+, g.s.                                        
- 60CR cL T$lifetime |t=26.5 ps {I32} from ({+61}Mn,{+60}Cr|g) in 2015Br10 with  
- 60CR2cL RDDS simulation-to-data fit. Others: |t=27.6 ps {I15} (statistical     
- 60CR3cL uncertainty only) from ({+61}Mn,{+60}Cr|g) in 2015Br10 with            
+ 60CR cL J$644.0|g, E2, |DJ=2, to 0+, g.s.                                      
+ 60CR cL T$lifetime |t=26.5 ps {I32} from {+9}Be({+61}Mn,{+60}Cr|g) in 2015Br10 
+ 60CR2cL with RDDS simulation-to-data fit. Others: |t=27.6 ps {I15} (statistical
+ 60CR3cL uncertainty only) from {+9}Be({+61}Mn,{+60}Cr|g) in 2015Br10 with      
  60CR4cL conventional RDDS decay-curve analysis. 23 ps {I+5-4} converted from   
- 60CR5cL B(E2)|^=0.1105 {I145} in COULOMB EXCITATION (2012Ba31).                
+ 60CR5cL B(E2)|^=0.1105 {I145} in Coulomb excitation (2012Ba31).                
  60CR  G 644.0     2  100       E2                                              
  60CR cG E$weighted average of 646 {I1} from {+60}V |b{+-} decay, 645 {I4} from 
  60CR2cG {+1}H({+60}Cr,{+60}Cr'|g), 640 {I6} from {+9}Be({+60}Cr,{+60}Cr'|g),   
- 60CR3cG 643 {I3} from ({+61}Mn,{+60}Cr|g), 643.9 {I2} from ({+48}Ca,2p|g), and 
- 60CR4cG 643 {I6} from Coulomb excitation                                       
+ 60CR3cG 643 {I3} from {+9}Be({+61}Mn,{+60}Cr|g), 643.9 {I2} from               
+ 60CR4cG {+14}C({+48}Ca,{+60}Cr|g) and {+238}U({+48}Ca,X|g), and 643 {I6} from  
+ 60CR5cG Coulomb excitation                                                     
  60CR cG M$Q from angular correlation ratios in {+238}U({+48}Ca,X|g). M2 ruled  
  60CR2cG out by RUL.                                                            
  60CR  L 1460.7    5  (4)+             3.6 PS    6                          A   
  60CRX L XREF=BCDEFGH                                                           
- 60CR cL J$816|g, E2, |DJ=2, to 2+, 643 level.                                  
- 60CR cL T$lifetime |t=5.2 ps {I9} from ({+61}Mn,{+60}Cr|g) in 2015Br10 with    
- 60CR2cL RDDS simulation-to-data fit. Other: |t=5.1 ps {I4} (statistical        
+ 60CR cL J$816.8|g, E2, |DJ=2, to 2+, 643.9 level.                              
+ 60CR cL T$lifetime |t=5.2 ps {I9} from {+9}Be({+61}Mn,{+60}Cr|g) in 2015Br10   
+ 60CR2cL with RDDS simulation-to-data fit. Other: |t=5.1 ps {I4} (statistical   
  60CR3cL uncertainty only) from conventional RDDS decay-curve analysis.         
  60CR  G 816.8     4  100       E2                                              
  60CR cG E$weighted average of 819 {I12} from {+1}H({+60}Cr,{+60}Cr'|g), 816    
  60CR2cG {I9} from {+9}Be({+60}Cr,{+60}Cr'|g), 818 {I3} from                    
- 60CR3cG ({+61}Mn,{+60}Cr|g), and 816.8 {I4} from ({+48}Ca,2p|g)                
- 60CR cG M$Q from angular correlation ratios in {+238}U({+48}Ca,X|g). M2 ruled  
- 60CR2cG out by RUL.                                                            
+ 60CR3cG {+9}Be({+61}Mn,{+60}Cr|g), and 816.8 {I4} from                         
+ 60CR4cG {+14}C({+48}Ca,{+60}Cr|g) and {+238}U({+48}Ca,X|g)                     
+ 60CR cG M$Q, |DJ=2, from angular correlation ratios in {+238}U({+48}Ca,X|g). M2
+ 60CR2cG ruled out by RUL.                                                      
  60CR  L 1818.9    10                                                           
  60CRX L XREF=F                                                                 
  60CR cL J$(3,4) proposed by 2006Zh42 based primarily on intensity and yrast    
@@ -65,12 +67,12 @@
  60CR  L 2446.0    5  (6+)             1.4 PS    7                          A   
  60CRX L XREF=EFGH                                                              
  60CR cL J$proposed by 2006Zh42 based on its placement in the regular yrast     
- 60CR2cL cascade between the $4^+$ and $(8^+)$ levels.                          
- 60CR cL T$from ({+61}Mn,{+60}Cr|g) lifetime |t=2 ps {I1} from RDDS             
- 60CR2cL simulation-to-data fit 2015Br10.                                       
+ 60CR2cL cascade between the (4)+ and (8+) levels.                              
+ 60CR cL T$lifetime |t=2 ps {I1} from {+9}Be({+61}Mn,{+60}Cr|g) in 2015Br10 with
+ 60CR2cL RDDS simulation-to-data fit.                                           
  60CR  G 985.3     2  100                                                       
- 60CR cG E$weighted average of 984 {I4} from ({+61}Mn,{+60}Cr|g) and 985.3 {I2} 
- 60CR2cG from ({+48}Ca,2p|g)                                                    
+ 60CR cG E$weighted average of 984 {I4} from {+9}Be({+61}Mn,{+60}Cr|g) and 985.3
+ 60CR2cG {I2} from {+14}C({+48}Ca,{+60}Cr|g) and {+238}U({+48}Ca,X|g).          
  60CR  L 2630.0    11                                                           
  60CRX L XREF=F                                                                 
  60CR cL J$(5,6) proposed by 2006Zh42 based primarily on intensity and yrast    
@@ -79,7 +81,7 @@
  60CR  L 3477.4    6  (8+)                                                  A   
  60CRX L XREF=FG                                                                
  60CR  G 1031.4    3  100       Q                                               
- 60CR cG M$Q from angular correlation ratios in {+238}U({+48}Ca,X|g).           
+ 60CR cG M$Q, |DJ=2, from angular correlation ratios in {+238}U({+48}Ca,X|g).   
  60CR  L 4681.4    12 (10+)                                                 A  ?
  60CRX L XREF=FG(?)                                                             
  60CR  G 1204.0    10 100                                                      ?
