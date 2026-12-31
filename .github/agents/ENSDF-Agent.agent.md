@@ -236,7 +236,7 @@ Critical: ENSDF data require exact byte/character positioning. One column off le
 - **Consequence:** Violations break automated ENSDF parsers and database ingestion.
 - **Common error:** Inserting new levels or gammas without reordering by energy.
 
-### Cross-Reference Record (XREF-Record)
+### Cross-Reference Record (`X` Record)
 
 Only in the Adopted Datasets: XREF (cross-reference) labels in continuation records immediately following an `L` record indicate which datasets observe this level. XREF labels use capital letters `A`, `B`, `C`, etc and can be followed by notations such as (energy), (*), (?), or combinations thereof.
 
@@ -260,6 +260,7 @@ Use the individual 80-column record standards:
 - `B` record: `.github/skills/ensdf-beta-minus-record-format/SKILL.md`
 - `E` record: `.github/skills/ensdf-electron-capture-beta-plus-record-format/SKILL.md`
 - `A` record: `.github/skills/ensdf-alpha-record-format/SKILL.md`
+- `X` (cross-reference) record: `.github/skills/ensdf-cross-reference-record-format/SKILL.md`
 - General comment: `.github/skills/ensdf-general-comment-format/SKILL.md`
 - Record comment: `.github/skills/ensdf-record-comment-format/SKILL.md`
 - Footnote comment: `.github/skills/ensdf-footnote-comment-format/SKILL.md`
