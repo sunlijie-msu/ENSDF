@@ -1,0 +1,175 @@
+Program for consistency check: output for original lines grouped by level and gamma energies (version 12/10/2026)
+Generated at: Wed 12/30/2026 at 08:57:34 PM EST
+
+
+Note: 1. possible JPI presented at the end of each record line of each individual dataset is deduced only based on
+         available data in the corresponding dataset, including decay data (logft or HF), L-transfer, and decaying
+         and feeding gammas of each level, and so on.
+      2. possible JPI presented at the end of each adopted record line is deduced by combining data from all
+         individual datasets (data from the record lines only and might be incomplete since arguments only presented
+         in comments haven't been considered, like shell-model calculations, analyzing power, atomic method for g.s.
+         spin, and other qualitative arguments).
+
+*** All possible JPI values are for reference purpose only and should not be taken as the final adopted assignments ***
+
+
+########################################################################################################################
+ 60CR  XA60V B- DECAY                                                           
+ 60CR  XB61V B-N DECAY                                                          
+ 60CR  XC1H(60CR,60CR'G)                                                        
+ 60CR  XD9BE(60CR,60CR'G)                                                       
+ 60CR  XE9BE(61MN,60CRG)                                                        
+ 60CR  XF14C(48CA,2PG)                                                          
+ 60CR  XG238U(48CA,XG)                                                          
+ 60CR  XH238U(64NI,XG)                                                          
+ 60CR  XICOULOMB EXCITATION                                                     
+------------------------------------------------------------------------------------------------------------------------
+ LEVEL********************************* 60CR  L 0.0          0+                                                        
+                  *new XREF new tags    60CRX L XREF=ABCDEFGHI
+                  60V B- DECAY--->A     60CR  L 0.0          0+                                                        
+                 61V B-N DECAY--->B     60CR  L 0.0          0+                                                        
+               1H(60CR,60CR'G)--->C     60CR  L 0            0+                                                        
+              9BE(60CR,60CR'G)--->D     60CR  L 0            0+                                                        
+               9BE(61MN,60CRG)--->E     60CR  L 0.0          0+                                                        
+                 14C(48CA,2PG)--->F     60CR  L 0            0+                                                    A   
+                 238U(48CA,XG)--->G     60CR  L 0            0+                                                    A   
+                 238U(64NI,XG)--->H     60CR  L 0            0+                                                    A   
+            COULOMB EXCITATION--->I     60CR  L 0            0+                                                        
+------------------------------------------------------------------------------------------------------------------------
+ LEVEL********************************* 60CR  L 643.9     2  2+                                                    A   
+                  *new XREF new tags    60CRX L XREF=ABCDEFGHI
+                  60V B- DECAY--->A     60CR  L 646       1  2+                                                        
+                 61V B-N DECAY--->B     60CR  L 646       1  2+                                                        
+               1H(60CR,60CR'G)--->C     60CR  L 645       4  2+                                                        
+              9BE(60CR,60CR'G)--->D     60CR  L 640       6  2+                                                        
+               9BE(61MN,60CRG)--->E     60CR  L 643       3  2+               18.4 PS   22                             
+                 14C(48CA,2PG)--->F     60CR  L 643.9     2  2+                                                    A   
+                 238U(48CA,XG)--->G     60CR  L 643.9     2  2+                                                    A   
+                 238U(64NI,XG)--->H     60CR  L 645          2+                                                    A   
+            COULOMB EXCITATION--->I     60CR  L 643       6  2+                                                        
+               1H(60CR,60CR'G)--->C     60CR cL $|s(p,p')=25 mb {I7} (2009Ao01, 2008Ao01).                             
+               1H(60CR,60CR'G)--->C     60CR cL $Deformation parameter=0.23 {I3} (2009Ao01, 2008Ao01).                 
+               1H(60CR,60CR'G)--->C     60CR cL $Deformation length=1.12 fm {I16} (2009Ao01, 2008Ao01).                
+               9BE(61MN,60CRG)--->E     60CR cL T$lifetime |t=26.5 ps {I32} from RDDS simulation-to-data fit. Other:   
+               9BE(61MN,60CRG)--->E     60CR2cL |t=27.6 ps {I15} (statistical uncertainty only) from conventional RDDS 
+               9BE(61MN,60CRG)--->E     60CR3cL decay-curve analysis.                                                  
+               9BE(61MN,60CRG)--->E     60CR cL $Q{-0}=1.18 eb {I+8-7}, |b{-2}=0.29 (2015Br10).
+            COULOMB EXCITATION--->I     60CR2 L BE2=0.1105 145 (2012Ba31)                                              
+            COULOMB EXCITATION--->I     60CR cL T$23 ps {I+5-4} deduced by evaluators from B(E2)|^=0.1105 {I145}       
+            COULOMB EXCITATION--->I     60CR2cL (2012Ba31).                                                            
+            COULOMB EXCITATION--->I     60CR cL BE2$deduced by 2012Ba31 from their measured Coulomb excitation |s=237  
+            COULOMB EXCITATION--->I     60CR2cL mb {I17} using the Winther-Alder relativistic Coulomb excitation       
+            COULOMB EXCITATION--->I     60CR3cL theory.                                                                
+ GAMMA--------------------------------- 60CR  G 643.9     2 100                                                        
+                  60V B- DECAY--->A     60CR  G 646       1 100                                                         *** EG=646        FL=0.0        JF=0+
+                 61V B-N DECAY--->B     60CR  G 646       1 100                                                         *** EG=646        FL=0.0        JF=0+
+               1H(60CR,60CR'G)--->C     60CR  G 645       4                                                             *** EG=645        FL=0          JF=0+
+              9BE(60CR,60CR'G)--->D     60CR  G 640       6                                                             *** EG=640        FL=0          JF=0+
+               9BE(61MN,60CRG)--->E     60CR  G 643       3 100                                                         *** EG=643        FL=0.0        JF=0+
+                 14C(48CA,2PG)--->F     60CR  G 643.9     2 100                                                         *** EG=643.9      FL=0          JF=0+
+                 238U(48CA,XG)--->G     60CR  G 643.9     2 100                                                         *** EG=643.9      FL=0          JF=0+
+                 238U(64NI,XG)--->H     60CR  G 645                                                                     *** EG=645        FL=0          JF=0+
+            COULOMB EXCITATION--->I     60CR  G 643       6                                                             *** EG=643        FL=0          JF=0+
+                  60V B- DECAY--->A     60CR cG E,RI$from 2003So02.                                                    
+                 61V B-N DECAY--->B     60CR cG E$from 2003So02. Other: 644 (2014Su07).                                
+                 61V B-N DECAY--->B     60CR cG RI$2014Su07 states that, based on the absolute intensity of the 644|g, 
+                 61V B-N DECAY--->B     60CR2cG a lower limit of 10% is inferred for the {+61}V |bn branching ratio.   
+                 238U(48CA,XG)--->G     60CR cG $R{-ac}=1.34 {I27} gated on 816.8|g.
+------------------------------------------------------------------------------------------------------------------------
+ LEVEL********************************* 60CR  L 1460.7    5  4+                                                    A   
+                  *new XREF new tags    60CRX L XREF=BCDEFGH
+                 61V B-N DECAY--->B     60CR  L 1463         4+                                                        
+               1H(60CR,60CR'G)--->C     60CR  L 1464      13 (4+)                                                      
+              9BE(60CR,60CR'G)--->D     60CR  L 1456      11 4+                                                        
+               9BE(61MN,60CRG)--->E     60CR  L 1461      4  4+               3.6 PS    6                              
+                 14C(48CA,2PG)--->F     60CR  L 1460.7    5  4+                                                    A   
+                 238U(48CA,XG)--->G     60CR  L 1460.7    5  4+                                                    A   
+                 238U(64NI,XG)--->H     60CR  L 1462         4+                                                    A   
+               9BE(61MN,60CRG)--->E     60CR cL T$lifetime |t=5.2 ps {I9} from RDDS simulation-to-data fit. Other:     
+               9BE(61MN,60CRG)--->E     60CR2cL |t=5.1 ps {I4} (statistical uncertainty only) from conventional RDDS   
+               9BE(61MN,60CRG)--->E     60CR3cL decay-curve analysis.                                                  
+               9BE(61MN,60CRG)--->E     60CR cL $Q{-0}=1.23 eb {I+12-9}, |b{-2}=0.31 (2015Br10).
+ GAMMA--------------------------------- 60CR  G 816.8     4 100                                                        
+                 61V B-N DECAY--->B     60CR  G 817         100                                                         *** EG=817        FL=646        JF=2+
+               1H(60CR,60CR'G)--->C     60CR  G 819       12                                                            *** EG=819        FL=645        JF=2+
+              9BE(60CR,60CR'G)--->D     60CR  G 816       9                                                             *** EG=816        FL=640        JF=2+
+               9BE(61MN,60CRG)--->E     60CR  G 818       3 100                                                         *** EG=818        FL=643        JF=2+
+                 14C(48CA,2PG)--->F     60CR  G 816.8     4 100                                                         *** EG=816.8      FL=643.9      JF=2+
+                 238U(48CA,XG)--->G     60CR  G 816.8     4 100                                                         *** EG=816.8      FL=643.9      JF=2+
+                 238U(64NI,XG)--->H     60CR  G 817                                                                     *** EG=817        FL=645        JF=2+
+                 61V B-N DECAY--->B     60CR cG E,RI$from 2014Su07.                                                    
+                 238U(48CA,XG)--->G     60CR cG $R{-ac}=1.34 {I27} gated on 643.9|g.
+------------------------------------------------------------------------------------------------------------------------
+ LEVEL********************************* 60CR  L 1818.9    10 (3,4)                                                     
+                  *new XREF new tags    60CRX L XREF=F
+                 14C(48CA,2PG)--->F     60CR  L 1818.9    10 (3,4)                                                     
+ GAMMA--------------------------------- 60CR  G 1175.0    10 100                                                       
+                 14C(48CA,2PG)--->F     60CR  G 1175.0    10 100                                                        *** EG=1175.0     FL=643.9      JF=2+
+------------------------------------------------------------------------------------------------------------------------
+ LEVEL********************************* 60CR  L 2446.0    5  6+                                                    A   
+                  *new XREF new tags    60CRX L XREF=EFGH
+               9BE(61MN,60CRG)--->E     60CR  L 2445      6  6+               1.4 PS    7                              
+                 14C(48CA,2PG)--->F     60CR  L 2446.0    5  6+                                                    A   
+                 238U(48CA,XG)--->G     60CR  L 2446.0    5  6+                                                    A   
+                 238U(64NI,XG)--->H     60CR  L 2449         6+                                                    A   
+               9BE(61MN,60CRG)--->E     60CR cL T$lifetime |t=2 ps {I1} from RDDS simulation-to-data fit.              
+               9BE(61MN,60CRG)--->E     60CR cL $Q{-0}=1.23 eb {I+44-22}, |b{-2}=0.31 (2015Br10).
+ GAMMA--------------------------------- 60CR  G 985.3     2 100                                                        
+               9BE(61MN,60CRG)--->E     60CR  G 984       4 100                                                         *** EG=984        FL=1461       JF=4+
+                 14C(48CA,2PG)--->F     60CR  G 985.3     2 100                                                         *** EG=985.3      FL=1460.7     JF=4+
+                 238U(48CA,XG)--->G     60CR  G 985.3     2 100                                                         *** EG=985.3      FL=1460.7     JF=4+
+                 238U(64NI,XG)--->H     60CR  G 987                                                                     *** EG=987        FL=1462       JF=4+
+------------------------------------------------------------------------------------------------------------------------
+ LEVEL********************************* 60CR  L 2630.0    11 (5,6)                                                     
+                  *new XREF new tags    60CRX L XREF=F
+                 14C(48CA,2PG)--->F     60CR  L 2630.0    11 (5,6)                                                     
+ GAMMA--------------------------------- 60CR  G 811.1     4 100                                                        
+                 14C(48CA,2PG)--->F     60CR  G 811.1     4 100                                                         *** EG=811.1      FL=1818.9     JF=(3,4)
+------------------------------------------------------------------------------------------------------------------------
+ LEVEL********************************* 60CR  L 3477.4    6  (8+)                                                  A   
+                  *new XREF new tags    60CRX L XREF=FG
+                 14C(48CA,2PG)--->F     60CR  L 3477.4    6  (8+)                                                  A   
+                 238U(48CA,XG)--->G     60CR  L 3477.4    6  (8+)                                                  A   
+ GAMMA--------------------------------- 60CR  G 1031.4    3 100                                                        
+                 14C(48CA,2PG)--->F     60CR  G 1031.4    3 100                                                         *** EG=1031.4     FL=2446.0     JF=6+
+                 238U(48CA,XG)--->G     60CR  G 1031.4    3 100                                                         *** EG=1031.4     FL=2446.0     JF=6+
+                 238U(48CA,XG)--->G     60CR cG $R{-ac}=1.44 {I48} gated on 816.8|g.
+------------------------------------------------------------------------------------------------------------------------
+ LEVEL********************************* 60CR  L 4681.4    12 (10+)                                                 A  ?
+                  *new XREF new tags    60CRX L XREF=FG(?)
+                 14C(48CA,2PG)--->F     60CR  L 4681.4    12 (10+)                                                 A  ?
+                 238U(48CA,XG)--->G(?)  60CR  L 4681.4    12 (10+)                                                 A  ?
+ GAMMA--------------------------------- 60CR  G 1204.0    10 100                                                      ?
+                 14C(48CA,2PG)--->F     60CR  G 1204.0    10 100                                                      ? *** EG=1204.0     FL=3477.4     JF=(8+)
+                 238U(48CA,XG)--->G(?)  60CR  G 1204.0    10 100                                                      ? *** EG=1204.0     FL=3477.4     JF=(8+)
+
+
+Statistics of levels and gammas from all datasets of 60CR:
+                             DSID     #of levels       #of gammas       level range
+                     60V B- DECAY        2                1             0.0        to        646
+                    61V B-N DECAY        3                2             0.0        to       1463
+                  1H(60CR,60CR'G)        3                2             0          to       1464
+                 9BE(60CR,60CR'G)        3                2             0          to       1456
+                  9BE(61MN,60CRG)        4                3             0.0        to       2445
+                    14C(48CA,2PG)        8                7             0          to     4681.4
+                    238U(48CA,XG)        6                5             0          to     4681.4
+                    238U(64NI,XG)        4                3             0          to       2449
+               COULOMB EXCITATION        2                1             0          to        643
+
+                         IN TOTAL        35               26            0.0        to     4681.4
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Statistics of all datasets from input ENSDF files:
+                Nuclide     #of Adopted  #of Adopted    #of All      #of All      #of Lines        #of Datasets
+                               Levels       Gammas     L Records    G Records                      (non-Adopted)
+                   60CR        0            0            35           26             300              9
+
+               IN TOTAL        0            0            35           26             300              9
+
+Number of nuclides     : 1
+Number of blocks       : 9
+Number of references   : 26
+Number of lines in files: 309
+(from all blocks including abstract, comment, reference)
