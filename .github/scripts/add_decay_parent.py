@@ -9,7 +9,7 @@ Only .ens files inside the ENSDF repository are processed, excluding XUNDL,
 old and raw folders, hidden folders, and xundl files.
 Renames by default; use --dry-run to preview without renaming.
 
-Usage: python .github\\scripts\\rename_decay_files.py [PATH ...] [--dry-run]
+Usage: python .github\\scripts\\add_decay_parent.py [PATH ...] [--dry-run]
 PATH defaults to the whole repository.
 """
 
