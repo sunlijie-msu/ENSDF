@@ -1,53 +1,41 @@
  60CR    9BE(61MN,60CRG)               2015BR10                  ENSDF    202709
  60CR  H TYP=FUL$AUT=LIJIE SUN AND JUN CHEN$CIT=ENSDF$CUT=30-Sep-2027$          
  60CR c  Compiled (unevaluated) dataset from 2015Br10:                          
- 60CR c  2015Br10: Measurement of half-lives of low-lying yrast states in       
- 60CR2c  {+60}Cr via one-proton knockout reaction E=140 MeV/nucleon {+82}Se     
- 60CR3c  primary beam was produced from the Coupled Cyclotron Facility at NSCL  
- 60CR4c  incident on {+9}Be production targets. Fragments were separated and    
- 60CR5c  selected by the A1900 separator and impinged on a {+9}Be plunger       
- 60CR6c  target. Projectile-like recoils were identified by the detector system 
- 60CR7c  of the S800 spectrograph consisting of a 16-fold ionization chamber for
- 60CR8c  energy-loss measurement and two scintillators for time-of-flight; |g   
- 60CR9c  rays were detected with the SeGA array of fifteen 32-fold segmented    
- 60CRAc  HPGe detectors. Measured E|g, I|g, Doppler-shifted |g spectra. Deduced 
- 60CRBc  lifetimes using Recoil-Distance-Doppler-Shift (RDDS) method with Monte 
- 60CRCc  Carlo simulations and decay-curve analysis; deduced quadrupole         
- 60CRDc  transition strengths, intrinsic quadrupole moments, deformation        
- 60CREc  parameters. Discussed uncertainty budget. Comparisons with shell-model 
- 60CRFc  calculations.                                                          
- 60CR c  Authors have determined lifetimes of low-lying yrast states from an    
- 60CR2c  analysis based on Monte-Carlo simulations and also from the            
- 60CR3c  conventional decay-curve analysis, and adopted the former.             
- 60CR cG RI$Relative intensities extracted from the best fit to the measured    
- 60CR2cG |g-ray spectrum based on a Monte-Carlo simulation (2015Br10)           
- 60CR cG M(A)$Assigned by compilers based on angular distribution data in       
- 60CR2cG 2006Zh42 (Phys. Rev. C74, 064315) and RUL                              
- 60CR cL $Q{-0}=Intrinsic quadrupole moment                                     
- 60CR cL E$Deduced (by compiler) from E|g values.                               
+ 60CR c  2015Br10: E=91.9 MeV/nucleon {+61}Mn secondary beam was produced via   
+ 60CR2c  projectile fragmentation of a 140-MeV/nucleon {+82}Se primary beam from
+ 60CR3c  the NSCL Coupled Cyclotron Facility on a 540-mg/cm{+2}-thick {+9}Be    
+ 60CR4c  primary target, separated by the A1900 fragment separator with an Al   
+ 60CR5c  wedge degrader, and impinged on a 520.1-|mm-thick {+9}Be secondary     
+ 60CR6c  target. The secondary target and a 254.5-|mm-thick Au degrader were    
+ 60CR7c  mounted in the TRIPLEX plunger device. States of {+60}Cr were mainly   
+ 60CR8c  populated via the {+9}Be({+61}Mn,{+60}Cr) one-proton knockout reaction,
+ 60CR9c  and the deexciting |g rays were detected by the SeGA array, consisting 
+ 60CRAc  of 15 32-fold segmented HPGe detectors, with eight at |?140|' and seven
+ 60CRBc  at |?30|'. Reaction products containing {+60}Cr were identified by the 
+ 60CRCc  S800 spectrograph using a 16-fold ionization chamber for energy loss,  
+ 60CRDc  two scintillators for time of flight, and cathode readout drift        
+ 60CREc  counters at the focal plane for recoil velocity vectors. Measured E|g, 
+ 60CRFc  I|g with Doppler correction. Deduced levels, lifetimes from            
+ 60CRGc  recoil-distance Doppler-shift (RDDS) method, reduced quadrupole        
+ 60CRHc  transition strengths (B(E2)), intrinsic quadrupole moments (Q{-0}), and
+ 60CRIc  deformation parameters (|b{-2}).                                       
+ 60CR cG E,RI$From 2015Br10.                                                    
+ 60CR cL E$From a least-squares fit to |g-ray energies.                         
  60CR cL J$As given by 2015Br10                                                 
- 60CR cL T$From Recoil-Distance-Doppler-Shift (RDDS) method. The quoted values  
- 60CR2cL are from an analysis based on Monte Carlo simulations, and values from 
- 60CR3cL a conventional decay-curve analysis are given under comments, with     
- 60CR4cL probably statistical uncertainties only.                               
  60CR PN                                                                     5  
- 60CR  L 0.0          0+               0.49 S    1                              
- 60CR cL T$from Adopted Levels of {+58}Cr in ENSDF database.                    
+ 60CR  L 0.0          0+                                                        
  60CR  L 643       3   2+              18.4 PS   22                             
- 60CR cL T$other: 19.1 ps {I10} from RDDS with decay-curve analysis             
+ 60CR cL T$lifetime |t=26.5 ps {I32} from RDDS simulation-to-data fit. Other:   
+ 60CR2cL |t=27.6 ps {I15} (statistical uncertainty only) from conventional RDDS 
+ 60CR3cL decay-curve analysis.                                                  
  60CR cL $Q{-0}=1.18 {I+8-7}, |b{-2}=0.29 (2015Br10)                            
- 60CR  G 643       3 100        E2                                          A   
- 60CR2 G BE2=0.0279 +38-30 (2015Br10)                                           
+ 60CR  G 643       3 100                                                        
  60CR  L 1461      4   4+              3.6 PS    6                              
- 60CR cL T$other: 3.5 ps {I3} from RDDS with decay-curve analysis               
+ 60CR cL T$
  60CR cL $Q{-0}=1.23 {I+12-9}, |b{-2}=0.31 (2015Br10)                           
- 60CR  G 818       3 54.6       E2                                          A   
- 60CR2 G BE2=0.0433 +90-64 (2015Br10)                                           
+ 60CR  G 818       3 54.6                                                       
  60CR  L 2445      6   6+              1.4 PS    7                              
- 60CR cL T$effective half-life, not corrected for side feeding                  
+ 60CR cL T$
  60CR cL $Q{-0}=1.23 {I+44-22}, |b{-2}=0.31 (2015Br10)                          
- 60CR  G 984       4 18.2      [E2]                                             
- 60CR2 G BE2=0.043 +35-14 (2015Br10)                                            
- 60CR cG BE2$lower limit since the half-life, being effective half-life, is an  
- 60CR2cG upper limit                                                            
+ 60CR  G 984       4 18.2                                                       
 
