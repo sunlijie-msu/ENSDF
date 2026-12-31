@@ -13,10 +13,11 @@
  60CR c  1996Do23: {+9}Be({+65}Cu,X) at E=64.5 MeV/nucleon at LISE3, GANIL.     
  60CR c  {+60}Cr mass measurements: 2018Mo14, 2016Me07, 1995ViZX, 1994Se12,     
  60CR2c  1990Tu01                                                               
- 60CR cG E,RI$From 2006Zh42, which combined {+14}C({+48}Ca,60CR|g) and 14C(48CA,60CRG).
+ 60CR cG E,RI$From 2006Zh42, unless otherwise noted. 2006Zh42 combined data from
+ 60CR2cG {+14}C({+48}Ca,60CR|g) and 14C(48CA,60CRG).                            
  60CR cL E$From a least-squares fit to |g-ray energies.                         
- 60CR cL J$Rotational band structure, unless given otherwise                    
- 60CR cL J(B)$From 2006Zh42                                                     
+ 60CR cL J$Rotational band structure and positive-parity yrast sequence         
+ 60CR2cL (2006Zh42), unless otherwise noted.                                    
  60CR cL BAND(A)$K|p=0+ g.s. rotational band.                                   
  60CR  XA60V B- DECAY                                                           
  60CR  XB61V B-N DECAY                                                          
@@ -44,7 +45,7 @@
  60CR4cG 643 {I6} from Coulomb excitation                                       
  60CR cG M$Q from angular correlation ratios in {+238}U({+48}Ca,X|g). M2 ruled  
  60CR2cG out by RUL.                                                            
- 60CR  L 1460.7    5  4+               3.6 PS    6                          A   
+ 60CR  L 1460.7    5  (4)+             3.6 PS    6                          A   
  60CRX L XREF=BCDEFGH                                                           
  60CR cL J$816|g, E2, |DJ=2, to 2+, 643 level.                                  
  60CR cL T$lifetime |t=5.2 ps {I9} from ({+61}Mn,{+60}Cr|g) in 2015Br10 with    
@@ -61,8 +62,10 @@
  60CR cL J$(3,4) proposed by 2006Zh42 based primarily on intensity and yrast    
  60CR2cL feeding considerations.                                                
  60CR  G 1175.0    10 100                                                       
- 60CR  L 2446.0    5  6+               1.4 PS    7                          A   
+ 60CR  L 2446.0    5  (6+)             1.4 PS    7                          A   
  60CRX L XREF=EFGH                                                              
+ 60CR cL J$proposed by 2006Zh42 based on its placement in the regular yrast     
+ 60CR2cL cascade between the $4^+$ and $(8^+)$ levels.                          
  60CR cL T$from ({+61}Mn,{+60}Cr|g) lifetime |t=2 ps {I1} from RDDS             
  60CR2cL simulation-to-data fit 2015Br10.                                       
  60CR  G 985.3     2  100                                                       
@@ -76,9 +79,8 @@
  60CR  L 3477.4    6  (8+)                                                  A   
  60CRX L XREF=FG                                                                
  60CR  G 1031.4    3  100       Q                                               
- 60CR cG E$from ({+48}Ca,X|g)                                                   
+ 60CR cG M$Q from angular correlation ratios in {+238}U({+48}Ca,X|g).           
  60CR  L 4681.4    12 (10+)                                                 A  ?
  60CRX L XREF=FG(?)                                                             
  60CR  G 1204.0    10 100                                                      ?
- 60CR cG E$from ({+48}Ca,2p|g)                                                  
 
