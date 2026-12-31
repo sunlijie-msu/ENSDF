@@ -52,7 +52,7 @@ Target backing:
 
 `Reaction products containing NUCLEUS were identified by SPECTROGRAPH.`
 
-`Reaction products containing {+60}Cr were identified by the S800 spectrograph.`
+`Reaction products containing {+60}Cr were analyzed and identified by the S800 spectrograph.`
 
 ### Measured
 
@@ -66,23 +66,17 @@ Target backing:
 
 `Deduced levels, J, |p, and |g-ray multipolarities.`
 
-`Deduced levels, J, |p, multipolarities, transition strengths, bands, and lifetimes from DSAM.`
+`Deduced levels, J, |p, multipolarities, transition strengths, bands, and lifetimes from DSAM lineshape analysis.`
 
 ### Additional details (optional)
-
-Specify `Lifetimes from METHOD.`
-
-`Lifetimes from DSAM lineshape analysis.`
-
-**Additional details:**
 
 `Calculated astrophysical REACTION rate and discussed its implications.`
 
 ## Rules
 
-- **Traceability:** Include only source-supported details; do not infer unavailable information. Pattern phrases such as reaction type, detector type, and calculation type apply only when the source reports them.
+- **Traceability:** Include only source-supported details; do not infer unavailable information.
 - **Scope:** Edit general comments only; confirm by `git diff` that no data records changed.
-- **Exactness:** Transcribe source-reported energies, thicknesses, angles, and detector counts exactly; express uncertainties in ENSDF comment notation.
-- **Measured versus Deduced:** Place observed quantities (E|g, I|g, coincidences, DCO, POL) under Measured and derived quantities (levels, J, |p, multipolarities, lifetimes) under Deduced.
+- **Exactness:** Transcribe source-reported values, units, and signs exactly; express uncertainties in ENSDF comment notation.
+- **Measured versus Deduced:** Place observed quantities (E|g, I|g, coincidences, DCO, POL) under Measured and derived quantities (levels, J, |p, multipolarities, lifetimes) under Deduced. It is preferable to specify which method was used to obtain the lifetimes.
 - **Kinematics:** Distinguish beam from target, especially in inverse kinematics, and name the ground-state J|p if involving transfer reactions.
 - **Scientific writing style:** Use concise, telegraphic prose, Oxford commas, standard hyphenation, and consistent capitalization.
