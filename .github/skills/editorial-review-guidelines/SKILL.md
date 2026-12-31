@@ -20,6 +20,7 @@ Column/field rules: `.github/agents/ENSDF-Agent.agent.md`. Spot-check policy: `.
 
 - **Superscript/subscript:** Symbol outside braces. Wrong: `{+13C}` → Correct: `{+13}C`. Detection regex (correct form): `{+[0-9]+}[A-Z][a-z]?`. Also scan `\{\d{1,3}\}[A-Za-z]` for a braced isotope missing `+` (`{14}C` → `{+14}C`).
 - **Identifier terminator:** Identifier must end with `$`; padded identifiers (`cG RI        weak |g`) are a defect → `cG RI$weak |g`.
+- **Scanner misses (check by eye):** space in place of `$` (`cL J From` → `cL J$from`; clears false-looking ordering warnings), lowercase `{i6}` → `{I6}`, all-caps NSR keys (`2018MO14` → `2018Mo14`), all-caps NUCID in prose (`60CR` → `{+60}Cr`).
 - **Plain isotope tokens:** Wrong: `3He`, `36S(d,3He)` → Correct: `{+3}He`, `{+36}S(d,{+3}He)`. Scan: `(?<!\{\+)\b\d{1,3}[A-Z][a-z]?\b`; keep valid element symbols; exclude tokens followed by `|` (e.g., `2I|g`). **Mandatory:** after the regex scan, manually review every remaining candidate — regex misses tokens in dense prose.
 - **Missing `{I}` on uncertainty:** Comment uncertainties require `{In}` or `{I+n-m}`. Three patterns:
   - Parentheses: `124(5) ps` → `124 ps {I5}`.
