@@ -2,6 +2,8 @@
  60CR  H TYP=FUL$AUT=LIJIE SUN AND JUN CHEN$CIT=ENSDF$CUT=30-Sep-2027$          
  60CR  H TYP=FUL$AUT=E. BROWNE, J. K. TULI$CIT=NDS 114, 1849 (2013)$            
  60CR2 H CUT=31-Dec-2012$                                                       
+ 60CR dG $Transition strength is calculated by Java-RULER (version 01-Oct-2026) 
+ 60CR dG CC$FROM BrIcc v2.3e (17-Jun-2020) 2008Ki07, "Frozen Orbitals" appr.    
  60CR dL E$Least-squares fitting is done by GLSC (version 16-Nov-2026)          
  60CR  Q 6059.5    26 6863.9 13 16396  3 -9927   7     2026HU25                 
  60CR cQ $S(2n)=11055.9 {I27}, S(2p)=30044 {I5}, Q(|b{+-}n)=545.4 {I25}         
@@ -47,6 +49,8 @@
  60CR4cL conventional RDDS decay-curve analysis. T{-1/2}=23 ps {I+4-3} converted
  60CR5cL from B(E2)|^=0.1105 {I145} in Coulomb excitation (2012Ba31).           
  60CR  G 644.0     2  100       E2                                              
+ 60CRS G  CC=0.000504 7$KC=0.000456 6$LC=4.25E-5 6$MC=5.59E-6 8                 
+ 60CRS G  NC=2.074E-7 29                                                        
  60CR cG E$weighted average of 646 {I1} from {+60}V |b{+-} decay, 645 {I4} from 
  60CR2cG {+1}H({+60}Cr,{+60}Cr'|g), 640 {I6} from {+9}Be({+60}Cr,{+60}Cr'|g),   
  60CR3cG 643 {I3} from {+9}Be({+61}Mn,{+60}Cr|g), 643.9 {I2} from               
@@ -54,6 +58,7 @@
  60CR5cG Coulomb excitation                                                     
  60CR cG M$Q, |DJ=2, from angular correlation ratios in {+238}U({+48}Ca,X|g). M2
  60CR2cG ruled out by RUL.                                                      
+ 60CRB G BE2W=19.9 +27-21                                                       
  60CR  L 1460.8    5  (4)+             3.6 PS    6                          A   
  60CRX L XREF=BCDEFGH                                                           
  60CR cL J$816.8|g, E2, |DJ=2, to 2+, 643.9 level.                              
@@ -61,12 +66,15 @@
  60CR2cL with RDDS simulation-to-data fit. Other: |t=5.1 ps {I4} (statistical   
  60CR3cL uncertainty only) from conventional RDDS decay-curve analysis.         
  60CR  G 816.8     4  100       E2                                              
+ 60CRS G  CC=0.000260 4$KC=0.0002350 33$LC=2.183E-5 31$MC=2.87E-6 4             
+ 60CRS G  NC=1.071E-7 15                                                        
  60CR cG E$weighted average of 819 {I12} from {+1}H({+60}Cr,{+60}Cr'|g), 816    
  60CR2cG {I9} from {+9}Be({+60}Cr,{+60}Cr'|g), 818 {I3} from                    
  60CR3cG {+9}Be({+61}Mn,{+60}Cr|g), and 816.8 {I4} from                         
  60CR4cG {+14}C({+48}Ca,{+60}Cr|g) and {+238}U({+48}Ca,X|g)                     
  60CR cG M$Q, |DJ=2, from angular correlation ratios in {+238}U({+48}Ca,X|g). M2
  60CR2cG ruled out by RUL.                                                      
+ 60CRB G BE2W=31 +6-5                                                           
  60CR  L 1819.0    10                                                           
  60CRX L XREF=F                                                                 
  60CR cL J$(3,4) proposed by 2006Zh42 based primarily on intensity and yrast    
