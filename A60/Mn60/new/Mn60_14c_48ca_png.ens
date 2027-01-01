@@ -2,28 +2,39 @@
  60MN  H TYP=FUL$AUT=LIJIE SUN AND JUN CHEN$CIT=ENSDF$CUT=30-Sep-2027$          
  60MN  H TYP=FUL$AUT=E. BROWNE, J. K. TULI$CIT=NDS 114, 1849 (2013)$            
  60MN2 H CUT=31-Dec-2012$                                                       
- 60MN c  Includes {+13}C({+48}Ca,p|g) reaction                                  
- 60MN c  E=130 MeV {+48}Ca beam in 11+ charge state provided by ATLAS           
- 60MN2c  facility at Argonne. Measured E|g, I|g, |g|g coin, and |g(|q) using    
- 60MN3c  GAMMASPHERE array of 91 and 100 Compton-suppressed HPGe detectors      
- 60MN4c  in two different experiments.                                          
- 60MN5c  Enriched {+13}C and {+14}C targets. Detected charged ions with the     
- 60MN6c  Fragment Mass Analyzer.                           
- 60MN cG M$Mult=Q indicates |DJ=2 transition; mult=d, |DJ=1, dipole transition  
- 60MN2cG with possible quadrupole admixture. The DCO ratios given are with      
- 60MN3cG gate set on 249|g dipole transition.                                   
+ 60MN c  2010St01: E=130 MeV {+48}Ca{+11+} beam was produced from the ANL ATLAS 
+ 60MN2c  accelerator and bombarded an isotopically enriched {+14}C target.      
+ 60MN3c  States of {+60}Mn were populated via the {+14}C({+48}Ca,pn|g)          
+ 60MN4c  fusion-evaporation reaction, and the deexciting |g rays were detected  
+ 60MN5c  by the Gammasphere array, consisting of 100 Compton-suppressed HPGe    
+ 60MN6c  detectors. Evaporation residues were separated according to A/q by the 
+ 60MN7c  Fragment Mass Analyzer (FMA), with positions measured by a             
+ 60MN8c  parallel-plate gridded avalanche counter (PGAC) and energy losses by a 
+ 60MN9c  segmented-anode ionization chamber. Measured E|g, I|g,                 
+ 60MNAc  (residue)|g-coin, |g|g-coin, |g(|q), and |g|g(|q)(DCO). Deduced levels,
+ 60MNBc  J, |p, a{-2}, a{-4}, |g-ray multipolarities, and bands. Also measured  
+ 60MNCc  57Mn, 58Mn, and 59Mn via the 13C,14C+48CA fusion-evaporation reactions.
+ 60MNDc  Also see thesis 2008StZJ.                                              
+ 60MN cG M$Assgined by 2010St01 based on their measured R{-DCO} and angular     
+ 60MN2cG distributions. Expected R{-DCO} values in a stretched quadrupole gate  
+ 60MN3cG are R{-DCO}(Q)|?1.0 for stretched quadrupole (|DJ=2) or unstretched    
+ 60MN4cG dipole (|DJ=0) transitions; R{-DCO}(Q)|?0.5-0.6 for stretched dipole   
+ 60MN5cG (|DJ=1) transitions. Expected R{-DCO} values in a stretched dipole gate
+ 60MN6cG are R{-DCO}(D)|?1.0 for stretched dipole (|DJ=1) transitions;          
+ 60MN7cG R{-DCO}(D)|?2.0 for stretched quadrupole (|DJ=2) or unstretched dipole 
+ 60MN8cG (|DJ=0) transitions (2008StZJ).                                        
  60MN cG M(X)$|DJ=(0) dipole transition                                         
  60MN cL E$ Deduced by evaluators from least-squares fit to |g-ray energies.    
  60MN cL J$From |g-ray multipolarities supported by DCO ratios and rotational   
  60MN2cL structure.                                                             
- 60MN CL BAND(A)$ Band based on J=(6),signature |a=0                            
- 60MN CL BAND(a)$ Band based on J=(7),signature |a=1                            
- 60MN CL BAND(B)$ Band based on J=(6),signature |a=0                            
- 60MN CL BAND(b)$ Band based on J=(7),signature |a=1                            
+ 60MN cL BAND(A)$ Band based on J=(6),signature |a=0                            
+ 60MN cL BAND(a)$ Band based on J=(7),signature |a=1                            
+ 60MN cL BAND(B)$ Band based on J=(6),signature |a=0                            
+ 60MN cL BAND(b)$ Band based on J=(7),signature |a=1                            
  60MN PN                                                                     5  
  60MN  L 0.0           1+                                                       
  60MN  L 271.21    24  4+                1.77 S  2                           M  
- 60MN cL T$ from Adopted Levels, Gammas                                         
+ 60MN cL T$ from the Adopted Levels.                                         
  60MN  L 347.43    17 (2+)                                                      
  60MN  G 347.6     2  5.7    4                                                  
  60MN  L 407.17    17 (3+)                                                      
@@ -172,4 +183,4 @@
  60MN  G 2119.2    8  3.5    10                                                 
  60MN  L 9235      3  (16)                                                  A   
  60MN  G 2411      3  2.2    6                                                  
-                                                                                
+

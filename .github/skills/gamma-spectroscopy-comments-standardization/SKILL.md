@@ -40,13 +40,13 @@ Target backing:
 
 ### Reaction, population, and |g-ray detection
 
-`States of NUCLEUS were populated via the REACTION_NOTATION REACTION_TYPE reaction, and the deexciting |g rays were detected by ARRAY, consisting of N DETECTOR_TYPE detectors.`
+`States of NUCLEUS were populated via the REACTION_NOTATION REACTION_TYPE reaction, and the deexciting |g rays were detected by ARRAY consisting of N DETECTOR_TYPE detectors.`
 
-`States of {+34}Cl were populated via the {+27}Al({+12}C,|an){+34}Cl heavy-ion reaction, and the deexciting |g rays were detected by the Indian National Gamma Array, consisting of 15 Compton-suppressed clover detectors.`
+`States of {+34}Cl were populated via the {+27}Al({+12}C,|an){+34}Cl heavy-ion reaction, and the deexciting |g rays were detected by the Indian National Gamma Array (INGA) consisting of 15 Compton-suppressed clover detectors.`
 
-### Reaction particle detection and residue/recoil identification
+### Reaction products detection and residue/recoil identification
 
-`PARTICLES were detected by DETECTOR, consisting of N DETECTOR_TYPE detectors.`
+`PARTICLES were detected by DETECTOR consisting of N DETECTOR_TYPE detectors.`
 
 `Protons and deuterons were detected by the Silicon Highly-segmented Array for Reactions and Coulex (SHARC) consisting of 12 double-sided silicon strip detectors (DSSDs).`
 
@@ -75,6 +75,7 @@ Target backing:
 ## Rules
 
 - **Traceability:** Include only source-supported details; do not infer unavailable information.
+- **Nuclide relevance:** For a paper reporting multi-experiments, include only the target, reaction, and array setup that produced this nuclide's data.
 - **Scope:** Edit general comments only; confirm by `git diff` that no data records changed.
 - **Exactness:** Transcribe source-reported values, units, and signs exactly; express uncertainties in ENSDF comment notation.
 - **Measured versus Deduced:** Place observed quantities (E|g, I|g, coincidences, DCO, POL) under Measured and derived quantities (levels, J, |p, multipolarities, lifetimes) under Deduced. It is preferable to specify which method was used to obtain the lifetimes.
