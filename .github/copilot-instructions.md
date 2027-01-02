@@ -142,7 +142,7 @@ Editing tasks on `.ens` nuclear data files requires high-precision work, not typ
 
 ## Agentic Learning Loop
 
-After you have completed the required tasks, carefully reflect on how agent skills have been applied, along with any new insights or lessons learned that could be incorporated into Recommended Operating Procedures.
+After you have completed the required tasks, carefully reflect on how agent skills have been applied, along with any new insights or lessons learned that could be incorporated into the skills.
 
 Update, refine, or revise relevant `SKILL.md` files as needed. Avoid overcomplicating or overengineering or rewriting the entire document; focus on essential patches. Avoid rewriting the Task Customization & Configuration section.
 
